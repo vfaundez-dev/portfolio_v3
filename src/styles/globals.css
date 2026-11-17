@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/*
+ * Variante `dark` basada en la clase `.dark` (patrón de shadcn/ui para Tailwind CSS 4).
+ * El tema oscuro Frappé se declara en :root; el tema claro Latte se activa con
+ * la clase `.light` en <html>. La clase `dark` debe permanecer en <html> para que
+ * las utilidades `dark:` sigan funcionando.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ============================================================================
+ * VFH Portfolio v3 · Identidad cromática oficial
+ * ----------------------------------------------------------------------------
+ * Base: Catppuccin. Oscuro = Frappé (predeterminado). Claro = Latte.
+ * Mocha queda descartado y no debe incorporarse.
+ *
+ * Reglas de uso:
+ * - Ritmo de superficies en oscuro: Mantle (--background) → Base (--card).
+ * - Tinta: --primary con --primary-foreground es el botón principal.
+ * - Marca: Teal (--brand) como identidad, Flamingo (--highlight) como acento.
+ * - En Latte, marca y estados se usan en iconos, bordes, indicadores, focos y
+ *   fondos de badges; no como texto pequeño sobre fondos claros.
+ * - Badges: fondo del color al 15 %, borde al 40 % y texto en el color pleno.
+ * ============================================================================
+ */
+
+/* ---------------------------------------------------------------------------
+ * 1. Tokens semánticos generales
+ * ------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  --background: #292c3c;
+  --foreground: #c6d0f5;
+
+  --card: #303446;
+  --card-foreground: #c6d0f5;
+
+  --popover: #414559;
+  --popover-foreground: #c6d0f5;
+
+  --primary: #c6d0f5;
+  --primary-foreground: #232634;
+
+  --secondary: #414559;
+  --secondary-foreground: #c6d0f5;
+
+  --muted: #414559;
+  --muted-foreground: #a5adce;
+
+  --accent: #51576d;
+  --accent-foreground: #c6d0f5;
+
+  --border: #51576d;
+  --input: #51576d;
+  --ring: #81c8be;
+
+  /* Superficie global del sitio (Crust). Independiente de --background. */
+  --site-background: #232634;
+}
+
+.light {
+  color-scheme: light;
+
+  --background: #e6e9ef;
+  --foreground: #4c4f69;
+
+  --card: #eff1f5;
+  --card-foreground: #4c4f69;
+
+  --popover: #eff1f5;
+  --popover-foreground: #4c4f69;
+
+  --primary: #4c4f69;
+  --primary-foreground: #eff1f5;
+
+  --secondary: #ccd0da;
+  --secondary-foreground: #4c4f69;
+
+  --muted: #dce0e8;
+  --muted-foreground: #6c6f85;
+
+  --accent: #bcc0cc;
+  --accent-foreground: #4c4f69;
+
+  --border: #ccd0da;
+  --input: #bcc0cc;
+  --ring: #179299;
+
+  --site-background: #dce0e8;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Colores propios de marca
+ * ------------------------------------------------------------------------- */
+:root {
+  --brand: #81c8be;
+  --highlight: #eebebe;
+}
+
+.light {
+  --brand: #179299;
+  --highlight: #dd7878;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Estados
+ * ------------------------------------------------------------------------- */
+:root {
+  --destructive: #e78284;
+  --destructive-foreground: #232634;
+
+  --success: #a6d189;
+  --warning: #e5c890;
+  --info: #85c1dc;
+}
+
+.light {
+  --destructive: #d20f39;
+  --destructive-foreground: #eff1f5;
+
+  --success: #40a02b;
+  --warning: #df8e1d;
+  --info: #209fb5;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Gráficos
+ * ------------------------------------------------------------------------- */
+:root {
+  --chart-1: #81c8be;
+  --chart-2: #eebebe;
+  --chart-3: #85c1dc;
+  --chart-4: #e5c890;
+  --chart-5: #a6d189;
+}
+
+.light {
+  --chart-1: #179299;
+  --chart-2: #dd7878;
+  --chart-3: #209fb5;
+  --chart-4: #df8e1d;
+  --chart-5: #40a02b;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Sidebar
+ * ------------------------------------------------------------------------- */
+:root {
+  --sidebar: #232634;
+  --sidebar-foreground: #c6d0f5;
+
+  --sidebar-primary: #81c8be;
+  --sidebar-primary-foreground: #232634;
+
+  --sidebar-accent: #303446;
+  --sidebar-accent-foreground: #c6d0f5;
+
+  --sidebar-border: #414559;
+  --sidebar-ring: #81c8be;
+}
+
+.light {
+  --sidebar: #dce0e8;
+  --sidebar-foreground: #4c4f69;
+
+  --sidebar-primary: #4c4f69;
+  --sidebar-primary-foreground: #eff1f5;
+
+  --sidebar-accent: #ccd0da;
+  --sidebar-accent-foreground: #4c4f69;
+
+  --sidebar-border: #bcc0cc;
+  --sidebar-ring: #179299;
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. Sintaxis de código (referencia cromática, no tokens de interfaz)
+ * ------------------------------------------------------------------------- */
+:root {
+  --syntax-keyword: #ca9ee6;
+  --syntax-string: #a6d189;
+  --syntax-function: #8caaee;
+  --syntax-number: #ef9f76;
+  --syntax-comment: #737994;
+}
+
+.light {
+  --syntax-keyword: #8839ef;
+  --syntax-string: #40a02b;
+  --syntax-function: #1e66f5;
+  --syntax-number: #fe640b;
+  --syntax-comment: #9ca0b0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Configuración de tema para Tailwind CSS 4
+ *
+ * `inline` mantiene la referencia a las variables CSS, de modo que cada token
+ * resuelve su valor según el tema activo (Frappé o Latte) en el punto de uso.
+ * ------------------------------------------------------------------------- */
+@theme inline {
+  /* Semánticos generales */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Marca */
+  --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
+
+  /* Estados */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  /* Gráficos */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Sintaxis de código */
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-function: var(--syntax-function);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-comment: var(--syntax-comment);
+}
+
+/* Superficie base del documento: aplica los tokens semánticos del tema activo. */
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
