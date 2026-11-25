@@ -80,45 +80,69 @@ Reference: `ARCHITECTURE.md` and `src/styles/globals.css`.
 
 ### Stage 3 — Project Documentation
 
-**Status: In Progress**
+**Status: Completed**
 
 Consolidate the project documentation into a concise and consistent set of references.
 
-Documents drafted and approved:
+Completed work:
 
-- `AGENTS.md`
-- `PRODUCT.md`
-- `DESIGN.md`
-- `ARCHITECTURE.md`
-- `docs/roadmap.md`
-
-Remaining work:
-
-- Incorporate the approved documents into the repository through a controlled OpenCode task.
-- Review their consistency with the actual project structure and configuration.
-- Identify discrepancies and report them before making any additional changes.
-- Obtain user approval of the resulting documentation integration.
+- Draft and approve `AGENTS.md`.
+- Draft and approve `PRODUCT.md`.
+- Draft and approve `DESIGN.md`.
+- Draft and approve `ARCHITECTURE.md`.
+- Draft and approve `docs/roadmap.md`.
+- Incorporate the approved documentation into the repository.
+- Review the documentation and resolve the identified corrections.
+- Approve the resulting documentation set.
 
 No application code changes are included in this stage.
 
 ### Stage 4 — Visual Design and Design System
 
-**Status: Pending**
+**Status: In Progress**
 
 Translate the approved visual direction into concrete and validated interface decisions.
 
-Main activities:
+Completed work:
 
-- Establish the overall visual composition.
+- Establish the official visual foundation using Catppuccin Frappé and Catppuccin Latte.
+- Establish the typography baseline using JetBrains Mono.
+- Define the general layout, container, spacing and responsive criteria.
+- Establish the general conventions for surfaces, borders and elevation.
+- Define and approve the C6 Teal + Peach background effect.
+- Define and approve the button interaction treatments:
+  - B1 — Corner indicators.
+  - B2 — Glow treatment.
+  - B3 — Press feedback.
+  - B4 — Directional icon movement.
+- Define and approve the badge treatments:
+  - BA1 — Badge Live.
+  - BA2 — Block Cursor Status.
+- Define and approve the chip appearance and hover treatment.
+- Select the `Spin` component from Toggles for the theme selector.
+- Complete and approve the visual exploration of the project cards:
+  - Standard and featured card variants.
+  - Terminal-inspired header.
+  - CRT preview area.
+  - Featured and category badges.
+  - Project title and description.
+  - Technology presentation.
+  - GitHub and Demo actions.
+  - Responsive behavior.
+  - Frappé and Latte adaptations.
+- Document the approved project-card specifications in `DESIGN.md`.
+
+Remaining work:
+
+- Continue defining and validating the remaining visual components required by the landing page.
 - Evaluate typography during actual page construction, preserving the approved baseline.
-- Define and validate spacing, surfaces, borders, radii and elevation.
-- Establish reusable visual patterns for cards, buttons, fields, badges and other required components.
-- Evaluate the dark and light themes in real interface compositions.
-- Select the specific Toggles component for the theme selector, with user approval.
-- Review accessibility and contrast during visual decisions.
+- Review the visual system in real interface compositions.
+- Continue reviewing accessibility and contrast during visual decisions.
 - Create standalone HTML previews when they materially help evaluate alternatives.
 
 The approved palette, typography baseline, responsive criteria and other established design decisions must be preserved.
+
+The project-card visual exploration is approved, but production integration has not yet been authorized.
 
 This stage does not require every possible component or visual detail to be defined in advance. Decisions should be made according to actual implementation needs.
 
@@ -154,19 +178,31 @@ The five official sections must remain in their approved order.
 
 ### Stage 6 — Interface Implementation
 
-**Status: Pending**
+**Status: In Progress**
 
 Implement the approved designs in the React application.
 
-Main activities:
+Completed work:
+
+- Implement the navigation shell: fixed header, responsive menu, theme selector, skip link and back-to-top control.
+- Implement the Scrollspy and the active-section behavior.
+- Implement theme switching between Frappé and Latte.
+- Implement keyboard focus management after navigation from the mobile menu.
+- Implement the shared `Button` and `ButtonLink` components with the approved variants, icon positions and disabled state.
+- Integrate the approved B1–B4 button interactions.
+- Integrate the approved CRT Activation + Phosphor Pulse click effect, including its compatibility sequence with B1.
+- Validate the button components with `pnpm typecheck` and `pnpm build`.
+
+Remaining work:
 
 - Build shared interface components when justified.
-- Implement the navigation and page composition.
-- Develop each approved section incrementally.
-- Implement the light and dark theme behavior.
+- Implement the page composition and each approved section incrementally.
 - Integrate the approved interface iconography and technology logos.
 - Implement the contact options and approved form solution.
 - Maintain consistency with the documented architecture and design system.
+- Verify the button click effect under real `prefers-reduced-motion` emulation.
+- Perform a reliable real-time visual review of the button click effect animation.
+- Complete the final verification of the B3 press interaction.
 
 Implementation must follow the approved previews and decisions.
 
@@ -211,7 +247,19 @@ Main activities:
 
 Deployment and publication details will be defined when release preparation is reached.
 
-## 4. Working Principles
+## 4. Pending Improvements and Known Issues
+
+The following items have been identified but are not resolved or approved for implementation.
+
+### Direct URL hash loading
+
+Opening a URL with a fragment, such as `/#proyectos` or `/#contacto`, does not scroll to the corresponding section when the SPA loads, because the section does not exist yet when the browser processes the fragment.
+
+This behavior does not affect the approved navigation implementation and does not invalidate it.
+
+The former Chip hover discrepancy no longer applies: the `Chip` component was removed because it had no remaining usage or planned purpose.
+
+## 5. Working Principles
 
 The roadmap must be followed incrementally.
 
@@ -225,14 +273,14 @@ The roadmap must be followed incrementally.
 
 The user has final authority over priorities, scope and completion decisions.
 
-## 5. Current Project Position
+## 6. Current Project Position
 
-The project has completed its initial technical foundation, product definition and official color system.
+The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The main design and technical documentation has been drafted and approved, with repository integration and consistency review still pending.
+The visual design stage remains in progress, and the navigation shell has already been implemented and approved within Stage 6.
 
 The next immediate milestone is:
 
-**Complete Stage 3 — Project Documentation.**
+**Review and prepare the shared auxiliary components required by the portfolio.**
 
-After documentation integration and review, proceed to Stage 4 — Visual Design and Design System.
+The section design work will begin with the Hero section once those components have been reviewed.

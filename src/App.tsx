@@ -1,42 +1,53 @@
-/**
- * Pantalla temporal de inicialización.
- *
- * No representa el diseño definitivo del portfolio: solo confirma que la
- * estructura del proyecto está operativa. Se eliminará cuando comience el
- * desarrollo de las secciones reales.
- */
-function CodeIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-10"
-    >
-      <path d="m8 6-6 6 6 6" />
-      <path d="m16 6 6 6-6 6" />
-      <path d="M14 4 10 20" />
-    </svg>
-  )
+import { Navbar } from "@/components/layout/Navbar"
+import { NAVBAR_SECTIONS } from "@/components/layout/navbar-sections"
+import { useTheme } from "@/hooks/use-theme"
+
+function capitalize(label: string) {
+  return label.charAt(0).toUpperCase() + label.slice(1)
 }
 
 export default function App() {
-  return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 text-center">
-      <CodeIcon />
+  const { theme, toggleTheme } = useTheme()
 
-      <div className="flex flex-col gap-2">
-        <h1 className="font-mono text-2xl font-semibold tracking-[0.18em] sm:text-3xl">
-          VFH PORTFOLIO v3
-        </h1>
-        <p className="font-mono text-xs tracking-[0.3em] opacity-60">
-          PROJECT INITIALIZED
-        </p>
-      </div>
-    </main>
+  return (
+    <>
+      <a
+        href="#contenido"
+        className="sr-only font-mono focus:not-sr-only focus:fixed focus:top-[calc(84px+env(safe-area-inset-top,0px))] focus:left-3 focus:z-[60] focus:rounded-lg focus:border focus:border-brand focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus:outline-none focus:ring-2 focus:ring-brand"
+      >
+        Saltar al contenido
+      </a>
+
+      <div className="site-background" aria-hidden="true" />
+
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+
+      <main
+        id="contenido"
+        tabIndex={-1}
+        className="relative z-10 pt-[calc(96px+env(safe-area-inset-top,0px))]"
+        style={{
+          fontFamily:
+            '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace',
+        }}
+      >
+        {NAVBAR_SECTIONS.map((section) => (
+          <section
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-title`}
+            className="flex min-h-svh scroll-mt-[calc(96px+env(safe-area-inset-top,0px))] items-start px-6 pt-8"
+          >
+            <h2
+              id={`${section.id}-title`}
+              tabIndex={-1}
+              className="text-3xl font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            >
+              {capitalize(section.label)}
+            </h2>
+          </section>
+        ))}
+      </main>
+    </>
   )
 }

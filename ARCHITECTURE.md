@@ -44,6 +44,7 @@ The current source structure is:
 src/
 ├── assets/
 ├── components/
+│   ├── layout/
 │   └── ui/
 ├── hooks/
 ├── lib/
@@ -58,8 +59,9 @@ src/
 
 - `assets/`: Images, fonts and other static assets imported by the application.
 - `components/`: Application components organized according to their purpose.
-- `components/ui/`: Shared UI components, including selected ShadCN components.
-- `hooks/`: Custom React hooks when reusable stateful or lifecycle logic is needed.
+- `components/layout/`: Structural application components; currently the navigation shell and the section registry it uses.
+- `components/ui/`: Shared interface components, including the configured ShadCN foundation and the project-owned interface components.
+- `hooks/`: Reusable React hooks; currently the theme state hook.
 - `lib/`: Shared utilities, helpers and library configuration.
 - `styles/`: Global styles, design tokens and shared styling configuration.
 - `App.tsx`: Main application component and composition entry point.
@@ -123,7 +125,9 @@ Current configuration:
 - Base color: `neutral` (configuration default, not the official project palette).
 - Component directory: `src/components/ui/`.
 
-The directory currently has no generated ShadCN components.
+`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `badge` and `Spin`.
+
+No ShadCN component has been generated yet. ShadCN remains the configured foundation for components added later.
 
 Add components progressively, only when needed.
 
@@ -138,11 +142,11 @@ Follow the exclusive icon-source conventions defined in `AGENTS.md`:
 
 ### Theme Toggle
 
-The theme toggle must use the Toggles library specified in `DESIGN.md`.
+The theme toggle uses the `Spin` component from the Toggles library, selected and approved by the user.
 
-The user must select the exact component before implementation.
+It is rendered in `src/components/ui/spin.tsx` and driven by the theme state hook.
 
-Do not introduce an alternative toggle library.
+Do not introduce an alternative toggle library or replace the selected component without approval.
 
 ## 7. State Management
 
@@ -154,7 +158,11 @@ Zustand is not part of the current installed baseline.
 
 Do not introduce global state preemptively.
 
-Theme state and any other shared state should be implemented according to actual application needs when those features are developed.
+Theme state is currently the only shared state.
+
+It lives in `useTheme()` (`src/hooks/use-theme.ts`), is read once in `App.tsx` and passed to the navigation as props. The hook applies the `dark` and `light` classes to `<html>`.
+
+The selection is not persisted and no global provider or store is used. Other shared state should be introduced only when a real requirement appears.
 
 ## 8. Forms and External Integrations
 
@@ -168,7 +176,7 @@ Evaluate the simplest suitable solution when implementing the contact form and o
 
 React Hook Form is not part of the current installed baseline.
 
-## 9. Routing and Application Scope
+## 9. Navigation and Application Scope
 
 The current product is a single-page portfolio landing page.
 
@@ -177,6 +185,41 @@ React Router is not installed and is not required by the current scope.
 Do not introduce client-side routing unless the product requirements change and justify it.
 
 Keep navigation aligned with the five official sections.
+
+### In-page Navigation
+
+Navigation between the five sections uses native anchor links. No client-side router is involved.
+
+- Sections expose stable IDs and a `scroll-margin-top` that compensates the fixed header.
+- A skip link to `#contenido` is the first focusable element in the document.
+- The header is fixed and collapses the section links into a disclosure menu below 861px.
+- A back-to-top control returns to the top of the page and is hidden and inert while it is not needed.
+- Anchor clicks keep native browser behavior, including hash updates and history entries.
+
+### Scrollspy
+
+The active section is detected with the native `IntersectionObserver` API.
+
+- A 120px activation line, measured from the top of the viewport, defines when a section becomes active.
+- The observer watches a 48px band at that line, so it only reacts when a section boundary enters or leaves it.
+- The active section is computed from section positions at most once per animation frame, and the state is updated only when the identifier changes.
+- The last section always becomes active at the bottom of the page.
+- Exactly one navigation link carries `aria-current="location"`.
+- Manual scrolling never writes to the URL hash.
+- While an anchor navigation is scrolling, the active link stays locked to the destination. The lock is released on arrival, when the page moves away from the destination, or on manual input.
+
+### Mobile Menu and Focus
+
+- The mobile menu is a disclosure: the trigger exposes `aria-expanded` and `aria-controls`, and the navigation becomes inert while the menu is closed.
+- Escape closes the menu and returns focus to the trigger. An outside click closes it as well. No focus trap is used.
+- After selecting a section from the menu, focus moves to the destination heading (`${id}-title`) in the next animation frame, without altering the scroll position.
+- Section headings receive `tabIndex={-1}` so they can be focused programmatically without entering the tab order.
+
+### Known Limitation
+
+Direct navigation to a URL with a fragment, such as `/#proyectos`, does not scroll to the section when the SPA loads, because the target does not exist yet when the browser processes the fragment.
+
+This behavior is recorded as a pending improvement in `docs/roadmap.md` and does not affect the approved navigation behavior.
 
 ## 10. Code Quality and Maintainability
 

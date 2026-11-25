@@ -1,0 +1,96 @@
+/*
+ * Spinner — decorative Braille activity indicator.
+ *
+ * Each frame is absolutely positioned inside the same fixed cell. Only its
+ * visibility changes, so the container and the glyph stay anchored: no
+ * translate, no layout recalculation and no subpixel re-rasterization.
+ */
+
+.spinner {
+  --spinner-size: 18px;
+  --spinner-duration: 900ms;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1.12em;
+  overflow: hidden;
+  font-size: var(--spinner-size);
+  line-height: 1;
+  color: currentColor;
+  vertical-align: -0.12em;
+  user-select: none;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  visibility: hidden;
+  animation: frame-cycle var(--spinner-duration) linear infinite;
+  animation-delay: calc(var(--spinner-duration) / 10 * var(--frame-index));
+}
+
+/* Stable base state: the first frame is also the reduced-motion frame. */
+.frame:first-child {
+  visibility: visible;
+}
+
+@keyframes frame-cycle {
+  0%,
+  9.99% {
+    visibility: visible;
+  }
+
+  10%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+.paused .frame {
+  animation-play-state: paused;
+}
+
+/* Semantic tones — existing Catppuccin Frappé / Latte tokens only. */
+.inherit {
+  color: inherit;
+}
+
+.primary {
+  color: var(--primary);
+}
+
+.secondary {
+  color: var(--muted-foreground);
+}
+
+.brand {
+  color: var(--brand);
+}
+
+.success {
+  color: var(--success);
+}
+
+.info {
+  color: var(--info);
+}
+
+.warning {
+  color: var(--warning);
+}
+
+.danger {
+  color: var(--destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    animation: none;
+  }
+}

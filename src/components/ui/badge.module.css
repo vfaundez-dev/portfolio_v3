@@ -1,0 +1,95 @@
+/*
+ * Badges — VFH Portfolio v3
+ *
+ * Approved BA1 (live) and BA2 (status) treatments with the
+ * "E — Balanced Glow" lighting from DESIGN.md §8.
+ * Colors come from the semantic tokens in src/styles/globals.css.
+ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 3px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: default;
+  transition:
+    color 250ms,
+    border-color 250ms,
+    box-shadow 250ms;
+}
+
+/* BA1 — live dot with a 1.6s ping */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background-color: var(--success);
+  animation: badge-ping 1.6s ease-out infinite;
+  animation-delay: 0.3s;
+}
+
+@keyframes badge-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0.6em transparent;
+  }
+}
+
+.live:hover {
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--success) 16%, transparent),
+    0 0 14px color-mix(in srgb, var(--success) 22%, transparent),
+    0 0 4px color-mix(in srgb, var(--success) 8%, transparent) inset;
+}
+
+.live:hover .dot {
+  filter: drop-shadow(
+    0 0 5px color-mix(in srgb, var(--success) 25%, transparent)
+  );
+}
+
+/* BA2 — static E treatment + blinking block cursor */
+.status {
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--success) 12%, transparent);
+}
+
+.cursor {
+  color: var(--success);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--success) 25%, transparent);
+  animation: badge-blink 1s step-end infinite;
+}
+
+@keyframes badge-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+
+  .dot {
+    animation: none;
+  }
+
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
