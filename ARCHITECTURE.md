@@ -45,6 +45,8 @@ src/
 ├── assets/
 ├── components/
 │   ├── layout/
+│   ├── sections/
+│   │   └── hero/
 │   └── ui/
 ├── hooks/
 ├── lib/
@@ -60,8 +62,9 @@ src/
 - `assets/`: Images, fonts and other static assets imported by the application.
 - `components/`: Application components organized according to their purpose.
 - `components/layout/`: Structural application components; currently the navigation shell and the section registry it uses.
+- `components/sections/`: Page-section compositions. The Hero section lives in `sections/hero/` with its Roles module and Terminal components.
 - `components/ui/`: Shared interface components, including the configured ShadCN foundation and the project-owned interface components.
-- `hooks/`: Reusable React hooks; currently the theme state hook.
+- `hooks/`: Reusable React hooks; currently the theme state hook and the reduced-motion preference hook.
 - `lib/`: Shared utilities, helpers and library configuration.
 - `styles/`: Global styles, design tokens and shared styling configuration.
 - `App.tsx`: Main application component and composition entry point.
@@ -112,6 +115,9 @@ The project uses the `@/` import alias for the `src/` directory.
 - Use custom CSS when it provides a clearer or more maintainable solution.
 - Avoid unnecessary combinations of inline styles, custom CSS and utility classes for the same element.
 - Maintain consistency with `DESIGN.md`.
+- Keep section-specific effect variables, such as the Hero's G3 and Roles inks, inside their CSS module. Promote a value to a global token only when it becomes a cross-section decision.
+- Theme-specific overrides inside CSS Modules use `:global(.light)`.
+- JetBrains Mono is stored as a local WOFF2 asset with its OFL license under `src/assets/fonts/` and declared once in `globals.css`. The application must not depend on an external font service.
 
 Do not introduce another styling framework or CSS architecture without approval.
 
@@ -125,7 +131,7 @@ Current configuration:
 - Base color: `neutral` (configuration default, not the official project palette).
 - Component directory: `src/components/ui/`.
 
-`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `badge` and `Spin`.
+`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `badge`, `Spinner` and `Spin`. The Hero uses `ButtonLink`, `Badge` and `Spinner`; `Spin` remains the Navbar theme selector.
 
 No ShadCN component has been generated yet. ShadCN remains the configured foundation for components added later.
 
@@ -158,7 +164,7 @@ Zustand is not part of the current installed baseline.
 
 Do not introduce global state preemptively.
 
-Theme state is currently the only shared state.
+Theme state remains the only shared state. The Hero's role rotation and terminal sequence use local component state, while `useReducedMotion()` (`src/hooks/use-reduced-motion.ts`) shares the media-query preference between those two components.
 
 It lives in `useTheme()` (`src/hooks/use-theme.ts`), is read once in `App.tsx` and passed to the navigation as props. The hook applies the `dark` and `light` classes to `<html>`.
 

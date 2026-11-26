@@ -1,6 +1,19 @@
 @import "tailwindcss";
 
 /*
+ * JetBrains Mono — WOFF2 variable oficial.
+ * Fuente: https://github.com/JetBrains/JetBrainsMono
+ * Licencia: SIL Open Font License 1.1 (src/assets/fonts/OFL.txt).
+ */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../assets/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+}
+
+/*
  * Variante `dark` basada en la clase `.dark` (patrón de shadcn/ui para Tailwind CSS 4).
  * El tema oscuro Frappé se declara en :root; el tema claro Latte se activa con
  * la clase `.light` en <html>. La clase `dark` debe permanecer en <html> para que
@@ -201,6 +214,10 @@
  * resuelve su valor según el tema activo (Frappé o Latte) en el punto de uso.
  * ------------------------------------------------------------------------- */
 @theme inline {
+  /* Tipografía */
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
   /* Semánticos generales */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -370,5 +387,8 @@
   body {
     @apply text-foreground;
     background-color: var(--site-background);
+    font-family:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+      monospace;
   }
 }

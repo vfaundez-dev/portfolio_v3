@@ -131,6 +131,7 @@ Completed work:
   - Responsive behavior.
   - Frappé and Latte adaptations.
 - Document the approved project-card specifications in `DESIGN.md`.
+- Define and approve the Hero composition and its Roles module visual direction.
 
 Remaining work:
 
@@ -150,7 +151,9 @@ Reference: `DESIGN.md`.
 
 ### Stage 5 — Section Design and Composition
 
-**Status: Pending**
+**Status: In Progress**
+
+The Hero composition and its Roles module are designed and approved. Hero is complete. Perfil, Proyectos, Habilidades and Contacto remain pending.
 
 Define the composition, content hierarchy and responsive behavior of each official section.
 
@@ -182,6 +185,8 @@ The five official sections must remain in their approved order.
 
 Implement the approved designs in the React application.
 
+The Navbar and Hero are complete and documented. The remaining sections are pending.
+
 Completed work:
 
 - Implement the navigation shell: fixed header, responsive menu, theme selector, skip link and back-to-top control.
@@ -192,6 +197,12 @@ Completed work:
 - Integrate the approved B1–B4 button interactions.
 - Integrate the approved CRT Activation + Phosphor Pulse click effect, including its compatibility sequence with B1.
 - Validate the button components with `pnpm typecheck` and `pnpm build`.
+- Integrate JetBrains Mono locally with its WOFF2 asset and OFL license.
+- Implement the Hero, RoleModule and Terminal components with the approved visual treatment.
+- Integrate the Hero with the fixed Navbar, anchors, scrollspy and mobile focus flow.
+- Validate the Hero at desktop, intermediate and mobile widths, both themes and reduced motion.
+- Complete the joint Navbar + Hero composition validation.
+- Document the definitive Navbar and Hero implementation.
 
 Remaining work:
 
@@ -249,13 +260,29 @@ Deployment and publication details will be defined when release preparation is r
 
 ## 4. Pending Improvements and Known Issues
 
-The following items have been identified but are not resolved or approved for implementation.
+The following items have been identified but are not resolved or approved for implementation. The Navbar and Hero composition is complete; these items are content, contrast or product decisions that remain open.
 
 ### Direct URL hash loading
 
 Opening a URL with a fragment, such as `/#proyectos` or `/#contacto`, does not scroll to the corresponding section when the SPA loads, because the section does not exist yet when the browser processes the fragment.
 
 This behavior does not affect the approved navigation implementation and does not invalidate it.
+
+### Hero content and links
+
+The Hero preserves the content from the approved visual reference. The following items still require user confirmation before the page can be considered content-complete:
+
+- `+4 Años de Experiencia`, `+15 Proyectos Completados` and `Cafés Consumidos`.
+- The professional description.
+- The final destination of `Descargar CV`, which currently uses a placeholder link.
+
+### Hero Latte contrast
+
+The approved Latte visuals use the existing muted and success tokens for the description, statistics and terminal secondary text, and the G3 sky stop in the title. Their calculated contrast is below WCAG AA at the current sizes. A correction using existing tokens remains pending approval; no color was changed silently.
+
+### Hero Roles pause
+
+The approved Hero does not include a pause control for the roles rotation. Rotation stops only under reduced motion. Adding a visible pause affordance remains a pending product decision.
 
 The former Chip hover discrepancy no longer applies: the `Chip` component was removed because it had no remaining usage or planned purpose.
 
@@ -277,10 +304,8 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The visual design stage remains in progress, and the navigation shell has already been implemented and approved within Stage 6.
+The visual design and implementation stages remain in progress for Perfil, Proyectos, Habilidades and Contacto. The Navbar and Hero are implemented, validated and documented; both sections are complete.
 
 The next immediate milestone is:
 
-**Review and prepare the shared auxiliary components required by the portfolio.**
-
-The section design work will begin with the Hero section once those components have been reviewed.
+**Review this documentation update, then begin the Perfil section.**

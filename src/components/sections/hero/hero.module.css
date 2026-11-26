@@ -1,0 +1,456 @@
+/* Hero — approved composition, G3 title, actions and statistics. */
+
+.hero {
+  /* G3 palette: approved hero_v3 values. These are component-scoped. */
+  --g3-sky: #99d1db;
+  --g3-pink: #f4b8e4;
+  --g3-base-start: var(--syntax-keyword);
+  --g3-base-blue: var(--syntax-function);
+  --g3-base-end: var(--g3-sky);
+  --g3-upper-start: var(--g3-pink);
+  --g3-upper-mid: var(--syntax-number);
+  --g3-lower-start: var(--info);
+  --g3-lower-mid: var(--brand);
+
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 32px) clamp(64px, 8vw, 96px);
+  scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px));
+}
+
+:global(.light) .hero {
+  --g3-sky: #04a5e5;
+  --g3-pink: #ea76cb;
+}
+
+/*
+ * Desktop: occupy the available viewport below the fixed Navbar and center
+ * the grid vertically. The 96px offset is the existing main offset:
+ * Navbar top (10px) + Navbar height (64px) + main gap (22px).
+ * The bottom spacing moves outside the min-height so the Hero can center
+ * against the viewport and Perfil starts below the first screen.
+ */
+@media (min-width: 1024px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 96px - env(safe-area-inset-top, 0px));
+    padding-bottom: 0;
+    margin-bottom: clamp(64px, 8vw, 96px);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.intro {
+  min-width: 0;
+}
+
+.badgeWrap {
+  margin-bottom: 22px;
+}
+
+/*
+ * Hero-specific BA1 sizing from the approved composition. The doubled local
+ * selector guarantees the override over the shared Badge module. The hover
+ * rule restores the approved success ink without touching the component.
+ */
+.heroBadge.heroBadge {
+  padding: 3px 10px;
+  color: color-mix(in srgb, var(--foreground) 62%, var(--muted-foreground));
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.heroBadge.heroBadge:hover {
+  color: var(--success);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05em;
+  margin: 0 0 18px;
+  font-size: clamp(2.4rem, 5.7vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.greeting {
+  color: var(--foreground);
+  font-size: 0.64em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/*
+ * G3 — gradient glitch. Base gradient of nine stops with a continuous flow;
+ * the decorative copies create the brief upper/lower displacement flashes.
+ */
+.g3 {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--g3-base-start) 0%,
+    var(--g3-base-blue) 12.5%,
+    var(--g3-base-end) 25%,
+    var(--g3-base-blue) 37.5%,
+    var(--g3-base-start) 50%,
+    var(--g3-base-blue) 62.5%,
+    var(--g3-base-end) 75%,
+    var(--g3-base-blue) 87.5%,
+    var(--g3-base-start) 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-g3-flow 6.4s linear infinite;
+}
+
+.g3::before,
+.g3::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.g3::before {
+  background-image: linear-gradient(
+    90deg,
+    var(--g3-upper-start),
+    var(--g3-upper-mid) 55%,
+    var(--g3-upper-start)
+  );
+  clip-path: inset(0 0 55% 0);
+  animation: hero-g3-a 4.5s infinite;
+}
+
+.g3::after {
+  background-image: linear-gradient(
+    90deg,
+    var(--g3-lower-start),
+    var(--g3-lower-mid) 55%,
+    var(--g3-lower-start)
+  );
+  clip-path: inset(58% 0 0 0);
+  animation: hero-g3-b 4.5s infinite;
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .g3,
+  .statValue {
+    color: var(--foreground);
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+    animation: none;
+  }
+
+  .g3::before,
+  .g3::after {
+    display: none;
+  }
+}
+
+@keyframes hero-g3-a {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  91% {
+    opacity: 1;
+    transform: translateX(7px);
+  }
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+  96% {
+    opacity: 1;
+    transform: translateX(-5px);
+  }
+  98% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes hero-g3-b {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  92% {
+    opacity: 1;
+    transform: translateX(-6px);
+  }
+  94% {
+    opacity: 0;
+    transform: none;
+  }
+  97% {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+  99% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes hero-g3-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.description {
+  max-width: 58ch;
+  margin: 0 0 28px;
+  color: var(--muted-foreground);
+  font-size: clamp(15.5px, 0.25vw + 12.8px, 16.2px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+/* Statistics: blueprint line + phosphor shimmer. */
+.blueprint {
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand) 50%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+  animation: hero-march 15s linear infinite;
+}
+
+@keyframes hero-march {
+  to {
+    background-position: 24px 0;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 22px 0 0;
+  list-style: none;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 22px;
+}
+
+.stats li:first-child {
+  padding-left: 0;
+}
+
+.stats li:last-child {
+  padding-right: 0;
+}
+
+.statValue {
+  --stat-shimmer: linear-gradient(
+    90deg,
+    var(--success) 0%,
+    color-mix(in srgb, var(--success) 55%, var(--foreground)) 50%,
+    var(--success) 100%
+  );
+
+  width: fit-content;
+  color: transparent;
+  background-image: var(--stat-shimmer);
+  background-size: 220% 100%;
+  background-repeat: repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(1.787rem, 2.888vw, 2.328rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  animation: hero-shimmer 7s linear infinite;
+}
+
+:global(.light) .statValue {
+  --stat-shimmer: linear-gradient(
+    90deg,
+    var(--success) 0%,
+    color-mix(in srgb, var(--success) 45%, var(--site-background)) 50%,
+    var(--success) 100%
+  );
+}
+
+.statValueIcon {
+  animation: none;
+  background-image: none;
+  -webkit-text-fill-color: initial;
+}
+
+.statIcon {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+  background-image: var(--stat-shimmer);
+  background-size: 220% 100%;
+  background-repeat: repeat-x;
+  animation: hero-shimmer 7s linear infinite;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.94 9.39a10 10 0 0 1 .232 -.218a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828a4 4 0 1 0 0 5.656a10 10 0 0 0 .234 -.219'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.94 9.39a10 10 0 0 1 .232 -.218a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828a4 4 0 1 0 0 5.656a10 10 0 0 0 .234 -.219'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+@keyframes hero-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+.statLabel {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.terminalColumn {
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .grid {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+/* Mobile: raise the title floor so the name does not look undersized. */
+@media (max-width: 767px) {
+  .title {
+    font-size: clamp(2.6rem, 5.7vw, 3.9rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 519px) {
+  .stats li {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px 0;
+  }
+
+  .stats li {
+    padding: 0;
+  }
+
+  .statLabel {
+    font-size: 12.18px;
+  }
+}
+
+@media (max-width: 320px) {
+  .statLabel {
+    font-size: 10.83px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g3 {
+    animation: none !important;
+    background-position: 0% 50%;
+  }
+
+  .g3::before,
+  .g3::after {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+  }
+
+  .statValue {
+    animation: none;
+    background-position: 35% 50%;
+  }
+
+  .statIcon {
+    animation: none;
+    background-position: 35% 50%;
+  }
+
+  .blueprint {
+    animation: none;
+  }
+}

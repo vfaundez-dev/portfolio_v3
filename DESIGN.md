@@ -58,12 +58,13 @@ JetBrains Mono is the project typeface.
 
 The approved typography baseline is:
 
-- Font family: JetBrains Mono.
-- Font weights: 400, 500 and 600.
+- Font family: JetBrains Mono, loaded locally from the project's WOFF2 asset.
+- Font weights: 400, 500 and 600, plus 800 for the approved Hero display title and statistics.
 - Base text: 16px.
 - Secondary text: 14px.
 - Metadata: 12px.
-- Display text: 36–52px.
+- Display text: 36–52px, with the approved Hero title exception up to 62.4px (3.9rem) on desktop and a 41.6px (2.6rem) floor below 768px. The Hero name may wrap to two lines at 390/340.
+- The Hero greeting remains 0.64em of the title to preserve the hierarchy.
 - Section and major titles: 26–32px.
 - Subtitles: 20px.
 - Highlight text: 18px.
@@ -89,6 +90,8 @@ The previously established useful content width is approximately 1216px.
 | 1024px and above | 32px |
 
 The content must remain visually balanced and must not stretch excessively on large screens.
+
+The approved Hero uses a section-specific fluid horizontal padding of `clamp(16px, 4vw, 32px)` inside the 1280px container. This preserves the approved composition at intermediate widths and is the reference for future section containers.
 
 ## 5. Responsive Design
 
@@ -133,6 +136,8 @@ The approved reference values for vertical spacing between sections are:
 | 1024px and above | 96px |
 
 Preserve these values as the baseline. They may be evaluated and adjusted during actual landing page construction if necessary.
+
+The Hero uses a viewport-based minimum height on desktop and preserves its approved top inset and bottom spacing. Its specific behavior is documented in §8 Hero.
 
 ### Component Spacing
 
@@ -452,6 +457,60 @@ The navigation bar is a fixed application shell that remains available while scr
 - Transitions are suppressed when `prefers-reduced-motion` is enabled.
 
 Scrollspy, history behavior and focus management are specified in `ARCHITECTURE.md`.
+
+### Hero
+
+The Hero follows the approved `hero_v3` composition and is implemented as a section inside the existing `<main>`, not as a separate application shell.
+
+#### Container and Navbar coexistence
+
+- Centered 1280px container with the approved horizontal padding from §4.
+- The fixed Navbar keeps its approved 64px height and 1100px maximum width. The 1100px Navbar and the 1280px Hero container are both preserved, so their edges do not align at every viewport. No compensating change was made.
+- The main content offset is 96px: Navbar top 10px + height 64px + existing 22px gap. The Hero keeps its 8px top inset inside the centered content box. Below 1024px, natural flow starts at 104px.
+- On desktop (≥1024px), the Hero uses `min-height: calc(100svh - 96px - env(safe-area-inset-top, 0px))` and flex-centers the grid. It has no fixed height and grows with content. The approved bottom spacing `clamp(64px, 8vw, 96px)` is applied as margin below the min-height, so Perfil starts after the Hero and does not appear partially in the first screen.
+- Below 1024px, the Hero keeps natural content flow: at 768–1023px the content is taller than the viewport, so no min-height or centering is applied; on mobile the height is fully content-driven.
+- The terminal moves with the centered grid; it is not repositioned in isolation. The reflow caused by the Roles module is natural.
+
+#### Composition
+
+- Two columns with a `1.5fr / 1fr` ratio and a 48px gap. The gap becomes 32px below 1100px and the layout becomes one column below 1024px with a 44px gap. In one column, the terminal is capped at 640px.
+- The badge is BA1 with a Hero-specific 14px size, `3px 10px` padding and mixed foreground/secondary ink. The shared Badge component retains its documented 13px and `3px 12px` treatment.
+- The title uses the approved display sizes and weight 800 from §3, including the mobile floor. G3 uses component-scoped effect variables: its base stops reuse syntax, info and brand tokens, while the approved sky/pink stops remain local to the Hero and are not promoted to global palette tokens.
+- Statistics use the Blueprint Markers line and Phosphor Shimmer with existing success, foreground and site-background tokens.
+
+#### Roles module
+
+- Real dashed frame with a 10px dash, 5px gap and 1.5px stroke, plus the integrated `roles.conf` legend.
+- Three roles in the approved order. The active role uses the inverse BIOS surface, a 1.5s rotation and `aria-current="true"`.
+- Role names and the `|` separators use weight 600. The `roles.conf` legend keeps 400, the `3/3` counter keeps its existing 600, and the spinner, frame and module keep their previous weights.
+- CRT treatment is limited to horizontal scanlines and a soft phosphor glow. It has no white selection line, luminous sweep or lateral mask.
+- The shared 10-frame Braille spinner runs at 900ms in a fixed cell; the `3/3` counter is aligned to the right.
+- The indicator moves below the list when the module container is below 680px. Separators disappear below 400px of viewport width.
+- Module ink uses the warning token in Frappé and a warning/foreground mix in Latte.
+- Reduced motion stops the rotation and the shell/phosphor animations; the spinner remains frozen on its first frame.
+- No pause control is included; only reduced motion stops the rotation.
+
+#### Terminal
+
+- Terminal frame with a `vfh@dev: ~/portfolio` bar, window controls, horizontal scanlines and a slow phosphor sweep.
+- The reveal sequence runs from 300ms to 3100ms; the progress transition is 180ms and the sweep is 10s. The terminal is decorative and is fully revealed under reduced motion.
+- It uses existing background, border, success, info, brand and highlight tokens. No external assets are requested.
+
+#### Responsive reference
+
+- 1440/1280: two columns; the Hero fills the available viewport, centers the grid, and Perfil stays below the first screen.
+- 1024: two columns; min-height/centering applies and the Roles indicator moves below the list.
+- 900/768: one column; content is taller than the viewport, so natural flow is used.
+- 390/340: single column; natural height; separators hidden; the title follows the §3 mobile rule; statistics remain in three columns at 390 and become one column at 340.
+- Column gaps, the single-column terminal cap and horizontal padding are defined in Composition and §4.
+
+#### Accessibility
+
+- The Hero provides the page `h1` with `id="inicio-title"` and programmatic focus support for mobile navigation. Its accessible name is explicit, so the decorative G3 pseudo-elements do not duplicate the name in the accessibility tree.
+- The Roles module is a labelled group; the active role exposes `aria-current`; the decorative spinner and counter are hidden from assistive technology.
+- The terminal is a labelled figure; its window controls are decorative.
+- Buttons reuse `Button`/`ButtonLink` focus states and the approved CRT interaction.
+- Latte contrast of secondary text and success-based values remains under review; see `docs/roadmap.md`.
 
 ## 9. Accessibility and Interaction States
 
