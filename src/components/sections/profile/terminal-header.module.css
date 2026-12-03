@@ -1,0 +1,73 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 0 0 12px;
+  border-bottom: 0.5px solid var(--border);
+  background-color: var(--site-background);
+}
+
+.label {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--terminal-label-active, var(--muted-foreground));
+  font-size: 11px;
+  transition: color 0.2s;
+}
+
+.icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  height: 100%;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 100%;
+  color: var(--muted-foreground);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.control svg {
+  width: 13px;
+  height: 13px;
+}
+
+.control:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.close:hover {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .control {
+    transition: none;
+  }
+}

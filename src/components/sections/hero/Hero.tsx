@@ -1,11 +1,12 @@
 import { Badge } from "@/components/ui/badge"
 import { ButtonLink } from "@/components/ui/button-link"
+import { PROFILE } from "@/data/profile"
 
 import { RoleModule } from "./RoleModule"
 import { Terminal } from "./Terminal"
 import styles from "./hero.module.css"
 
-const NAME = "Vladimir Faundez"
+const NAME = PROFILE.identity.name
 
 function ArrowIcon() {
   return (

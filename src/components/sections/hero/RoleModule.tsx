@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react"
 
 import { Spinner } from "@/components/ui/spinner"
+import { PROFILE } from "@/data/profile"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 
 import styles from "./role-module.module.css"
 
-const ROLES = [
-  "Soporte IT",
-  "Desarrollador Fullstack",
-  "Automatizador RPA",
-] as const
+const ROLES = PROFILE.identity.roles
 
 const ROTATION_MS = 1500
 

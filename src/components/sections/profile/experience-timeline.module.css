@@ -1,0 +1,420 @@
+.timeline {
+  --t4-xs: 0.78rem;
+  --t4-sm: 0.875rem;
+  --t4-accent: var(--syntax-number);
+  --t4-text: var(--brand);
+  /* Catppuccin Lavender, local accent for the milestone roles. */
+  --t4-role: #babbf1;
+  --t4-muted: var(--muted-foreground);
+  --t4-line: var(--border);
+  --t4-dot: var(--muted-foreground);
+  --t4-crt-line: color-mix(
+    in srgb,
+    var(--site-background) 55%,
+    transparent
+  );
+  --t4-crt-vignette: color-mix(
+    in srgb,
+    var(--site-background) 55%,
+    transparent
+  );
+  --t4-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+:global(.light) .timeline {
+  --t4-accent: color-mix(
+    in srgb,
+    var(--syntax-number) 65%,
+    var(--foreground)
+  );
+  --t4-text: color-mix(in srgb, var(--brand) 40%, var(--foreground));
+  /* Latte Lavender is too light for small text; mix for 4.5:1 contrast. */
+  --t4-role: color-mix(
+    in srgb,
+    #7287fd 30%,
+    var(--foreground)
+  );
+  --t4-muted: color-mix(
+    in srgb,
+    var(--muted-foreground) 55%,
+    var(--foreground)
+  );
+  --t4-crt-line: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --t4-crt-vignette: color-mix(
+    in srgb,
+    var(--foreground) 14%,
+    transparent
+  );
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--t4-muted);
+  font-family: inherit;
+  font-size: var(--t4-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.pause svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.pause:hover {
+  border-color: var(--brand);
+  background-color: var(--muted);
+  color: var(--foreground);
+  box-shadow: 0 0 10px
+    color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.pause:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.pause[aria-pressed="true"] {
+  border-color: var(--brand);
+  color: var(--foreground);
+}
+
+.hint {
+  color: var(--t4-muted);
+  font-size: var(--t4-xs);
+}
+
+.scroll {
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 10px;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.line,
+.fill {
+  position: absolute;
+  height: 2px;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.line {
+  background-color: var(--t4-line);
+}
+
+.fill {
+  background-color: var(--t4-accent);
+  transition:
+    width 0.55s var(--t4-ease),
+    left 0.55s var(--t4-ease);
+}
+
+.steps {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  width: auto;
+  min-width: 0;
+  padding-right: 1.5rem;
+  scroll-snap-align: start;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 72px;
+}
+
+.role {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--t4-role);
+  font-size: calc(var(--t4-sm) + 1px);
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.period {
+  color: var(--t4-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid var(--t4-dot);
+  border-radius: 50%;
+  background-color: var(--background);
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+.dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--t4-dot);
+  transition: background-color 0.25s;
+}
+
+.step:hover .dot {
+  border-color: var(--t4-accent);
+}
+
+.active .dot {
+  border-color: var(--t4-accent);
+  background-color: var(--t4-accent);
+  animation: t4-ping 2s ease-out infinite;
+}
+
+.active .dot::after {
+  background-color: var(--background);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@keyframes t4-ping {
+  0% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--t4-accent) 45%, transparent);
+  }
+  75%,
+  100% {
+    box-shadow: 0 0 0 0.55rem transparent;
+  }
+}
+
+.window {
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(16px, 2.4vw, 22px);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 42%,
+      var(--t4-crt-vignette) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0 50%,
+      var(--t4-crt-line) 50% 100%
+    );
+  background-size:
+    100% 100%,
+    100% 2px;
+}
+
+.panelContent {
+  animation: t4-swap-in 0.4s var(--t4-ease);
+}
+
+@keyframes t4-swap-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.jobTitle {
+  margin: 0;
+  color: var(--t4-text);
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65em;
+  margin: 8px 0 10px;
+  color: var(--t4-muted);
+  font-size: var(--t4-xs);
+}
+
+.meta b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.sep {
+  color: var(--t4-line);
+}
+
+.description {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--t4-muted);
+  font-size: var(--t4-sm);
+  line-height: 1.65;
+}
+
+@container (max-width: 620px) {
+  .label {
+    height: 88px;
+  }
+}
+
+@media (max-width: 719px) {
+  .scroll {
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .track {
+    width: 100%;
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  .steps {
+    width: 100%;
+  }
+
+  .step {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    align-items: center;
+    padding-right: 0;
+    scroll-snap-align: none;
+  }
+
+  .label {
+    width: 100%;
+    height: 48px;
+    align-items: center;
+    padding: 0;
+    text-align: center;
+  }
+
+  .role {
+    font-size: clamp(10px, 2.2vw + 2.6px, 14px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .period {
+    display: none;
+  }
+
+  .panel {
+    padding: 16px 14px;
+  }
+
+  .jobTitle {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .dot {
+    animation: none;
+    box-shadow: none;
+  }
+
+  .panelContent {
+    animation: none;
+  }
+
+  .fill,
+  .dot,
+  .pause {
+    transition: none;
+  }
+}

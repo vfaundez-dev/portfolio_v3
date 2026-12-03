@@ -1,0 +1,8 @@
+.text {
+  max-width: 68ch;
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground));
+  font-size: clamp(0.875rem, 0.84rem + 0.12vw, 0.95rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar"
 import { NAVBAR_SECTIONS } from "@/components/layout/navbar-sections"
 import { Hero } from "@/components/sections/hero/Hero"
+import { Profile } from "@/components/sections/profile/Profile"
 import { useTheme } from "@/hooks/use-theme"
 
 function capitalize(label: string) {
@@ -35,22 +36,25 @@ export default function App() {
         <Hero />
 
         {NAVBAR_SECTIONS.filter((section) => section.id !== "inicio").map(
-          (section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              aria-labelledby={`${section.id}-title`}
-              className="flex min-h-svh scroll-mt-[calc(96px+env(safe-area-inset-top,0px))] items-start px-6 pt-8"
-            >
-              <h2
-                id={`${section.id}-title`}
-                tabIndex={-1}
-                className="text-3xl font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          (section) =>
+            section.id === "perfil" ? (
+              <Profile key={section.id} />
+            ) : (
+              <section
+                key={section.id}
+                id={section.id}
+                aria-labelledby={`${section.id}-title`}
+                className="flex min-h-svh scroll-mt-[calc(96px+env(safe-area-inset-top,0px))] items-start px-6 pt-8"
               >
-                {capitalize(section.label)}
-              </h2>
-            </section>
-          ),
+                <h2
+                  id={`${section.id}-title`}
+                  tabIndex={-1}
+                  className="text-3xl font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                >
+                  {capitalize(section.label)}
+                </h2>
+              </section>
+            ),
         )}
       </main>
     </>

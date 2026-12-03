@@ -137,7 +137,7 @@ The specific visual composition, interactions and responsive behavior belong to 
 - Spanish is the exclusive language for the current project scope.
 - An English version is outside the current scope.
 - The portfolio must actively communicate openness to new employment opportunities and professional projects.
-- Work modality (remote, hybrid or on-site) must not be displayed or communicated.
+- Work modality (remote, hybrid or on-site) must not be displayed or communicated, except for the approved Modality cell in the Profile Card. This exception must not be extended to other sections or content.
 
 ## 9. Out of Scope
 
@@ -145,7 +145,7 @@ The following are not part of the current product scope:
 
 - Separate landing pages or independent professional identities for each area.
 - An English-language version.
-- Displaying work modality.
+- Displaying work modality outside the approved Profile Card exception.
 - Invented or unverified professional information.
 - Additional landing page sections beyond the five defined in this document.
 

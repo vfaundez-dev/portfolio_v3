@@ -1,0 +1,114 @@
+.stats {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.status {
+  /* Catppuccin Crust, same local ink used by the approved button system. */
+  --stat-ink-strong: #232634;
+  --stat-tone: var(--brand);
+
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:global(.light) .status {
+  /*
+   * Latte accents are lighter than Frappé's. Darkening the approved Crust ink
+   * locally keeps every small label at or above 4.5:1 without repainting the
+   * approved powerline tones.
+   */
+  --stat-ink-strong: color-mix(in srgb, #232634 60%, #000);
+}
+
+.segment {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  margin-left: -9px;
+  padding: 9px 22px 9px 28px;
+  background-color: var(--stat-tone);
+  color: var(--stat-ink-strong);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 50%,
+    calc(100% - 10px) 100%,
+    0 100%,
+    10px 50%
+  );
+}
+
+.segment:first-child {
+  margin-left: 0;
+  padding-left: 16px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 50%,
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+}
+
+.toneBrand {
+  --stat-tone: var(--brand);
+}
+
+/* Approved reference: the highlight segment uses the syntax orange accent. */
+.toneHighlight {
+  --stat-tone: var(--syntax-number);
+}
+
+.toneSuccess {
+  --stat-tone: var(--success);
+}
+
+.toneWarning {
+  --stat-tone: var(--warning);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.value {
+  font-size: 1.3em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 640px) {
+  .status {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .segment,
+  .segment:first-child {
+    flex: initial;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    padding: 8px 16px;
+    clip-path: none;
+  }
+}
+
+@container (max-width: 300px) {
+  .segment,
+  .segment:first-child {
+    padding: 8px 12px;
+  }
+}
