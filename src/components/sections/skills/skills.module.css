@@ -1,0 +1,442 @@
+.section {
+  position: relative;
+  width: 100%;
+  scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px));
+}
+
+.inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px) clamp(64px, 8vw, 96px);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.tag {
+  flex: none;
+  color: var(--syntax-number);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.rule {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--border) 95%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.title {
+  /* Approved section sky stop, scoped to this section like the other ones. */
+  --skills-sky: #99d1db;
+
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0 16px;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--syntax-keyword) 0%,
+    var(--syntax-function) 12.5%,
+    var(--skills-sky) 25%,
+    var(--syntax-function) 37.5%,
+    var(--syntax-keyword) 50%,
+    var(--syntax-function) 62.5%,
+    var(--skills-sky) 75%,
+    var(--syntax-function) 87.5%,
+    var(--syntax-keyword) 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(1.75rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:global(.light) .title {
+  --skills-sky: #04a5e5;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .title {
+    color: var(--foreground);
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+}
+
+.intro {
+  max-width: 72ch;
+  margin: 0 0 38px;
+  color: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground));
+  font-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------------------
+ * Terminal rows (Design 01B)
+ *
+ * `--cat` is set inline per row from the category accent token. The `--sk-*`
+ * variables live here so both the row and its pills share one scope.
+ * ------------------------------------------------------------------------- */
+.rows {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* SK1 surfaces and effects */
+  --sk-surface: var(--card);
+  --sk-tint: 8%;
+  --sk-hover: color-mix(in srgb, var(--card) 45%, var(--site-background));
+  --sk-sheen: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --sk-sheen-strong: color-mix(in srgb, var(--foreground) 20%, transparent);
+  --sk-scan: color-mix(in srgb, var(--site-background) 24%, transparent);
+  --sk-scan-hover: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --sk-vignette: color-mix(in srgb, var(--site-background) 28%, transparent);
+  --sk-inner-shadow: 0 0 0 0 transparent;
+
+  /* Terminal ink: index, count and prompt */
+  --sk-ink: var(--muted-foreground);
+  --sk-prompt: var(--success);
+
+  border-top: 1px solid
+    color-mix(in srgb, var(--border) 70%, var(--foreground));
+}
+
+:global(.light) .rows {
+  --sk-surface: color-mix(in srgb, var(--card) 55%, var(--muted));
+  --sk-tint: 4%;
+  --sk-hover: color-mix(in srgb, var(--card) 82%, var(--muted));
+  --sk-sheen: color-mix(in srgb, var(--card) 78%, transparent);
+  --sk-sheen-strong: color-mix(in srgb, var(--card) 100%, transparent);
+  --sk-scan: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --sk-scan-hover: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --sk-vignette: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --sk-inner-shadow: inset 0 -2px 6px
+    color-mix(in srgb, var(--foreground) 4%, transparent);
+
+  /*
+   * Latte contrast fix (WCAG AA, 4.5:1).
+   * `--muted-foreground` and `--success` are too light on the Latte surface,
+   * including the 4% category tint applied on row hover. Mixing them towards
+   * `--foreground` keeps the approved hues without adding new colors.
+   */
+  --sk-ink: color-mix(in srgb, var(--muted-foreground) 45%, var(--foreground));
+  --sk-prompt: color-mix(in srgb, var(--success) 25%, var(--foreground));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(220px, 330px) minmax(0, 1fr);
+  gap: 18px 40px;
+  align-items: start;
+  padding: 17px 0;
+  border-bottom: 1px dashed
+    color-mix(in srgb, var(--border) 80%, transparent);
+  transition: background-color 180ms ease;
+}
+
+.row:hover {
+  background-color: color-mix(in srgb, var(--cat) 4%, transparent);
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.prompt {
+  flex: none;
+  color: var(--sk-prompt);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.index {
+  flex: none;
+  color: var(--sk-ink);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.suffix {
+  margin-left: 1px;
+  color: color-mix(in srgb, var(--cat) 55%, var(--muted-foreground));
+}
+
+.count {
+  flex: none;
+  margin-left: auto;
+  color: var(--sk-ink);
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.count::before {
+  content: "[";
+  margin-right: 3px;
+  color: var(--sk-prompt);
+}
+
+.count::after {
+  content: "]";
+  margin-left: 3px;
+  color: var(--sk-prompt);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech {
+  display: flex;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+ * Technology pills (approved SK1 treatment)
+ * ------------------------------------------------------------------------- */
+.pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  max-width: 100%;
+  padding: 6px 15px 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--cat) 38%, var(--border));
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--cat) var(--sk-tint),
+    var(--sk-surface)
+  );
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: default;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--cat) 18%, var(--sk-sheen)),
+    var(--sk-inner-shadow);
+  transition:
+    background-color 250ms var(--ease-out),
+    border-color 250ms var(--ease-out),
+    box-shadow 250ms var(--ease-out),
+    color 250ms var(--ease-out);
+}
+
+/* CRT screen-door: texture and vignette, always behind the content. */
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0 50%,
+      var(--sk-scan) 50% 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--destructive) 4%, transparent),
+      color-mix(in srgb, var(--success) 2%, transparent),
+      color-mix(in srgb, var(--info) 4%, transparent)
+    );
+  background-size:
+    100% 2px,
+    3px 100%;
+}
+
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    var(--sk-vignette) 100%
+  );
+}
+
+.pillText {
+  display: inline;
+}
+
+.pillIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  transition: filter 250ms var(--ease-out);
+}
+
+.pillIconWordmark {
+  width: 34px;
+}
+
+.logo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 250ms var(--ease-out);
+}
+
+.logoLight {
+  display: none;
+}
+
+.logoDark {
+  display: block;
+}
+
+:global(.light) .logoLight {
+  display: block;
+}
+
+:global(.light) .logoDark {
+  display: none;
+}
+
+.pillIconWordmark .logo {
+  width: 100%;
+  height: auto;
+}
+
+.pillFallback {
+  color: color-mix(in srgb, var(--cat) 65%, transparent);
+  transition: color 250ms var(--ease-out);
+}
+
+:global(.light) .pillFallback {
+  color: color-mix(in srgb, var(--cat) 45%, var(--foreground));
+}
+
+.pillFallback svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Light: lighter surface and a stronger border, as approved in SK1. */
+:global(.light) .pill {
+  border-width: 2px;
+  border-color: color-mix(in srgb, var(--cat) 30%, var(--border));
+}
+
+.pill:hover {
+  --sk-scan: var(--sk-scan-hover);
+  background-color: var(--sk-hover);
+  border-color: color-mix(in srgb, var(--cat) 80%, var(--border));
+  box-shadow:
+    inset 0 1px 0
+      color-mix(in srgb, var(--cat) 28%, var(--sk-sheen-strong)),
+    var(--sk-inner-shadow),
+    0 0 0 1px color-mix(in srgb, var(--cat) 48%, transparent),
+    0 0 9px color-mix(in srgb, var(--cat) 30%, transparent);
+}
+
+.pill:hover .pillIcon {
+  filter: drop-shadow(
+    0 0 5px color-mix(in srgb, var(--cat) 55%, transparent)
+  );
+}
+
+.pill:hover .logo {
+  opacity: 1;
+}
+
+.pill:hover .pillFallback {
+  color: var(--cat);
+}
+
+:global(.light) .pill:hover .pillFallback {
+  color: color-mix(in srgb, var(--cat) 65%, var(--foreground));
+}
+
+
+/* Approved responsive behaviour: two columns above 760px, one below. */
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px 0;
+  }
+
+  .list {
+    row-gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+
+  .pill,
+  .pillIcon,
+  .logo,
+  .pillFallback {
+    transition: none;
+  }
+}
