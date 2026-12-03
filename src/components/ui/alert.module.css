@@ -1,0 +1,166 @@
+/*
+ * AL1 — Alert system · VFH Portfolio v3
+ *
+ * Visual source: temp/previews/alerts-component_v1.html (approved).
+ * Colors come from the semantic tokens in src/styles/globals.css.
+ * The message always uses --foreground. The close focus ring uses --info,
+ * matching the approved preview.
+ */
+
+.alert {
+  /* Semantic accent. Each type overrides it. */
+  --c: var(--info);
+  /* Muted version used by the icon and the close hover. */
+  --tone: color-mix(in srgb, var(--c) 78%, var(--foreground));
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--c) 60%, transparent);
+  border-radius: 0;
+  animation: enter 280ms ease backwards;
+  transition:
+    opacity 250ms,
+    transform 250ms,
+    max-height 250ms,
+    padding 250ms,
+    border-width 250ms;
+}
+
+.base {
+  padding: 11px 12px;
+}
+
+.line {
+  padding: 8px 12px;
+}
+
+/* Types */
+.success {
+  --c: var(--success);
+}
+
+.info {
+  --c: var(--info);
+}
+
+.warning {
+  --c: var(--warning);
+}
+
+.error {
+  --c: var(--destructive);
+}
+
+.loading {
+  --c: var(--brand);
+}
+
+/* Neutral generic alert: solid secondary surface, foreground border. */
+.generic {
+  --c: var(--foreground);
+  background: var(--background);
+  border-color: color-mix(in srgb, var(--foreground) 42%, transparent);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--tone);
+}
+
+/* Latte: the dark foreground needs a larger share so the semantic icon
+   reaches 3:1 against its composed alert background. The close hover keeps
+   the shared `--tone` (78%) unchanged. */
+:global(.light) .icon {
+  color: color-mix(in srgb, var(--c) 50%, var(--foreground));
+}
+
+.icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.loading .icon svg {
+  animation: spin 1s linear infinite;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+}
+
+.line .message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+
+.close:hover {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
+}
+
+.close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Exit: fade, move right, collapse height, padding and border. */
+.alert.closing {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(10px);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert,
+  .alert .icon svg,
+  .close {
+    animation: none !important;
+    transition: none !important;
+  }
+}
