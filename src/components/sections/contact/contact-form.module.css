@@ -1,0 +1,456 @@
+/*
+ * Contact form — VIM fields, validation and AL1 slot.
+ *
+ * The panel shell, statusline and VIM variables come from contact.module.css.
+ */
+
+.form {
+  border-radius: 0 12px 12px 0;
+}
+
+.formBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px clamp(18px, 3vw, 32px) 26px;
+}
+
+.formIntro h3 {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.formIntro p {
+  margin: 4px 0 0;
+  color: var(--vim-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Fields with outlined floating labels */
+.field {
+  position: relative;
+  min-width: 0;
+}
+
+.field input,
+.field textarea,
+.pick {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  background-color: var(--vim-field);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    color-mix(in srgb, var(--info) 5%, transparent) 3px 4px
+  );
+  border: 1px solid var(--border);
+  border-top: 2px solid color-mix(in srgb, var(--info) 28%, var(--border));
+  border-radius: 0;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--info) 14%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--site-background) 60%, transparent);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.45s ease,
+    background-color 0.35s ease;
+}
+
+.field textarea {
+  height: auto;
+  min-height: 138px;
+  padding: 18px 14px 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: transparent;
+}
+
+.field label {
+  position: absolute;
+  top: 28px;
+  left: 14px;
+  z-index: 2;
+  padding: 0;
+  color: var(--vim-muted);
+  font-size: 12.5px;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  transition:
+    top 0.28s ease,
+    transform 0.28s ease,
+    color 0.28s ease,
+    background 0.28s ease;
+}
+
+.field textarea + label {
+  top: 18px;
+  transform: none;
+}
+
+.field input:focus,
+.field textarea:focus,
+.pick:focus-visible,
+.topicOpen .pick {
+  outline: none;
+  border-color: var(--vim-focus);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--info) 10%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--vim-focus) 85%, transparent),
+    0 0 6px color-mix(in srgb, var(--vim-focus) 55%, transparent),
+    0 0 20px color-mix(in srgb, var(--vim-focus) 28%, transparent);
+}
+
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:not(:placeholder-shown) + label {
+  top: 0;
+  left: 8px;
+  padding: 0 6px;
+  color: var(--vim-label);
+  background: linear-gradient(var(--vim-panel) 50%, var(--vim-field) 50%);
+  transform: translateY(-50%) scale(0.78);
+}
+
+/* Custom topic listbox */
+.selectField {
+  position: relative;
+}
+
+.selectField .topicLabel {
+  top: 0;
+  left: 8px;
+  z-index: 3;
+  padding: 0 6px;
+  color: var(--vim-label);
+  background: linear-gradient(var(--vim-panel) 50%, var(--vim-field) 50%);
+  transform: translateY(-50%) scale(0.78);
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.pickValue {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chev {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--vim-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition:
+    transform 0.18s,
+    color 0.18s;
+}
+
+.topicOpen .chev {
+  color: var(--vim-focus);
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.selectMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--site-background) 84%, var(--vim-panel));
+  border: 1px solid color-mix(in srgb, var(--vim-focus) 55%, var(--border));
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+.selectMenu[hidden] {
+  display: none;
+}
+
+.selectMenu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgb(0 0 0 / 0.24)),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 2px,
+      color-mix(in srgb, var(--info) 11%, transparent) 2px 3px
+    );
+}
+
+.option {
+  position: relative;
+  z-index: 1;
+  padding: 9px 10px;
+  color: var(--foreground);
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  outline: none;
+}
+
+.option:hover,
+.option:focus {
+  background: color-mix(in srgb, var(--info) 8%, transparent);
+}
+
+.option:focus {
+  outline: 1px solid var(--vim-focus);
+  outline-offset: -1px;
+}
+
+.option[aria-selected="true"] {
+  background: color-mix(in srgb, var(--info) 13%, transparent);
+  box-shadow: inset 2px 0 var(--info);
+}
+
+/* Validation */
+.field.invalid input,
+.field.invalid textarea,
+.field.invalid .pick {
+  border-color: var(--vim-error);
+  border-top-color: color-mix(in srgb, var(--vim-error) 70%, var(--border));
+}
+
+.field.invalid input:focus,
+.field.invalid textarea:focus,
+.field.invalid .pick:focus-visible,
+.field.invalid .topicOpen .pick {
+  box-shadow:
+    0 0 0 1px var(--vim-error),
+    0 0 6px color-mix(in srgb, var(--vim-error) 45%, transparent);
+}
+
+.field.invalid label,
+.field.invalid input:focus + label,
+.field.invalid textarea:focus + label,
+.field.invalid input:not(:placeholder-shown) + label,
+.field.invalid textarea:not(:placeholder-shown) + label {
+  color: var(--vim-error);
+}
+
+.field.invalid .chev {
+  color: var(--vim-error);
+}
+
+/* Per-field error (E1) */
+.fieldError {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 7px 0 0;
+  color: var(--vim-error);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.fieldError svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Reserved alert area */
+.alertSlot {
+  display: grid;
+  align-content: center;
+  min-height: 64px;
+  margin: 0;
+}
+
+.alertIdle {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 2px solid transparent;
+  color: var(--vim-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.alertIdle::before {
+  content: "▸";
+  margin-right: 8px;
+  color: var(--vim-label);
+  font-weight: 700;
+}
+
+/* Submit button: B1–B4 + CRT identity */
+.send {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 15px 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--vim-fill);
+  color: var(--vim-fill-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms,
+    background-color 250ms;
+}
+
+.send::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.12);
+  background:
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 0 0 / 10px 2px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 0 0 / 2px 10px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 100% 0 / 10px 2px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 100% 0 / 2px 10px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 0 100% / 10px 2px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 0 100% / 2px 10px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 100% 100% / 10px 2px,
+    linear-gradient(var(--vim-fill), var(--vim-fill)) 100% 100% / 2px 10px;
+  background-repeat: no-repeat;
+  transition:
+    opacity 150ms,
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.send:hover:not(:disabled)::before,
+.send:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.send:hover:not(:disabled),
+.send:focus-visible {
+  background-color: color-mix(
+    in srgb,
+    var(--vim-fill) 90%,
+    var(--site-background)
+  );
+  background-image: var(--vim-crt);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--vim-fill) 35%, transparent),
+    inset 0 0 22px rgb(255 255 255 / 0.22);
+}
+
+.send:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.send svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.send:hover:not(:disabled) svg,
+.send:focus-visible svg {
+  transform: translateX(2px);
+}
+
+.send:focus-visible {
+  outline: 2px solid var(--vim-focus);
+  outline-offset: 2px;
+}
+
+.send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Stacked form below 900px. */
+@media (max-width: 899px) {
+  .form {
+    border-radius: 0;
+  }
+
+  .formBody {
+    gap: 16px;
+    padding: 22px 18px 24px;
+  }
+
+  .formRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input,
+  .field textarea,
+  .pick,
+  .field label,
+  .chev,
+  .send,
+  .send::before,
+  .send svg {
+    transition: none;
+  }
+
+  .send:hover:not(:disabled) svg,
+  .send:focus-visible svg {
+    transform: none;
+  }
+
+  .send:hover:not(:disabled)::before,
+  .send:focus-visible::before {
+    transform: none;
+  }
+
+  .send:active:not(:disabled) {
+    transform: none;
+  }
+}

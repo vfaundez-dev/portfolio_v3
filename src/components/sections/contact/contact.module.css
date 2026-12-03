@@ -1,0 +1,687 @@
+/*
+ * Contact section — VIM composition.
+ *
+ * Port of the approved preview: profile card on the left, form on the right.
+ * Colors come from src/styles/globals.css plus section-local VIM variables.
+ */
+
+.section {
+  /* Catppuccin Crust local for the CRT screen, same precedent as the
+     project cards. It is not a new palette color. */
+  --vim-crust: #232634;
+
+  --vim-panel: color-mix(in srgb, var(--info) 9%, var(--card));
+  --vim-field: color-mix(in srgb, var(--site-background) 55%, var(--vim-panel));
+
+  --vim-fill: var(--info);
+  --vim-fill-ink: var(--primary-foreground);
+  --vim-bar-ink: var(--primary-foreground);
+  --vim-chip-bg: var(--primary-foreground);
+  --vim-chip-ink: var(--info);
+  --vim-label: var(--info);
+  --vim-muted: var(--muted-foreground);
+  --vim-ok: var(--success);
+  --vim-name-info: color-mix(in srgb, var(--info) 60%, var(--foreground));
+  --vim-name-kw: color-mix(in srgb, var(--syntax-keyword) 60%, var(--foreground));
+  --vim-tag: var(--syntax-number);
+  --vim-error: color-mix(in srgb, var(--destructive) 65%, var(--foreground));
+  --vim-focus: var(--info);
+
+  --vim-crt: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    color-mix(in srgb, var(--vim-fill-ink) 18%, transparent) 2px 3px
+  );
+  --vim-screen-line: color-mix(
+    in srgb,
+    var(--vim-crust) 86%,
+    var(--muted-foreground)
+  );
+
+  position: relative;
+  width: 100%;
+  scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px));
+}
+
+:global(.light) .section {
+  --vim-fill: color-mix(in srgb, var(--info) 40%, var(--foreground));
+  --vim-bar-ink: var(--primary-foreground);
+  --vim-chip-bg: var(--foreground);
+  --vim-chip-ink: var(--primary-foreground);
+  --vim-label: color-mix(in srgb, var(--info) 30%, var(--foreground));
+  --vim-muted: color-mix(in srgb, var(--muted-foreground) 70%, var(--foreground));
+  --vim-ok: color-mix(in srgb, var(--success) 30%, var(--foreground));
+  --vim-name-info: color-mix(in srgb, var(--info) 35%, var(--foreground));
+  --vim-name-kw: color-mix(in srgb, var(--syntax-keyword) 60%, var(--foreground));
+  --vim-tag: color-mix(in srgb, var(--syntax-number) 35%, var(--foreground));
+  --vim-error: color-mix(in srgb, var(--destructive) 80%, var(--foreground));
+  --vim-focus: color-mix(in srgb, var(--info) 25%, var(--foreground));
+}
+
+.inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px) clamp(64px, 8vw, 96px);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.tag {
+  flex: none;
+  color: var(--vim-tag);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.rule {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--border) 95%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.title {
+  /* Approved section sky stop, scoped to Contact. */
+  --contact-sky: #99d1db;
+
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0 34px;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--syntax-keyword) 0%,
+    var(--syntax-function) 12.5%,
+    var(--contact-sky) 25%,
+    var(--syntax-function) 37.5%,
+    var(--syntax-keyword) 50%,
+    var(--syntax-function) 62.5%,
+    var(--contact-sky) 75%,
+    var(--syntax-function) 87.5%,
+    var(--syntax-keyword) 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(1.75rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:global(.light) .title {
+  --contact-sky: #04a5e5;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--vim-focus);
+  outline-offset: 4px;
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .title {
+    color: var(--foreground);
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+}
+
+/* Composition */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--vim-panel);
+  border: 2px solid var(--foreground);
+}
+
+.profileCard {
+  border-radius: 12px 0 0 12px;
+}
+
+/* VIM statusline, shared with the form panel. */
+.statusline {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--vim-fill);
+  color: var(--vim-bar-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.statusMode {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 8px;
+  background: var(--vim-chip-bg);
+  color: var(--vim-chip-ink);
+}
+
+.statusFile {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Profile */
+.profileBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: 150px;
+  height: 150px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--info) 75%, transparent);
+  background: var(--secondary);
+}
+
+.avatarScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  overflow: hidden;
+  background-color: var(--vim-crust);
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--vim-screen-line) 0 1px,
+    transparent 1px 3px
+  );
+  box-shadow: inset 0 0 22px 2px rgb(8 9 14 / 0.8);
+}
+
+.avatarScreen img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.3) contrast(1.05) brightness(0.92);
+}
+
+.avatarScan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0.2) 0 1px,
+      rgb(255 255 255 / 0.018) 1px 3px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.38));
+}
+
+.avatarScan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -32%;
+  height: 32%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--info) 14%, transparent) 60%,
+    color-mix(in srgb, var(--info) 42%, transparent) 92%,
+    rgb(255 255 255 / 0.5) 97%,
+    transparent
+  );
+}
+
+.avatar:hover .avatarScan::after {
+  opacity: 1;
+  animation: avatarSweep 2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes avatarSweep {
+  0% {
+    top: -32%;
+  }
+  70%,
+  100% {
+    top: 100%;
+  }
+}
+
+.avatar::before,
+.avatar::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--info);
+}
+
+.avatar::before {
+  top: -10px;
+  left: -10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.avatar::after {
+  bottom: -10px;
+  right: -10px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* Availability */
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 3px 12px;
+  border: 1px solid var(--vim-ok);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--vim-ok);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.availability i {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  background: var(--vim-ok);
+  animation: availabilityFail 1.8s steps(1) infinite;
+}
+
+@keyframes availabilityFail {
+  0%,
+  14%,
+  19%,
+  27%,
+  40%,
+  52%,
+  62%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px 1px color-mix(in srgb, var(--success) 55%, transparent);
+  }
+  15%,
+  24%,
+  33%,
+  47%,
+  58% {
+    opacity: 0.15;
+    box-shadow: none;
+  }
+}
+
+/* Name */
+.name {
+  position: relative;
+  margin: 16px 0 0;
+  padding: 0 0.2em;
+  color: var(--foreground);
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+  cursor: default;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.name i {
+  display: inline-block;
+  font-style: normal;
+  transition:
+    color 0.2s,
+    text-shadow 0.2s;
+}
+
+.word:last-child i {
+  --c: var(--vim-name-kw);
+}
+
+.name:hover i {
+  --c: var(--vim-name-info);
+  --on: color-mix(in srgb, var(--c) 60%, var(--foreground));
+  --ts:
+    0 0 2px color-mix(in srgb, var(--c) 85%, transparent),
+    0 0 9px color-mix(in srgb, var(--c) 38%, transparent);
+  color: var(--on);
+  text-shadow: var(--ts);
+  animation: nameFlicker 4.6s steps(1) infinite;
+  animation-delay: calc(var(--i) * -310ms);
+}
+
+.word:last-child:hover i {
+  --c: var(--vim-name-kw);
+}
+
+@keyframes nameFlicker {
+  0%,
+  9%,
+  11%,
+  13%,
+  41%,
+  43%,
+  77%,
+  79%,
+  100% {
+    color: var(--on);
+    text-shadow: var(--ts);
+  }
+  10%,
+  12%,
+  42%,
+  78% {
+    color: color-mix(in srgb, var(--c) 30%, var(--vim-muted));
+    text-shadow: none;
+  }
+}
+
+/* Roles */
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 12px 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(13px, 2.4vw, 15px);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.roles li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 8px;
+  color: var(--vim-muted);
+  cursor: default;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.roles em {
+  width: 1.1em;
+  flex: none;
+  color: var(--vim-label);
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+  transition: color 150ms;
+}
+
+.roles em::before {
+  content: "▸";
+}
+
+.roles li:hover {
+  background: var(--vim-fill);
+  color: var(--vim-fill-ink);
+}
+
+.roles li:hover em {
+  color: var(--vim-fill-ink);
+}
+
+/* Social links */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-block: auto;
+}
+
+.social {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--foreground);
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  transition:
+    transform 150ms,
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms,
+    box-shadow 150ms;
+}
+
+.social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social:hover,
+.social:focus-visible {
+  color: var(--vim-fill-ink);
+  background-color: var(--vim-fill);
+  background-image: var(--vim-crt);
+  border-color: var(--vim-fill);
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 14px rgb(255 255 255 / 0.18);
+}
+
+.social:focus-visible {
+  outline: 2px solid var(--vim-focus);
+  outline-offset: 2px;
+}
+
+.social::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 5;
+  padding: 3px 9px;
+  background: var(--foreground);
+  color: var(--card);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(4px);
+  transition:
+    opacity 150ms,
+    transform 150ms;
+}
+
+.social:hover::after,
+.social:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* CV footer */
+.cvFooter {
+  flex: none;
+  border-top: 1px solid var(--border);
+}
+
+.cv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: var(--vim-fill);
+  color: var(--vim-fill-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background-color 200ms,
+    box-shadow 200ms;
+}
+
+.cv svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.cvCommand {
+  display: none;
+  flex: none;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 0;
+  border-right: 2px solid currentColor;
+  animation:
+    cvType 0.9s steps(19) both,
+    cvCursor 0.6s steps(1) infinite;
+}
+
+.cv:hover,
+.cv:focus-visible {
+  background-image: var(--vim-crt);
+  box-shadow: inset 0 0 22px rgb(255 255 255 / 0.18);
+}
+
+.cv:hover .cvLabel,
+.cv:focus-visible .cvLabel {
+  display: none;
+}
+
+.cv:hover .cvCommand,
+.cv:focus-visible .cvCommand {
+  display: inline-block;
+}
+
+.cv:hover svg,
+.cv:focus-visible svg {
+  display: none;
+}
+
+.cv:focus-visible {
+  outline: 2px solid var(--vim-fill-ink);
+  outline-offset: -4px;
+}
+
+@keyframes cvType {
+  from {
+    width: 0;
+  }
+  to {
+    width: 19ch;
+  }
+}
+
+@keyframes cvCursor {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* Stacked layout below 900px. */
+@media (max-width: 899px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .profileCard {
+    border-radius: 0;
+  }
+
+  .profileBody {
+    padding: 24px 16px;
+  }
+
+  .name {
+    font-size: clamp(31px, 3.6vw, 33px);
+  }
+
+  .socials {
+    gap: 12px;
+  }
+
+  .social {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability i,
+  .avatar:hover .avatarScan::after,
+  .name:hover i {
+    animation: none;
+  }
+
+  .name i,
+  .roles,
+  .roles em,
+  .social,
+  .social::after,
+  .cv {
+    transition: none;
+  }
+
+  .social:hover,
+  .social:focus-visible {
+    transform: none;
+  }
+
+  .cv:hover .cvCommand,
+  .cv:focus-visible .cvCommand {
+    width: auto;
+  }
+}
