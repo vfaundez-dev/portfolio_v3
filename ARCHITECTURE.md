@@ -43,11 +43,18 @@ The current source structure is:
 ```text
 src/
 ├── assets/
+│   ├── profile/
+│   └── skills/
 ├── components/
 │   ├── layout/
 │   ├── sections/
-│   │   └── hero/
+│   │   ├── hero/
+│   │   ├── profile/
+│   │   ├── projects/
+│   │   ├── skills/
+│   │   └── contact/
 │   └── ui/
+├── data/
 ├── hooks/
 ├── lib/
 ├── styles/
@@ -59,13 +66,14 @@ src/
 
 ### Directory Responsibilities
 
-- `assets/`: Images, fonts and other static assets imported by the application.
+- `assets/`: Images, fonts and other static assets imported by the application. `assets/profile/` holds the Profile avatar and `assets/skills/` holds the local technology logos used by Skills.
 - `components/`: Application components organized according to their purpose.
 - `components/layout/`: Structural application components; currently the navigation shell and the section registry it uses.
-- `components/sections/`: Page-section compositions. The Hero section lives in `sections/hero/` with its Roles module and Terminal components.
+- `components/sections/`: Page-section compositions. The Hero section lives in `sections/hero/` with its Roles module and Terminal components. The Profile section lives in `sections/profile/` with its card, summary, statistics, timeline and local terminal header. The Projects section lives in `sections/projects/` with its project card and card styles. The Skills section lives in `sections/skills/` with its technology pill component. The Contact section lives in `sections/contact/` with its profile panel, form and AL1 integration.
 - `components/ui/`: Shared interface components, including the configured ShadCN foundation and the project-owned interface components.
+- `data/`: Canonical typed content and data models; currently the Profile identity/content, the experience records, the project catalog and the Skills catalog.
 - `hooks/`: Reusable React hooks; currently the theme state hook and the reduced-motion preference hook.
-- `lib/`: Shared utilities, helpers and library configuration.
+- `lib/`: Shared utilities, helpers and library configuration; currently the isolated contact submission simulation in `contact.ts`.
 - `styles/`: Global styles, design tokens and shared styling configuration.
 - `App.tsx`: Main application component and composition entry point.
 - `main.tsx`: React application initialization and rendering.
@@ -97,6 +105,115 @@ As implementation progresses:
 
 The final component and file organization should follow implementation needs rather than a predefined complex architecture.
 
+### Profile Data and Components
+
+The Profile section is implemented and integrated into `App.tsx`. It replaces the former generic section placeholder while preserving `id="perfil"`, the `perfil-title` heading target, section ordering and the existing navigation and scrollspy behavior.
+
+`src/data/profile.ts` is the canonical source for the professional identity and Profile content:
+
+- Name, roles and avatar.
+- Profile details, services, looking-for entries and shared links.
+- Professional summary.
+- Statistics with string values, stable IDs and an explicit semantic tone (`brand`, `highlight`, `success` or `warning`).
+
+The file declares its own types and uses `satisfies`. The avatar is imported through Vite from the profile data; no guessed public path is used.
+
+`src/data/experience.ts` owns the experience model and the period formatter:
+
+- Each record contains an ID, role, organization, start and end period, description and technologies.
+- Periods use `YYYY-MM`, records are stored newest first, and a null end date formats as `Actualidad`.
+- `formatExperiencePeriod()` produces deterministic abbreviated Spanish months without relying on locale-dependent output.
+
+Hero and Profile consume the same identity. `Hero` reads the name and `RoleModule` reads the roles from `src/data/profile.ts`; the Profile Card uses the same values. Links are centralized in the same file so Contact can reuse them later. Identity and links must not be duplicated in section components.
+
+Profile components are section-local and receive typed props:
+
+- `Profile`: section composition and data distribution.
+- `ProfileCard`: identity, details, services, looking-for tags and actions.
+- `ProfileSummary`: professional summary.
+- `ProfileStats`: semantic tone mapping and counter behavior.
+- `ExperienceTimeline`: milestone navigation and detail presentation.
+- `TerminalHeader`: terminal bar shared by the card and the timeline inside the section.
+
+The counters and timeline navigation use local component state. The counters use native `IntersectionObserver` to start and reset the animation; the timeline manages rotation, pause and direct selection. Both respect the shared `useReducedMotion()` preference. No global store or new dependency is introduced.
+
+### Projects Data and Components
+
+The Projects section is implemented and integrated into `App.tsx`. It preserves `id="proyectos"`, the `proyectos-title` heading target, section ordering and the existing navigation and scrollspy behavior.
+
+Project data is split into two files:
+
+- `src/data/project-categories.ts` declares `PROJECT_CATEGORIES` as a typed constant array of IDs and display labels. `ProjectCategoryId` is derived from it, so adding an entry automatically extends the allowed category IDs.
+- `src/data/projects.ts` owns the `Project` model (ID, title, category, featured flag, description, technologies, a nullable image and nullable GitHub/Demo links) and the `PROJECTS` catalog declared with `satisfies Project[]`. Insertion order is display order.
+
+The current `PROJECTS` content is temporary sample material taken from the approved preview: the six entries use sample descriptions and technologies, their available links point to `example.com`, and every image is `null` because no project image assets exist yet. It must be replaced with verified project information before the portfolio is considered final.
+
+Project components are section-local:
+
+- `Projects`: section composition, divider, heading, intro and card grid.
+- `ProjectCard`: terminal bar, CRT preview, badges, body, technology list and actions. It also declares its local icon set and the category-label resolver.
+
+Cards are purely presentational: no state, observer or new dependency is introduced. The project ID doubles as the terminal path slug, and the category ID is resolved to its display label at render. The grid adapts at the section level, while each card adapts through CSS container queries on its own shell.
+
+Styling lives in `projects.module.css` and `project-card.module.css`. The card keeps its Crust constant (`--pc-crust`) local, following the existing `button.module.css` precedent, and uses `:global(.light)` for Latte overrides. No project image directory is created until real images exist.
+
+### Skills Data and Components
+
+The Skills section is implemented and integrated into `App.tsx`. It replaces the former generic section placeholder while preserving `id="habilidades"`, the `habilidades-title` heading target, section ordering and the existing navigation and scrollspy behavior.
+
+`src/data/skills.ts` is the canonical, category-centric catalog:
+
+- `SKILLS` is keyed by `SkillCategoryId` and declared with `satisfies Record<SkillCategoryId, SkillCategory>`. Its insertion order is the display order.
+- Each category declares its name, one semantic accent token and the technologies it owns.
+- Each technology declares its name and a `SkillIcon`: either a local logo (`light`, optional `dark`, optional `wordmark`) or a Tabler fallback identifier.
+- The catalog contains nine categories and 33 technologies; no technology is duplicated across categories.
+
+Technology logos are imported through Vite from `src/assets/skills/` (24 SVGL SVG files), so no guessed public paths are used. Logos with a light and a dark variant are rendered as a pair and switched by theme through CSS. The Tabler fallback paths live in `SkillPill.tsx` and are rendered inline, so no icon dependency is added.
+
+Skills components are section-local and presentational:
+
+- `Skills`: section composition, divider, heading, intro and category rows.
+- `SkillPill`: informational pill that renders the local logo pair or the Tabler fallback.
+
+Each category row injects its accent token as the `--cat` custom property. The row and its pills share the same local `--sk-*` variables for surfaces and effects, which are scoped in `skills.module.css`; theme-specific overrides use `:global(.light)`. Accent values always come from the catalog and the existing design tokens, so no section-specific palette is introduced. Pills are static `span` elements with no state, interaction or tab stops, and each category list is linked to its heading through `aria-labelledby`.
+
+### Contact Data and Components
+
+The Contact section is implemented and integrated into `App.tsx`. It replaces the former generic placeholder while preserving `id="contacto"`, the `contacto-title` heading target, section ordering and the existing navigation and scrollspy behavior.
+
+Contact reuses the canonical identity and links from `src/data/profile.ts`: name, roles, avatar, GitHub and LinkedIn. No new data file is introduced for the section. The profile email and the CV file are still pending; their links remain placeholders.
+
+Components are section-local:
+
+- `Contact`: section composition, divider, heading, VIM profile panel, social links and CV footer.
+- `ContactForm`: fields, React Hook Form validation, custom topic listbox, AL1 area and submission state.
+
+Styling lives in `contact.module.css` (section, panels, profile, shared VIM variables) and `contact-form.module.css` (fields, listbox, errors, reserved alert area, submit button). The section scopes its `--vim-*` variables locally and uses `:global(.light)` for theme overrides. The composition is 2fr/3fr with an 8px gap and 12/0 radii, stacked below 900px.
+
+The form uses React Hook Form, installed as a production dependency, with local component state only:
+
+- Five fields: nombre, email, asunto, tipo and mensaje, using the approved rules and exact messages.
+- The custom topic listbox is a `button` plus a `listbox` with roving focus, ARIA attributes and the approved keyboard behavior.
+- Errors render below their own field. AL1 is never used for field validation.
+- An invalid submission focuses the first invalid field.
+- No form library beyond React Hook Form is introduced.
+
+Submission is simulated in `src/lib/contact.ts`:
+
+- `submitContactMessage` waits 1.6s and resolves. It is the only boundary that knows how a message leaves the form.
+- There is no backend, endpoint, email provider or third-party form service.
+- In development, `?contact-error=1` rejects the simulated request. The switch is disabled in production builds and is not exposed in the interface.
+- The success state is a simulation; a real service must replace this function when approved.
+
+The form owns one AL1 alert in the reserved area between the message field and the submit button:
+
+- The container keeps `min-height: 64px` and grows when a message needs more lines.
+- Loading uses the base variant, the approved message, no timeout and no close button (`dismissible={false}`). A synchronous ref guard and a disabled submit button prevent duplicate submissions.
+- Error stays until the user closes it; values are preserved and a retry replaces the alert.
+- Success clears the form only after the simulated operation resolves and auto-dismisses after 5s.
+- `aria-busy` is set while submitting; AL1 keeps its default `status`/`alert` roles; the container is not a second live region.
+- The Alert API gained `dismissible` (default `true`), a backward-compatible extension used only by the loading state.
+
 ## 5. Styling Architecture
 
 Tailwind CSS 4 is integrated through the Vite plugin.
@@ -115,7 +232,7 @@ The project uses the `@/` import alias for the `src/` directory.
 - Use custom CSS when it provides a clearer or more maintainable solution.
 - Avoid unnecessary combinations of inline styles, custom CSS and utility classes for the same element.
 - Maintain consistency with `DESIGN.md`.
-- Keep section-specific effect variables, such as the Hero's G3 and Roles inks, inside their CSS module. Promote a value to a global token only when it becomes a cross-section decision.
+- Keep section-specific effect variables, such as the Hero's G3 and Roles inks or the Profile's Stats ink and Timeline role accent, inside their CSS module. Promote a value to a global token only when it becomes a cross-section decision.
 - Theme-specific overrides inside CSS Modules use `:global(.light)`.
 - JetBrains Mono is stored as a local WOFF2 asset with its OFL license under `src/assets/fonts/` and declared once in `globals.css`. The application must not depend on an external font service.
 
@@ -131,7 +248,7 @@ Current configuration:
 - Base color: `neutral` (configuration default, not the official project palette).
 - Component directory: `src/components/ui/`.
 
-`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `badge`, `Spinner` and `Spin`. The Hero uses `ButtonLink`, `Badge` and `Spinner`; `Spin` remains the Navbar theme selector.
+`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `alert`, `badge`, `Spinner` and `Spin`. The Hero uses `ButtonLink`, `Badge` and `Spinner`; `Spin` remains the Navbar theme selector.
 
 No ShadCN component has been generated yet. ShadCN remains the configured foundation for components added later.
 
@@ -154,6 +271,40 @@ It is rendered in `src/components/ui/spin.tsx` and driven by the theme state hoo
 
 Do not introduce an alternative toggle library or replace the selected component without approval.
 
+### Alert (AL1)
+
+AL1 is implemented in `src/components/ui/alert.tsx` and `alert.module.css`. It adds no icon dependency: the five semantic icons and the close icon are inline Tabler SVGs declared in the component, following the existing local-icon convention.
+
+Public exports:
+
+- `Alert`.
+- `AlertType`, `AlertVariant`, `AlertRole`, `AlertCloseReason` and `AlertProps`.
+
+`AlertProps` builds on the native `div` props, excluding `role` and `children`, and adds:
+
+| Prop | Type | Behavior |
+|---|---|---|
+| `type` | `AlertType` | Required. `success`, `info`, `warning`, `error`, `loading` or `generic`. |
+| `variant` | `AlertVariant` | `base` (default) or `line`. |
+| `children` | `ReactNode` | The message; the only textual content of the alert. |
+| `icon` | `ReactNode` | Generic type only. Any inline Tabler icon; omitting it renders G1. Semantic types keep their own icon. |
+| `role` | `AlertRole` | `status` or `alert`; defaults by type. |
+| `autoHideAfter` | `number` | Optional timeout in milliseconds. Without it, the alert does not close automatically. |
+| `onClose` | `(reason: AlertCloseReason) => void` | Called once, after the exit animation finishes. |
+| `closeLabel` | `string` | Accessible name of the close button; defaults to `Cerrar alerta`. |
+| `dismissible` | `boolean` | Whether the close button is rendered. Defaults to `true`; Contact passes `false` for the loading state. |
+
+Default roles are `status` for `success`, `info`, `loading` and `generic`, and `alert` for `warning` and `error`.
+
+Behavior:
+
+- The component manages its own closing lifecycle, whether manual or by timeout, and renders `null` once the exit finishes. To display the same alert again, the consumer must remount it, for example with a new `key`.
+- The component adds no external margin; external spacing is the consumer's responsibility.
+- With `autoHideAfter`, the countdown pauses while the pointer or focus is inside, keeps the remaining time and resumes 2s after both leave. A pointer exit with focus still inside keeps it paused. Timers are cleared on unmount and `onClose` runs only once.
+- `onClose` receives `dismiss` from the close button and `timeout` from the automatic close.
+- Reduced motion is handled in the CSS module: entrance, exit and the loading rotation are disabled, while timers and manual closing keep working.
+- The component is integrated into the Contact section: `ContactForm` renders one alert in the reserved area and passes `dismissible={false}` for the loading state.
+
 ## 7. State Management
 
 Use React's built-in state management capabilities by default.
@@ -164,23 +315,23 @@ Zustand is not part of the current installed baseline.
 
 Do not introduce global state preemptively.
 
-Theme state remains the only shared state. The Hero's role rotation and terminal sequence use local component state, while `useReducedMotion()` (`src/hooks/use-reduced-motion.ts`) shares the media-query preference between those two components.
+Theme state remains the only shared state. The Hero's role rotation and terminal sequence, the Profile counters and the Timeline navigation use local component state. `useReducedMotion()` (`src/hooks/use-reduced-motion.ts`) shares the media-query preference across those components.
 
-It lives in `useTheme()` (`src/hooks/use-theme.ts`), is read once in `App.tsx` and passed to the navigation as props. The hook applies the `dark` and `light` classes to `<html>`.
+Theme state lives in `useTheme()` (`src/hooks/use-theme.ts`), is read once in `App.tsx` and passed to the navigation as props. The hook applies the `dark` and `light` classes to `<html>`.
 
 The selection is not persisted and no global provider or store is used. Other shared state should be introduced only when a real requirement appears.
 
 ## 8. Forms and External Integrations
 
-The Contact section is expected to include a contact form and external contact links.
+The Contact section includes the approved form and external contact links. It is the only form in the application.
 
-The form submission mechanism has not yet been selected.
+The form uses React Hook Form, installed as a production dependency, for validation and field state.
 
-Do not assume a backend, API endpoint, email provider or third-party form service.
+Submission is simulated in `src/lib/contact.ts`: `submitContactMessage` waits 1.6s and resolves. No backend, API endpoint, email provider, Netlify Forms or other external service is configured, and no request leaves the browser.
 
-Evaluate the simplest suitable solution when implementing the contact form and obtain user approval before introducing external services or dependencies.
+The simulated function is the single replacement point for a future service. In development, `?contact-error=1` rejects the request to exercise the error state; the switch is disabled in production builds and has no interface control.
 
-React Hook Form is not part of the current installed baseline.
+Do not assume a backend or introduce external services without user approval. When a real mechanism is selected, replace the function body and keep the form and AL1 behavior unchanged.
 
 ## 9. Navigation and Application Scope
 

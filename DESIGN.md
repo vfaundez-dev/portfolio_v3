@@ -59,7 +59,7 @@ JetBrains Mono is the project typeface.
 The approved typography baseline is:
 
 - Font family: JetBrains Mono, loaded locally from the project's WOFF2 asset.
-- Font weights: 400, 500 and 600, plus 800 for the approved Hero display title and statistics.
+- Font weights: 400, 500 and 600, plus 800 for approved display and emphasis uses: the Hero title and statistics, the Profile card name and statistics values, and the Timeline detail role heading.
 - Base text: 16px.
 - Secondary text: 14px.
 - Metadata: 12px.
@@ -276,6 +276,58 @@ With reduced motion, ping and blink are disabled and the badges remain visible i
 
 Respect reduced-motion preferences by disabling transitions.
 
+### Alerts
+
+AL1 is the approved alert system for form feedback and interface states, implemented as the shared `Alert` component.
+
+#### Types
+
+Six types are defined:
+
+- **Success:** `--success` accent and `circle-check` icon.
+- **Info:** `--info` accent and `info-circle` icon.
+- **Warning:** `--warning` accent and `alert-triangle` icon.
+- **Error:** `--destructive` accent and `alert-circle` icon.
+- **Loading:** `--brand` accent and `loader-2` icon, rotating continuously while visible.
+- **Generic:** neutral presentation with an optional Tabler icon.
+
+#### Variants
+
+- **Base:** grows with the message and keeps multiline content readable. Padding: `11px 12px`.
+- **Line:** one line only, with `8px 12px` padding and ellipsis truncation. The icon and the close button never shrink.
+
+#### Appearance
+
+- Background: the type accent at 12% opacity over the surface.
+- Border: `1.5px dashed` using the type accent at 60% opacity.
+- Icon: 20px, using the accent mixed 78% with `--foreground`.
+- Message: always `--foreground`, in the inherited interface typography (JetBrains Mono).
+- Square corners; the alert is not a card.
+- Layout: optional icon on the left, a flexible message in the centre and the close button on the right, with a 10px gap.
+
+The generic type replaces the semantic accent with a neutral surface:
+
+- Background: `--background`.
+- Border: `1.5px dashed` derived from `--foreground` at 42% opacity.
+- G1 has no icon; G2 accepts any Tabler icon at the same 20px size and alignment, in the neutral foreground.
+
+#### Close Button
+
+- 24 × 24px with a 16px Tabler `x` icon.
+- Resting color: `--muted-foreground`.
+- Hover: the type tone (neutral foreground for generic) with an 18% tinted background.
+- Focus-visible: a 2px `--info` outline with a 2px offset.
+- The accessible name defaults to `Cerrar alerta`.
+
+#### Motion and Timeout
+
+- Entrance: fade with a 6px downward movement, 280ms.
+- Exit: fade, a 10px movement to the right and collapse of height, padding and border, 250ms.
+- The loading icon rotates with a 1s linear cycle.
+- No automatic timeout by default. When `autoHideAfter` is provided, the approved duration for non-blocking messages is 5000ms.
+- Hover or focus pauses the countdown and preserves the remaining time. After both leave, the countdown resumes 2s later.
+- Reduced motion disables animations and transitions, including the loading rotation. Timers and closing remain functional.
+
 ### Project Cards
 
 Project cards use a terminal-inspired visual language that combines a structured information layout with selected retro CRT effects.
@@ -290,14 +342,14 @@ The supplied project-card HTML reference and the approved standalone preview are
 
 Two project-card variants are defined:
 
-- **Standard project card:** primarily textual, presenting the project's information and available actions.
-- **Featured project card:** includes a visual preview area with the approved terminal and CRT treatment.
+- **Standard project card:** uses the shared terminal and CRT structure without the featured star badge.
+- **Featured project card:** uses the same structure with the featured star badge.
 
-All featured project cards must share the same approved structure and visual conventions. Their content, image and project information may vary.
+All cards share the approved structure and visual conventions; the featured flag only controls the star badge. Their content, image and project information may vary.
 
-#### Featured Card Structure
+#### Card Structure
 
-The featured card follows this order:
+Every card follows this order:
 
 1. Terminal header.
 2. CRT preview area.
@@ -335,7 +387,7 @@ Its visual treatment includes:
 
 The image must appear above the CRT background treatment.
 
-The preview area includes two independent badges:
+The preview area can include two independent badges:
 
 - **Featured badge:** a compact circular badge containing only a star icon.
 - **Category badge:** positioned in the upper-right area and identifying the project category or type.
@@ -364,7 +416,7 @@ The description is presented inside a terminal-inspired container.
 - The label uses the semantic informational color.
 - The description uses the main foreground text color.
 - The text is compact, approximately 12px, with a line height around 1.65.
-- The visible description is limited to approximately three lines.
+- The description area reserves space for approximately three lines.
 
 The container includes a very subtle inset shadow to provide depth.
 
@@ -441,7 +493,7 @@ The Latte version must preserve sufficient contrast, particularly in the descrip
 - Respect `prefers-reduced-motion` for non-essential movement and transitions.
 - Maintain readable content and usable actions at narrow widths.
 
-The approved project-card preview establishes the visual direction. Production implementation requires separate explicit user approval.
+The approved project-card preview is implemented in the Projects section; the production card keeps the documented structure and conventions.
 
 ### Navigation
 
@@ -511,6 +563,198 @@ The Hero follows the approved `hero_v3` composition and is implemented as a sect
 - The terminal is a labelled figure; its window controls are decorative.
 - Buttons reuse `Button`/`ButtonLink` focus states and the approved CRT interaction.
 - Latte contrast of secondary text and success-based values remains under review; see `docs/roadmap.md`.
+
+### Profile
+
+The Profile section is the second section of the landing page. It keeps the `[ PERFIL ]` divider and uses `Sobre mí` as its heading, with the same gradient treatment as the Hero.
+
+#### Layout
+
+- Centered 1280px container with the approved fluid section padding (`clamp(16px, 4vw, 32px)`) from §4 and bottom spacing `clamp(64px, 8vw, 96px)`.
+- At 1024px and above, the composition uses a 2fr/3fr layout with the Profile Card on the left and three stacked content areas on the right. The column gap is 48px from 1100px and 32px below.
+- Below 1024px, the columns stack. The card remains left-aligned, capped at 440px inside a 480px wrapper, and the right column follows with 32px separation.
+- The right column stacks the professional summary, statistics and experience timeline with a 32px gap.
+- The divider label uses 12px/600 type and the syntax-number accent.
+- The section heading uses a 28–32px/600 fluid scale. Its local sky gradient stop remains scoped to the section and is not promoted to a global token.
+- Area headings pair a syntax-number index with an 18px/600 title in the warning ink for Frappé and the warning/foreground mix for Latte.
+- The professional summary uses a reading width of approximately 68ch, a 1.72 line height and mixed foreground ink.
+
+#### Profile Card
+
+- A terminal header using the `vfh@dev: ~/servicios` path, a terminal icon and three window controls.
+- An 84px gradient banner with CRT scanlines sits behind the circular avatar.
+- The avatar uses a 104px frame and a 96px circular crop, lowered 8px. A brand-tinted hairline, a thin outer ring and a restrained teal halo integrate it with the card; the status LED turns success on hover.
+- The name uses the brand accent at 22px/800. Roles use 12px type with `|` separators.
+- Three compact detail cells for location, modality and availability use uppercase micro-labels and short values on muted surfaces with hairline borders.
+- The `[servicios]` block presents three entries with `▸` markers, 12px/600 titles and 11.5px descriptions limited to two lines.
+- The `[busco]` block uses specialty tags with the brand accent and opportunity tags with the warning accent.
+- GitHub, LinkedIn and Email share one action row; Email is the primary action.
+- Card actions reuse the B1/B2/B3/B4 interaction behaviors with compact card geometry (12px/500) rather than the shared 44px button geometry.
+- Hover treatment adds a top progress line, a restrained border glow, terminal and title accents, avatar dimming with LED activation, stat corner indicators and tag glows.
+- Reduced motion disables the card transitions and non-essential effects.
+
+#### Profile Statistics
+
+- A transparent, full-width powerline bar with four segments and clipped chevron edges.
+- Each statistic declares a semantic tone. `brand` uses the teal brand token, `highlight` uses the orange syntax accent from the approved reference, `success` uses the success token and `warning` uses the warning token.
+- Labels use 12px/600 uppercase type; values use 1.3em/800 with tabular numerals.
+- Segment text uses the local Crust ink over the bright accents. Latte uses a darker local derivation so small labels keep at least 4.5:1 contrast.
+- At a container width of 640px or less, the bar becomes a 2×2 grid with unclipped segments.
+- Counters animate for 1200ms with cubic ease-out when the bar reaches 40% visibility. They reset after the bar fully leaves the viewport and replay on re-entry once it reaches 40% visibility again. Reduced motion shows the final values immediately.
+
+#### Experience Timeline
+
+- A T4-style horizontal timeline with one milestone per experience record. The most recent experience is on the right and older entries progress to the left.
+- Each milestone shows the role above the line and the abbreviated Spanish period below. Role labels use 15px/600 Catppuccin Lavender; Latte uses an accessible Lavender/foreground mixture. Periods use 11px muted type.
+- The progress fill and active dot use the orange syntax accent; the remaining track uses the border token. The active milestone has a filled dot and a subtle ping, and the fill extends from the active milestone to the right.
+- A toolbar provides a pause/resume control and a short hint. The detail panel below uses a terminal header with `vfh@dev: ~/experiencia/{slug}`, a brand-toned role heading at approximately 22px/800, an organization/period meta line and a short description.
+- Rotation advances every 3.8s from the newest experience toward older entries. Pause/resume and direct milestone selection are supported; the active dot exposes `aria-current`.
+- The detail panel uses a restrained CRT scanline and vignette treatment plus a short content swap. Reduced motion stops rotation, ping, the swap and the related transitions.
+- Below 720px, periods are hidden, role labels use a fluid clamp and panel padding is reduced. The label block height adapts at narrower container widths to keep the dots aligned.
+
+#### Responsive reference
+
+- 1440/1280: two columns; the card is 440px wide inside the 467px left column.
+- 1200/1100/1024: the card follows the left column width; at 1024 the statistics use the 2×2 grid and the card actions wrap to two rows.
+- 900/768: single column; the card remains 440px and the right column follows below.
+- 390/340/320: the card fills the available width, actions wrap, statistics use the 2×2 grid, periods are hidden and role labels compress.
+
+#### Accessibility
+
+- The section heading is the programmatic focus target for mobile navigation.
+- Milestone dots are buttons with descriptive labels and `aria-current`; the pause control exposes `aria-pressed`; the detail panel is an `aria-live` region.
+- The avatar keeps its accessible name and decorative terminal controls are hidden from assistive technology.
+- Reduced motion is respected by the counters, rotation, ping, panel swap and card transitions.
+
+### Projects
+
+The Projects section is the third section of the landing page. It is implemented from the approved `projects-section_v1` composition and uses the Project Cards specification documented later in this section.
+
+#### Composition
+
+- `[ PROYECTOS ]` divider, `Proyectos` heading and a short intro, with the same section shell as the other sections: 1280px container, approved fluid horizontal padding and bottom spacing.
+- The divider tag uses 12px/600 and the syntax-number accent. The heading uses the 28–32px/600 fluid scale with its local sky gradient, and the intro uses a fluid 15–16px scale with a 1.7 line height.
+- Cards are arranged in a centered grid: three columns above 1200px with a 40px gap, two columns from 768px to 1199px with a 36px gap, and one column below 768px with a 32px gap. Cards are capped at 480px in the two- and one-column layouts.
+
+#### Cards and content
+
+- Every card uses the approved terminal header, CRT preview area, category badge and, when featured, the star badge, plus the title, `[info]` description, numbered technologies and GitHub/Demo actions. Standard cards keep the same structure without the star.
+- Titles use 22px/800 in the brand accent and reserve two lines to keep cards aligned. The `❯` marker is revealed on card hover.
+- Descriptions use 12px with a 1.65 line height inside the muted terminal container; the area reserves space for about three lines.
+- Technologies are rendered as a zero-based numbered inline list (`0:react`) at 12px, wrapping with 8px/10px gaps. Hovering a technology or the whole card inverts the strip using the brand accent.
+- Actions keep compact square corners and 12px/500 type: GitHub uses the ghost treatment and Demo the primary treatment, with B1 corner indicators, B3 press displacement and B4 icon movement. Unavailable links render a disabled, non-functional action with the same geometry.
+- Card hover adds the top progress line, brand border and glow, terminal path accent, image dimming, LED activation and the featured star glow.
+
+#### Container queries and themes
+
+- Cards adapt to their own width: at 340px or less, padding, title size, description padding, technology spacing and type, and action padding are reduced; at 300px or less the middle window control is hidden.
+- Project images are optional. When absent, the CRT area keeps its approved surface, scanline and vignette treatment.
+- Frappé and Latte share the same structure. Latte mixes the brand accent, terminal path and `[info]` label towards existing foreground/Crust values to preserve AA contrast, lightens the CRT surface and bezel, and reduces glow intensity.
+
+#### Accessibility
+
+- Each card is an `article` labelled by its project title.
+- The technology list is labelled "Tecnologías"; the window controls, the LED and the title marker are decorative and hidden from assistive technology.
+- Featured cards expose "Proyecto destacado". Links open in a new tab with explicit accessible names, and unavailable actions are disabled buttons.
+- Focus-visible outlines are preserved, and reduced motion disables card transitions and icon movement.
+
+### Skills
+
+The Skills section is the fourth section of the landing page. It follows the approved **Design 01B — Terminal** direction: a `[ HABILIDADES ]` divider and the section heading, followed by a terminal-style list in which each category directly owns its technology pills.
+
+#### Hierarchy
+
+- Nine categories and 33 technologies. The hierarchy is strictly Category → Technologies: technologies never appear outside their category.
+- Each category is one terminal row with a `>` prompt, a two-digit index, the category name with its decorative `/`, the technology counter and the pills it groups.
+- Display order follows the catalog: Backend, Frontend, Bases de datos, APIs e integración, Automatización RPA, Pruebas y automatización, Análisis de datos, Herramientas de desarrollo and Soporte TI.
+- Rows keep 17px vertical padding and a dashed bottom border, with a 4% category tint on hover.
+
+#### Category accents
+
+- Each category declares one existing semantic accent token: syntax-keyword, brand, syntax-number, info, success, syntax-function, warning, highlight or destructive.
+- The accent is exposed per row as `--cat` and remains decorative: the `/` suffix, the pill surface tint, border, hover glow, fallback icon ink and the row hover tint.
+- Category names use `var(--foreground)` in both themes. The prompt, index, counter and its brackets keep the shared terminal ink derived from the success and muted-foreground tokens.
+
+#### Typography
+
+- Divider tag: 12px/600 with the syntax-number accent.
+- Section heading: 28–32px/600 with the approved local sky gradient.
+- Intro: fluid 14–15px with a 1.7 line height and a 72ch reading width.
+- Prompt: 12.5px/700.
+- Index and counter: 12px and 12.5px with tabular numerals.
+- Category name: 15.5px/700.
+- Pills: 0.72rem/500 in the foreground color.
+
+#### Technology pills
+
+- Approved SK1 treatment: `--card`-based surface tinted with the category accent, 1px accent border (2px in Latte), fully rounded corners and `6px 15px 6px 10px` padding.
+- A 20px icon box holds the local SVGL logo; wordmark logos use a 34px box. Technologies without an SVGL logo use a Tabler fallback icon.
+- Pills include a subtle CRT screen-door texture and vignette behind the content. The overlays never intercept pointer events.
+- Hover raises the surface, border and icon glow with the category accent and restores full logo opacity. Pills are informational `span` elements and are not focusable.
+
+#### Layout
+
+- Centered 1280px container with the approved fluid horizontal padding and bottom spacing.
+- Desktop grid: `minmax(220px, 330px)` for the category label and a flexible pill column, with a 40px column gap and an 18px row gap.
+- Pills wrap with a 6px horizontal gap and a 10px vertical gap.
+- The intro is separated from the category list by 38px.
+
+#### Responsive reference
+
+- Above 760px: two columns; the label column is capped at 330px, which keeps the longest category names on one line.
+- At and below 760px: single column with a 12px gap and 17px vertical padding. The pill vertical gap becomes 14px; the horizontal gap stays 6px.
+- 390/320: pills wrap to multiple lines; the longest category names may wrap to two lines without overflow or clipping.
+
+#### Theme compatibility
+
+- Frappé and Latte share the same structure and hierarchy.
+- Latte lightens the pill surface and tint and strengthens the pill border to 2px. Terminal ink and prompt use existing-token mixtures towards the foreground to preserve readable contrast.
+- Category names remain foreground-based in both themes, and accents stay decorative.
+- Section-local variables are scoped to the section. No shared palette tokens are added.
+
+#### Accessibility
+
+- The section heading is the mobile-navigation focus target.
+- Each technology list is labelled by its category heading; the prompt, index, suffix and counter are hidden from assistive technology.
+- Pills add no tab stops and no interactive semantics.
+- Reduced motion disables the pill and icon transitions.
+
+### Contact
+
+The Contact section uses the approved VIM composition: a profile panel on the left and the form on the right, joined by an 8px gap with 12/0 outer radii on desktop and square corners when stacked below 900px. Both panels share a 2px foreground border, the tinted panel surface and a VIM statusline (`NORMAL / perfil.md` and `INSERT / mensaje.md`).
+
+#### Profile Panel
+
+- CRT avatar frame with scanlines and a hover sweep.
+- Availability badge, name with per-letter hover flicker and roles with inverse hover.
+- Square 48px social buttons with tooltips; 44px when stacked.
+- Full-width CV footer whose hover reveals the typed command `$ ./descargar_cv.sh`.
+
+The profile email and CV links remain pending until a real address and file are provided.
+
+#### Form
+
+- Five fields with outlined floating labels: Nombre y Apellido, Email, Asunto, Tipo de consulta and Mensaje.
+- Two-column field rows on desktop and one column below 900px.
+- The topic selector is a custom listbox with arrow, Home/End, Enter/Space, Escape and Tab behavior.
+- Errors render below their field with the approved alert-circle icon and destructive styling. Field validation never uses AL1.
+- A reserved alert area of at least 64px sits between Mensaje and the submit button. It grows for multiline alerts on narrow widths instead of clipping.
+- The submit button follows B1–B4 and the CRT identity, and shows a disabled state while the form is submitting.
+
+#### Alert States
+
+- Loading (`loading`): `Enviando tu mensaje, por favor espera…`; no timeout and no close button while submitting.
+- Error (`error`): `No pudimos enviar tu mensaje. Inténtalo nuevamente.`; persistent until the user closes it.
+- Success (`success`): `¡Mensaje enviado con éxito! Pronto nos pondremos en contacto contigo.`; auto-dismisses after 5s and can be closed manually.
+- All use the base variant and `--foreground` text. AL1 supplies the `status`/`alert` roles.
+
+#### Validation and Submission
+
+- Required fields; name and subject at least 4 characters; message at least 6; valid email; a selected topic.
+- An invalid submit focuses the first invalid field and does not show an alert.
+- Submission is simulated: there is no backend, email service or real delivery. The form clears only after the simulated operation resolves, and the error state preserves every value.
+- `aria-busy` is set while submitting, the submit button is disabled, and duplicate submissions are blocked.
+- The success message is a temporary simulation until a real submission service is approved.
 
 ## 9. Accessibility and Interaction States
 

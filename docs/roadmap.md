@@ -119,6 +119,7 @@ Completed work:
   - BA1 — Badge Live.
   - BA2 — Block Cursor Status.
 - Define and approve the chip appearance and hover treatment.
+- Define and approve the AL1 alert types, `base` and `line` variants, neutral generic presentation and interaction behavior.
 - Select the `Spin` component from Toggles for the theme selector.
 - Complete and approve the visual exploration of the project cards:
   - Standard and featured card variants.
@@ -143,7 +144,7 @@ Remaining work:
 
 The approved palette, typography baseline, responsive criteria and other established design decisions must be preserved.
 
-The project-card visual exploration is approved, but production integration has not yet been authorized.
+The project-card visual exploration is approved and its production implementation is complete.
 
 This stage does not require every possible component or visual detail to be defined in advance. Decisions should be made according to actual implementation needs.
 
@@ -153,7 +154,7 @@ Reference: `DESIGN.md`.
 
 **Status: In Progress**
 
-The Hero composition and its Roles module are designed and approved. Hero is complete. Perfil, Proyectos, Habilidades and Contacto remain pending.
+The Hero, Profile, Projects, Skills and Contact compositions are designed and approved. All five official sections have an approved design.
 
 Define the composition, content hierarchy and responsive behavior of each official section.
 
@@ -185,7 +186,7 @@ The five official sections must remain in their approved order.
 
 Implement the approved designs in the React application.
 
-The Navbar and Hero are complete and documented. The remaining sections are pending.
+The Navbar, Hero, Profile, Projects, Skills and Contact are implemented and documented. The contact submission is simulated; the real service and the final contact links remain pending.
 
 Completed work:
 
@@ -197,19 +198,40 @@ Completed work:
 - Integrate the approved B1–B4 button interactions.
 - Integrate the approved CRT Activation + Phosphor Pulse click effect, including its compatibility sequence with B1.
 - Validate the button components with `pnpm typecheck` and `pnpm build`.
+- Implement and validate the shared `Alert` (AL1) component with its six types, `base` and `line` variants, configurable timeout, keyboard closing and reduced-motion support.
 - Integrate JetBrains Mono locally with its WOFF2 asset and OFL license.
 - Implement the Hero, RoleModule and Terminal components with the approved visual treatment.
 - Integrate the Hero with the fixed Navbar, anchors, scrollspy and mobile focus flow.
 - Validate the Hero at desktop, intermediate and mobile widths, both themes and reduced motion.
 - Complete the joint Navbar + Hero composition validation.
 - Document the definitive Navbar and Hero implementation.
+- Implement the Profile section with its Profile Card, professional summary, statistics and experience timeline.
+- Centralize the professional identity and experience data, sharing the identity with Hero.
+- Integrate the Profile with the application navigation, scrollspy and mobile heading focus.
+- Validate the Profile at desktop, intermediate and mobile widths, both themes and reduced motion.
+- Document the definitive Profile implementation.
+- Implement the Skills section with its category rows and technology pills.
+- Centralize the category and technology catalog and the local SVGL logo assets in the data layer.
+- Validate the Skills section at desktop, intermediate and mobile widths in both themes.
+- Document the definitive Skills implementation.
+- Implement the Projects section with its responsive card grid and project cards.
+- Centralize the project categories and project records in the data layer.
+- Validate the Projects section at desktop, intermediate and mobile widths in both themes.
+- Document the definitive Projects implementation.
+- Implement the Contact section with its profile panel, social links, CV footer and five-field form.
+- Install React Hook Form and implement the approved validation rules with per-field error presentation.
+- Implement the custom topic listbox with keyboard and ARIA behavior.
+- Integrate AL1 in the reserved area with the loading, error and success states; extend the Alert API with `dismissible`.
+- Implement the isolated simulated submission and the development-only error switch.
+- Validate Contact with `pnpm typecheck`, `pnpm build`, responsive widths, both themes, keyboard navigation and reduced motion.
+- Document the definitive Contact implementation.
 
 Remaining work:
 
 - Build shared interface components when justified.
-- Implement the page composition and each approved section incrementally.
-- Integrate the approved interface iconography and technology logos.
-- Implement the contact options and approved form solution.
+- Integrate the remaining approved interface iconography.
+- Replace the simulated contact submission with the approved real service.
+- Provide the final contact email address and CV file.
 - Maintain consistency with the documented architecture and design system.
 - Verify the button click effect under real `prefers-reduced-motion` emulation.
 - Perform a reliable real-time visual review of the button click effect animation.
@@ -260,7 +282,7 @@ Deployment and publication details will be defined when release preparation is r
 
 ## 4. Pending Improvements and Known Issues
 
-The following items have been identified but are not resolved or approved for implementation. The Navbar and Hero composition is complete; these items are content, contrast or product decisions that remain open.
+The following items have been identified but are not resolved or approved for implementation. The Navbar, Hero, Profile, Projects, Skills and Contact are implemented; these items are content, contrast or product decisions that remain open.
 
 ### Direct URL hash loading
 
@@ -276,6 +298,10 @@ The Hero preserves the content from the approved visual reference. The following
 - The professional description.
 - The final destination of `Descargar CV`, which currently uses a placeholder link.
 
+### Projects content and links
+
+The six projects in `src/data/projects.ts` are temporary sample content from the approved preview. Their descriptions, technologies, `example.com` links and the missing project images must be replaced with verified project information before the portfolio is considered final.
+
 ### Hero Latte contrast
 
 The approved Latte visuals use the existing muted and success tokens for the description, statistics and terminal secondary text, and the G3 sky stop in the title. Their calculated contrast is below WCAG AA at the current sizes. A correction using existing tokens remains pending approval; no color was changed silently.
@@ -283,6 +309,16 @@ The approved Latte visuals use the existing muted and success tokens for the des
 ### Hero Roles pause
 
 The approved Hero does not include a pause control for the roles rotation. Rotation stops only under reduced motion. Adding a visible pause affordance remains a pending product decision.
+
+### Contact submission simulation
+
+The Contact form validates and displays the AL1 loading, error and success states, but submission is simulated in `src/lib/contact.ts` (a 1.6s delay with no network request). No backend, endpoint or email service is configured, and the success state does not represent a real delivery. A real mechanism must be selected and approved, then the simulated function replaced.
+
+In development, `?contact-error=1` exercises the error state; the switch is disabled in production and has no interface control.
+
+### Contact email and CV links
+
+The profile email still uses a placeholder address and the CV link has no file. Both remain pending until the final address and document are provided.
 
 The former Chip hover discrepancy no longer applies: the `Chip` component was removed because it had no remaining usage or planned purpose.
 
@@ -304,8 +340,8 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The visual design and implementation stages remain in progress for Perfil, Proyectos, Habilidades and Contacto. The Navbar and Hero are implemented, validated and documented; both sections are complete.
+The Navbar, Hero, Profile, Projects, Skills and Contact are implemented, validated and documented. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
 
 The next immediate milestone is:
 
-**Review this documentation update, then begin the Perfil section.**
+**Review this roadmap update, then define the real contact submission service and continue with responsive and accessibility validation.**
