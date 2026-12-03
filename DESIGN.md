@@ -330,13 +330,13 @@ The generic type replaces the semantic accent with a neutral surface:
 
 ### Project Cards
 
-Project cards use a terminal-inspired visual language that combines a structured information layout with selected retro CRT effects.
+Project cards use the approved BIOS/Vim visual language, derived from the Contact panel and the Footer. They combine a structured information layout with selected retro CRT effects.
 
 The approved visual reference is:
 
 https://card-proyect-retro.netlify.app/
 
-The supplied project-card HTML reference and the approved standalone preview are additional design references. Use them to preserve the approved visual direction rather than copying their complete layout or introducing unrelated effects.
+The definitive card design is the approved BIOS/Vim card preview. The supplied project-card HTML reference and the earlier standalone previews are additional references; preserve the approved direction rather than copying their complete layout or introducing unrelated effects.
 
 #### Card Variants
 
@@ -358,17 +358,21 @@ Every card follows this order:
 5. Technologies.
 6. Project actions.
 
+#### Card Frame and Surface
+
+The card uses a 2px foreground frame, a tinted panel surface and square corners. A subtle inset brand glow is always present. On hover, a top progress line, a brand border and an outer glow are added. The frame and surface follow the BIOS/Vim language shared with Contact and Footer.
+
 #### Terminal Header
 
-The top bar uses a Linux terminal-inspired appearance.
+The top bar adopts the BIOS/Vim statusline treatment used by Contact.
 
 It contains:
 
 - A Tabler terminal icon.
-- A dynamic project path in the format `vfh@dev: ~/proyectos/{slug}`.
+- A dynamic project path in the format `vfh@dev: ~/proyectos/{slug}`, set in the Footer typography (10.5px/700/0.08em).
 - Three window controls aligned at the opposite end.
 
-The header has a height of approximately 32px, an independent background surface, a subtle bottom border and compact monospaced text.
+The header has a height of approximately 32px and uses a solid informational fill with inverse ink. On card hover it transitions to the brand fill. A subtle bottom separator keeps the terminal character.
 
 The project slug must be derived from the corresponding project rather than hardcoded as a shared value.
 
@@ -378,19 +382,20 @@ The preview area uses a 16:10 aspect ratio and a retro CRT-inspired frame.
 
 Its visual treatment includes:
 
-- A dark background surface.
-- A defined inner frame and subtle inset depth.
+- A dark Catppuccin Crust surface in both themes.
+- A bezel with a compact rounded inner frame and subtle inset depth.
 - A radial vignette.
 - CRT scanlines.
+- A bottom-right LED that stays neutral at rest and activates with the success color on card hover.
 - A non-interactive overlay that does not interfere with pointer interaction.
 - An image that fills the available area when a project image is provided, using `object-fit: cover`.
 
-The image must appear above the CRT background treatment.
+The card corners are square; only the CRT bezel and screen keep their rounded inner frame. The image must appear above the CRT background treatment.
 
 The preview area can include two independent badges:
 
 - **Featured badge:** a compact circular badge containing only a star icon.
-- **Category badge:** positioned in the upper-right area and identifying the project category or type.
+- **Category badge:** a dark compact badge positioned in the upper-right area, with uppercase 11px/600 text, reduced height, a subtle border and the project category or type.
 
 The featured badge uses the active theme's Flamingo semantic color.
 
@@ -402,18 +407,21 @@ Do not add unrelated decorative elements to the lower-left area of the preview.
 
 #### Project Title
 
-The project title uses a bold monospaced treatment, approximately 22px.
+The project title uses a bold monospaced treatment, approximately 22px, in the main foreground color.
 
-It uses the appropriate theme-aware accent color and includes a `❯` terminal-style indicator with a transition.
+The title is centered. Two mirrored terminal marks frame it: `❯` on the left and `❮` on the right, both in the brand ink.
 
-The title must remain readable and must not be replaced by decorative text.
+The marks are absolutely positioned against the title text box, so they never affect centering, wrapping or layout. They are vertically centered on the complete title block, including titles that wrap to several lines, and a symmetric side zone keeps them inside the card.
+
+On card hover, both marks enter from the edges toward the center with a short opacity and transform transition. The title must remain readable and must not be replaced by decorative text.
 
 #### Project Description
 
 The description is presented inside a terminal-inspired container.
 
-- The `[info]` label appears at the beginning of the same line as the description.
-- The label uses the semantic informational color.
+- The `[info]` label appears inside a compact dark box at the beginning of the same line as the description. The description follows immediately after the box.
+- The box mirrors the `NORMAL` chip from Contact: a dark background, a compact height, square corners, reduced horizontal padding and no border or shadow.
+- The label keeps JetBrains Mono and `font-weight: 600`. Its ink has adequate contrast on the dark box in both themes.
 - The description uses the main foreground text color.
 - The text is compact, approximately 12px, with a line height around 1.65.
 - The description area reserves space for approximately three lines.
@@ -464,6 +472,7 @@ Validate the card across widths from approximately 240px to 480px.
 
 Specific reference adjustments:
 
+- From 400px upward, actions gain equal horizontal padding without changing their height, icons or gap.
 - Around 340px, reduce internal padding, title size and technology spacing as necessary.
 - Around 300px, hide the central window control to prevent visual crowding.
 
@@ -478,11 +487,13 @@ The project card must support both official themes:
 - Catppuccin Frappé.
 - Catppuccin Latte.
 
-All card surfaces, text, borders, accents, inset shadows and glow treatments must use the existing semantic design tokens.
+Frappé and Latte share the same structure. Both keep the dark Catppuccin Crust CRT and bezel; the Latte version does not lighten the screen.
+
+All card surfaces, text, borders, accents, inset shadows, statusline, selection and chip colors must use the existing semantic design tokens. In Latte, the statusline fill and selection mix the informational or brand color toward the existing foreground, and the `[info]` chip switches to a dark foreground surface with light ink.
 
 Do not introduce an independent palette, duplicate HEX values or use colors outside the official project system.
 
-The Latte version must preserve sufficient contrast, particularly in the description and technology areas.
+The `[info]` chip text reaches adequate contrast in both themes; no separate contrast workaround is required.
 
 #### Interaction and Accessibility
 
@@ -493,7 +504,7 @@ The Latte version must preserve sufficient contrast, particularly in the descrip
 - Respect `prefers-reduced-motion` for non-essential movement and transitions.
 - Maintain readable content and usable actions at narrow widths.
 
-The approved project-card preview is implemented in the Projects section; the production card keeps the documented structure and conventions.
+The approved BIOS/Vim project card is implemented in the Projects section; the production card keeps the documented structure and conventions.
 
 ### Navigation
 
@@ -638,23 +649,23 @@ The Projects section is the third section of the landing page. It is implemented
 
 #### Cards and content
 
-- Every card uses the approved terminal header, CRT preview area, category badge and, when featured, the star badge, plus the title, `[info]` description, numbered technologies and GitHub/Demo actions. Standard cards keep the same structure without the star.
-- Titles use 22px/800 in the brand accent and reserve two lines to keep cards aligned. The `❯` marker is revealed on card hover.
-- Descriptions use 12px with a 1.65 line height inside the muted terminal container; the area reserves space for about three lines.
+- Every card uses the approved BIOS/Vim frame, terminal statusline header, CRT preview area, dark category badge and, when featured, the star badge, plus the centered title, `[info]` description, numbered technologies and GitHub/Demo actions. Standard cards keep the same structure without the star.
+- Titles use 22px/800 in the foreground color, are centered and reserve two lines to keep cards aligned. Symmetric `❯` and `❮` marks are revealed from the edges on card hover.
+- Descriptions use 12px with a 1.65 line height inside the muted terminal container; the area reserves space for about three lines. The `[info]` label sits in a compact dark chip inspired by Contact's `NORMAL`, and the description continues inline after it.
 - Technologies are rendered as a zero-based numbered inline list (`0:react`) at 12px, wrapping with 8px/10px gaps. Hovering a technology or the whole card inverts the strip using the brand accent.
-- Actions keep compact square corners and 12px/500 type: GitHub uses the ghost treatment and Demo the primary treatment, with B1 corner indicators, B3 press displacement and B4 icon movement. Unavailable links render a disabled, non-functional action with the same geometry.
+- Actions keep compact square corners and 12px/500 type: GitHub uses the ghost treatment and Demo the primary treatment, with B1 corner indicators, B2 glow, B3 press displacement and B4 icon movement. Unavailable links render a disabled, non-functional action with the same geometry.
 - Card hover adds the top progress line, brand border and glow, terminal path accent, image dimming, LED activation and the featured star glow.
 
 #### Container queries and themes
 
 - Cards adapt to their own width: at 340px or less, padding, title size, description padding, technology spacing and type, and action padding are reduced; at 300px or less the middle window control is hidden.
 - Project images are optional. When absent, the CRT area keeps its approved surface, scanline and vignette treatment.
-- Frappé and Latte share the same structure. Latte mixes the brand accent, terminal path and `[info]` label towards existing foreground/Crust values to preserve AA contrast, lightens the CRT surface and bezel, and reduces glow intensity.
+- Frappé and Latte share the same structure and the same dark Crust CRT and bezel. Latte mixes the statusline and selection toward existing foreground tokens, reduces glow intensity and gives the `[info]` chip a dark foreground surface with light ink.
 
 #### Accessibility
 
 - Each card is an `article` labelled by its project title.
-- The technology list is labelled "Tecnologías"; the window controls, the LED and the title marker are decorative and hidden from assistive technology.
+- The technology list is labelled "Tecnologías"; the window controls, the LED and both title marks are decorative and hidden from assistive technology.
 - Featured cards expose "Proyecto destacado". Links open in a new tab with explicit accessible names, and unavailable actions are disabled buttons.
 - Focus-visible outlines are preserved, and reduced motion disables card transitions and icon movement.
 

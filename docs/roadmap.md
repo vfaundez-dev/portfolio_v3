@@ -132,6 +132,7 @@ Completed work:
   - Responsive behavior.
   - Frappé and Latte adaptations.
 - Document the approved project-card specifications in `DESIGN.md`.
+- Approve the definitive BIOS/Vim project-card design, derived from Contact and Footer, including the compact dark `[info]` chip.
 - Define and approve the Hero composition and its Roles module visual direction.
 - Define and approve the BIOS / System Setup Footer composition, including its sequential role-selection animation and compact action matrix.
 
@@ -145,7 +146,7 @@ Remaining work:
 
 The approved palette, typography baseline, responsive criteria and other established design decisions must be preserved.
 
-The project-card visual exploration is approved and its production implementation is complete.
+The definitive BIOS/Vim project-card design is approved and implemented in production, including the compact dark `[info]` chip. The ProjectCard integration is complete.
 
 This stage does not require every possible component or visual detail to be defined in advance. Decisions should be made according to actual implementation needs.
 
@@ -219,6 +220,8 @@ Completed work:
 - Centralize the project categories and project records in the data layer.
 - Validate the Projects section at desktop, intermediate and mobile widths in both themes.
 - Document the definitive Projects implementation.
+- Redesign `ProjectCard` with the approved BIOS/Vim language: square frame, terminal statusline header, centered title marks, dark category badge, CRT treatment and Footer-style actions.
+- Wrap the `[info]` label in a compact dark chip inside the description paragraph, reusing the Contact `NORMAL` chip tokens.
 - Implement the Contact section with its profile panel, social links, CV footer and five-field form.
 - Install React Hook Form and implement the approved validation rules with per-field error presentation.
 - Implement the custom topic listbox with keyboard and ARIA behavior.
@@ -350,7 +353,7 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
 
 The next immediate milestone is:
 

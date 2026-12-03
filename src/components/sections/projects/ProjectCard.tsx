@@ -251,10 +251,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className={styles.body}>
           <h3 id={titleId} className={styles.title}>
-            <span className={styles.titleMark} aria-hidden="true">
-              ❯
+            <span className={styles.titleTextWrap}>
+              <span
+                className={`${styles.titleMark} ${styles.titleMarkLeft}`}
+                aria-hidden="true"
+              >
+                <span className={styles.titleMarkGlyph}>❯</span>
+              </span>
+              <span className={styles.titleText}>{project.title}</span>
+              <span
+                className={`${styles.titleMark} ${styles.titleMarkRight}`}
+                aria-hidden="true"
+              >
+                <span className={styles.titleMarkGlyph}>❯</span>
+              </span>
             </span>
-            <span>{project.title}</span>
           </h3>
 
           <div className={styles.description}>

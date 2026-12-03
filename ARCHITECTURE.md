@@ -151,11 +151,17 @@ The current `PROJECTS` content is temporary sample material taken from the appro
 Project components are section-local:
 
 - `Projects`: section composition, divider, heading, intro and card grid.
-- `ProjectCard`: terminal bar, CRT preview, badges, body, technology list and actions. It also declares its local icon set and the category-label resolver.
+- `ProjectCard`: BIOS/Vim frame, terminal statusline header, CRT preview (bezel, screen, media and LED), badges, body, technology list and actions. It also declares its local icon set and the category-label resolver.
 
-Cards are purely presentational: no state, observer or new dependency is introduced. The project ID doubles as the terminal path slug, and the category ID is resolved to its display label at render. The grid adapts at the section level, while each card adapts through CSS container queries on its own shell.
+Cards are purely presentational and keep their `project: Project` prop. No state, observer or new dependency is introduced. The project ID doubles as the terminal path slug, and the category ID is resolved to its display label at render. The grid adapts at the section level, while each card adapts through CSS container queries on its own shell.
 
-Styling lives in `projects.module.css` and `project-card.module.css`. The card keeps its Crust constant (`--pc-crust`) local, following the existing `button.module.css` precedent, and uses `:global(.light)` for Latte overrides. No project image directory is created until real images exist.
+The title is an `h3` whose text is wrapped by `titleTextWrap`. Two absolutely positioned decorative marks, `titleMarkLeft` and `titleMarkRight`, frame the text. Both render the same `❯` glyph; the right one is mirrored with `scaleX(-1)` to read as `❮`. The marks are vertically centered on the complete title block, including wrapped titles, and are revealed symmetrically on card hover.
+
+The `[info]` label is an inline element inside the description paragraph: `<span class="infoTag">[info]</span>` is followed immediately by the description text, so both share the same line when space allows. Its compact dark box reuses the Contact `NORMAL` chip through two local variables, `--pc-chip-bg` and `--pc-chip-ink`, which resolve to existing tokens in both themes. The box is pure CSS on the existing span; no markup or content change is required.
+
+Project data, links, enabled/disabled actions and image behavior are unchanged. A `null` image renders the empty CRT surface; a provided image fills the screen with `object-fit: cover`. Unavailable GitHub or Demo links still render a disabled button with the same geometry.
+
+Styling lives in `projects.module.css` and `project-card.module.css`. The card keeps its Crust constant (`--pc-crust`) local, following the existing `button.module.css` precedent, and uses `:global(.light)` for Latte overrides. The statusline, selection and `[info]` chip variables are card-local and resolve to existing tokens; no new palette or dependency is introduced. No project image directory is created until real images exist.
 
 ### Skills Data and Components
 
