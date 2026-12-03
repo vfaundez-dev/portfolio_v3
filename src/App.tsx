@@ -2,6 +2,7 @@ import { Navbar } from "@/components/layout/Navbar"
 import { NAVBAR_SECTIONS } from "@/components/layout/navbar-sections"
 import { Hero } from "@/components/sections/hero/Hero"
 import { Profile } from "@/components/sections/profile/Profile"
+import { Projects } from "@/components/sections/projects/Projects"
 import { useTheme } from "@/hooks/use-theme"
 
 function capitalize(label: string) {
@@ -39,6 +40,8 @@ export default function App() {
           (section) =>
             section.id === "perfil" ? (
               <Profile key={section.id} />
+            ) : section.id === "proyectos" ? (
+              <Projects key={section.id} />
             ) : (
               <section
                 key={section.id}
