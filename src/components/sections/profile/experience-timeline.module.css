@@ -256,12 +256,40 @@
 }
 
 .window {
+  --pc-frame: var(--foreground);
+  --pc-bar-fill: var(--info);
+  --pc-bar-ink: var(--primary-foreground);
+  --pc-control-hover: color-mix(
+    in srgb,
+    var(--pc-bar-ink) 14%,
+    transparent
+  );
+  --terminal-bar-fill: var(--pc-bar-fill);
+  --terminal-bar-line: color-mix(
+    in srgb,
+    var(--pc-bar-ink) 22%,
+    transparent
+  );
+
   margin-top: 20px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px solid var(--pc-frame);
+  border-radius: 0;
   background-color: var(--card);
   color: var(--card-foreground);
+}
+
+:global(.light) .window {
+  --pc-bar-fill: color-mix(
+    in srgb,
+    var(--info) 40%,
+    var(--foreground)
+  );
+  --pc-control-hover: color-mix(
+    in srgb,
+    var(--foreground) 16%,
+    transparent
+  );
 }
 
 .panel {

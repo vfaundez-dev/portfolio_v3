@@ -133,6 +133,9 @@ Completed work:
   - Frappé and Latte adaptations.
 - Document the approved project-card specifications in `DESIGN.md`.
 - Approve the definitive BIOS/Vim project-card design, derived from Contact and Footer, including the compact dark `[info]` chip.
+- Approve the Profile card BIOS/Vim shell, statusline and ghost actions.
+- Approve the Timeline job card BIOS frame and terminal bar.
+- Complete the Profile section contrast audit and approve the Latte/accent/ink corrections.
 - Define and approve the Hero composition and its Roles module visual direction.
 - Define and approve the BIOS / System Setup Footer composition, including its sequential role-selection animation and compact action matrix.
 
@@ -147,6 +150,8 @@ Remaining work:
 The approved palette, typography baseline, responsive criteria and other established design decisions must be preserved.
 
 The definitive BIOS/Vim project-card design is approved and implemented in production, including the compact dark `[info]` chip. The ProjectCard integration is complete.
+
+The Profile card and Timeline job card BIOS adaptations are approved, including the audited contrast corrections. Their production integration is complete.
 
 This stage does not require every possible component or visual detail to be defined in advance. Decisions should be made according to actual implementation needs.
 
@@ -212,6 +217,11 @@ Completed work:
 - Integrate the Profile with the application navigation, scrollspy and mobile heading focus.
 - Validate the Profile at desktop, intermediate and mobile widths, both themes and reduced motion.
 - Document the definitive Profile implementation.
+- Integrate the BIOS Profile card frame, tinted panel, statusline and ghost actions.
+- Keep the Profile card outer frame and statusline static on card hover, matching the Timeline/Contact behavior; preserve the independent terminal-control hover.
+- Integrate the BIOS Timeline job card frame and terminal bar while keeping its card surface and internal CRT treatment.
+- Apply the Profile contrast corrections: Latte section accent/title sky, audited text inks and hover treatments without low-contrast background tints.
+- Validate the Profile BIOS integration with `pnpm typecheck`, `pnpm build`, both themes, responsive widths and reduced motion.
 - Implement the Skills section with its category rows and technology pills.
 - Centralize the category and technology catalog and the local SVGL logo assets in the data layer.
 - Validate the Skills section at desktop, intermediate and mobile widths in both themes.
@@ -353,7 +363,7 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip. The Profile card and Timeline job card use the approved BIOS adaptations and the audited contrast corrections. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
 
 The next immediate milestone is:
 

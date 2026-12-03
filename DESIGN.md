@@ -585,24 +585,26 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 - At 1024px and above, the composition uses a 2fr/3fr layout with the Profile Card on the left and three stacked content areas on the right. The column gap is 48px from 1100px and 32px below.
 - Below 1024px, the columns stack. The card remains left-aligned, capped at 440px inside a 480px wrapper, and the right column follows with 32px separation.
 - The right column stacks the professional summary, statistics and experience timeline with a 32px gap.
-- The divider label uses 12px/600 type and the syntax-number accent.
-- The section heading uses a 28–32px/600 fluid scale. Its local sky gradient stop remains scoped to the section and is not promoted to a global token.
-- Area headings pair a syntax-number index with an 18px/600 title in the warning ink for Frappé and the warning/foreground mix for Latte.
+- The divider label uses 12px/600 type and the section accent: the syntax-number token in Frappé and a darker syntax-number/foreground mix in Latte.
+- The section heading uses a 28–32px/600 fluid scale. Its local sky gradient stop remains scoped to the section and is not promoted to a global token; in Latte the stop mixes the approved sky toward the foreground so the large heading keeps 3:1 contrast.
+- Area headings pair the same section-accent index with an 18px/600 title in the warning ink for Frappé and the warning/foreground mix for Latte.
 - The professional summary uses a reading width of approximately 68ch, a 1.72 line height and mixed foreground ink.
+- The section preserves its approved multi-accent identity: Teal for identity, Sapphire for informative labels/statuslines, Peach for indices and Timeline progress, Yellow for area titles and opportunity tags, Green for success/availability indicators and Flamingo for service markers. The contrast audit only adjusts the documented small-text inks and the Latte title-sky stop; it does not reassign the accent meanings.
 
 #### Profile Card
 
-- A terminal header using the `vfh@dev: ~/servicios` path, a terminal icon and three window controls.
+- The card reuses the Projects BIOS/Vim frame: a 2px foreground frame, square corners, an info-tinted panel surface and a subtle inset brand glow.
+- A BIOS statusline header following the Projects terminal treatment, with the `vfh@dev: ~/servicios` path and three window controls. Unlike the Projects card, the bar background and label and the outer frame keep their normal appearance on card hover, matching the Timeline and Contact cards; only the terminal controls keep their independent hover.
 - An 84px gradient banner with CRT scanlines sits behind the circular avatar.
 - The avatar uses a 104px frame and a 96px circular crop, lowered 8px. A brand-tinted hairline, a thin outer ring and a restrained teal halo integrate it with the card; the status LED turns success on hover.
-- The name uses the brand accent at 22px/800. Roles use 12px type with `|` separators.
-- Three compact detail cells for location, modality and availability use uppercase micro-labels and short values on muted surfaces with hairline borders.
-- The `[servicios]` block presents three entries with `▸` markers, 12px/600 titles and 11.5px descriptions limited to two lines.
-- The `[busco]` block uses specialty tags with the brand accent and opportunity tags with the warning accent.
-- GitHub, LinkedIn and Email share one action row; Email is the primary action.
-- Card actions reuse the B1/B2/B3/B4 interaction behaviors with compact card geometry (12px/500) rather than the shared 44px button geometry.
-- Hover treatment adds a top progress line, a restrained border glow, terminal and title accents, avatar dimming with LED activation, stat corner indicators and tag glows.
-- Reduced motion disables the card transitions and non-essential effects.
+- The name uses the accent-strong Teal at 22px/800. Roles use 12px type with `|` separators and the audited `--pc-muted-ink`.
+- Three compact detail cells for location, modality and availability use uppercase micro-labels and short values on muted surfaces with hairline borders. Labels use `--pc-muted-ink`; values use the accent-strong ink. Hover keeps the brand border, glow and corner indicators but no longer changes the background tint.
+- The `[servicios]` labels use `--pc-info-ink`; the three entries present `▸` markers, 12px/600 titles and 11.5px descriptions in `--pc-muted-ink`, limited to two lines.
+- The `[busco]` block uses specialty tags with `--pc-accent-ink` and opportunity tags with `--pc-warning-ink`. Hover keeps the brand/warning border and glow but not the background tint.
+- GitHub and LinkedIn use the Projects GitHub ghost treatment: `--pc-ghost-bg`, square corners, 12px/500 type, 15px icons, brand hover fill with inverse ink, brand-ink icon and the B1 corner indicators. Email remains the primary action.
+- Card actions retain B1/B2/B3/B4 with compact card geometry.
+- Hover adds the existing top progress line, avatar dimming with LED activation, stat corner indicators and tag glows, plus the independent button interactions. The outer foreground frame and the statusline do not change color. Reduced motion disables the card transitions and non-essential effects.
+- The audited local inks (`--pc-muted-ink`, `--pc-info-ink`, `--pc-accent-ink`, `--pc-warning-ink`) keep roles, stat labels, service descriptions, labels and tags at or above 4.5:1 in both themes. The title, stat values and service titles keep the accent-strong ink because they already pass.
 
 #### Profile Statistics
 
@@ -618,7 +620,11 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 - A T4-style horizontal timeline with one milestone per experience record. The most recent experience is on the right and older entries progress to the left.
 - Each milestone shows the role above the line and the abbreviated Spanish period below. Role labels use 15px/600 Catppuccin Lavender; Latte uses an accessible Lavender/foreground mixture. Periods use 11px muted type.
 - The progress fill and active dot use the orange syntax accent; the remaining track uses the border token. The active milestone has a filled dot and a subtle ping, and the fill extends from the active milestone to the right.
-- A toolbar provides a pause/resume control and a short hint. The detail panel below uses a terminal header with `vfh@dev: ~/experiencia/{slug}`, a brand-toned role heading at approximately 22px/800, an organization/period meta line and a short description.
+- A toolbar provides a pause/resume control and a short hint.
+- The job detail card reuses the Projects BIOS frame and terminal bar (2px foreground frame, square corners, informational bar fill with inverse ink and the path `vfh@dev: ~/experiencia/{slug}`), keeping the existing `--card` surface, CRT treatment and internal layout. The BIOS panel background and glow are not applied. The bar is static; the terminal controls keep their hover.
+- The panel below the bar uses a brand-toned role heading at approximately 22px/800, an organization/period meta line and a short description.
+- The Timeline secondary text, job heading, meta and controls meet AA; the fill and dots meet the 3:1 non-text reference. The thin track and pause border remain intentionally subtle because the fill, dots and text carry the state.
+- Frappé and Latte share the same frame and bar structure; Latte mixes the bar fill and control hover toward the foreground while keeping the inverse bar ink.
 - Rotation advances every 3.8s from the newest experience toward older entries. Pause/resume and direct milestone selection are supported; the active dot exposes `aria-current`.
 - The detail panel uses a restrained CRT scanline and vignette treatment plus a short content swap. Reduced motion stops rotation, ping, the swap and the related transitions.
 - Below 720px, periods are hidden, role labels use a fluid clamp and panel padding is reduced. The label block height adapts at narrower container widths to keep the dots aligned.
@@ -635,6 +641,7 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 - The section heading is the programmatic focus target for mobile navigation.
 - Milestone dots are buttons with descriptive labels and `aria-current`; the pause control exposes `aria-pressed`; the detail panel is an `aria-live` region.
 - The avatar keeps its accessible name and decorative terminal controls are hidden from assistive technology.
+- The BIOS status bar and outer frame remain static on card hover, matching the Timeline and Contact behavior; the terminal controls remain decorative and keep their independent hover. The audited contrast corrections preserve the content and semantics.
 - Reduced motion is respected by the counters, rotation, ping, panel swap and card transitions.
 
 ### Projects

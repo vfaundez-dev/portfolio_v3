@@ -129,13 +129,15 @@ Hero and Profile consume the same identity. `Hero` reads the name and `RoleModul
 Profile components are section-local and receive typed props:
 
 - `Profile`: section composition and data distribution.
-- `ProfileCard`: identity, details, services, looking-for tags and actions.
+- `ProfileCard`: identity, details, services, looking-for tags and actions. It renders the BIOS frame/panel, the shared terminal header and the ghost actions.
 - `ProfileSummary`: professional summary.
 - `ProfileStats`: semantic tone mapping and counter behavior.
-- `ExperienceTimeline`: milestone navigation and detail presentation.
-- `TerminalHeader`: terminal bar shared by the card and the timeline inside the section.
+- `ExperienceTimeline`: milestone navigation and detail presentation. The job card applies the BIOS frame/bar while keeping the existing card surface.
+- `TerminalHeader`: BIOS terminal bar shared by the card and the timeline inside the section. Its surface, ink, separator and control colors come from custom properties supplied by the closest card or timeline window.
 
 The counters and timeline navigation use local component state. The counters use native `IntersectionObserver` to start and reset the animation; the timeline manages rotation, pause and direct selection. Both respect the shared `useReducedMotion()` preference. No global store or new dependency is introduced.
+
+Styling lives in `profile.module.css`, `profile-card.module.css`, `profile-stats.module.css` and `experience-timeline.module.css`. `profile-card.module.css` owns the BIOS frame, info-tinted panel, statusline variables, ghost actions and the audited local inks (`--pc-muted-ink`, `--pc-info-ink`, `--pc-accent-ink`, `--pc-warning-ink`). `terminal-header.module.css` is shared by the card and the timeline; it reads the bar fill/ink/line and control colors from custom properties supplied by the closest card/window. The Profile card and the Timeline keep their outer frame and statusline variables static; only the terminal controls keep their independent hover. `experience-timeline.module.css` gives the job card a 2px foreground frame and square corners while retaining `var(--card)` as its surface and leaving its internal CRT/panel treatment untouched. `profile.module.css` owns the section accent (`--section-accent-ink`) and the Latte title-sky mix. No global token or dependency is introduced.
 
 ### Projects Data and Components
 
@@ -260,7 +262,7 @@ The project uses the `@/` import alias for the `src/` directory.
 - Use custom CSS when it provides a clearer or more maintainable solution.
 - Avoid unnecessary combinations of inline styles, custom CSS and utility classes for the same element.
 - Maintain consistency with `DESIGN.md`.
-- Keep section-specific effect variables, such as the Hero's G3 and Roles inks or the Profile's Stats ink and Timeline role accent, inside their CSS module. Promote a value to a global token only when it becomes a cross-section decision.
+- Keep section-specific effect variables, such as the Hero's G3 and Roles inks, the Profile card's BIOS/ink tokens and section accent, or the Profile's Stats ink and Timeline role accent, inside their CSS module. Promote a value to a global token only when it becomes a cross-section decision.
 - Theme-specific overrides inside CSS Modules use `:global(.light)`.
 - JetBrains Mono is stored as a local WOFF2 asset with its OFL license under `src/assets/fonts/` and declared once in `globals.css`. The application must not depend on an external font service.
 

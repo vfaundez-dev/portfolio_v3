@@ -1,5 +1,6 @@
 .section {
   --section-subheading: var(--warning);
+  --section-accent-ink: var(--syntax-number);
 
   position: relative;
   width: 100%;
@@ -10,6 +11,11 @@
   --section-subheading: color-mix(
     in srgb,
     var(--warning) 24%,
+    var(--foreground)
+  );
+  --section-accent-ink: color-mix(
+    in srgb,
+    var(--syntax-number) 35%,
     var(--foreground)
   );
 }
@@ -31,7 +37,7 @@
 
 .tag {
   flex: none;
-  color: var(--syntax-number);
+  color: var(--section-accent-ink);
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -82,7 +88,7 @@
 }
 
 :global(.light) .title {
-  --profile-sky: #04a5e5;
+  --profile-sky: color-mix(in srgb, #04a5e5 55%, var(--foreground));
 }
 
 .title:focus-visible {
@@ -129,7 +135,7 @@
 
 .areaIndex {
   flex: none;
-  color: var(--syntax-number);
+  color: var(--section-accent-ink);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;

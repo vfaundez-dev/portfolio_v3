@@ -1,3 +1,10 @@
+/*
+ * Profile terminal header — shared by the Profile card and the Timeline job
+ * card. The BIOS surface and ink are inherited from the closest card/window
+ * through custom properties. The bar is static; only the terminal controls
+ * keep their independent hover.
+ */
+
 .bar {
   display: flex;
   align-items: center;
@@ -5,8 +12,9 @@
   gap: 8px;
   height: 32px;
   padding: 0 0 0 12px;
-  border-bottom: 0.5px solid var(--border);
-  background-color: var(--site-background);
+  background-color: var(--terminal-bar-fill, var(--site-background));
+  color: var(--pc-bar-ink, var(--muted-foreground));
+  border-bottom: 1px solid var(--terminal-bar-line, var(--border));
 }
 
 .label {
@@ -15,19 +23,22 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: var(--terminal-label-active, var(--muted-foreground));
+  color: var(--pc-bar-ink, var(--muted-foreground));
   font-size: 11px;
   transition: color 0.2s;
 }
 
 .icon {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .path {
   overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -44,7 +55,7 @@
   justify-content: center;
   width: 34px;
   height: 100%;
-  color: var(--muted-foreground);
+  color: var(--pc-bar-ink, var(--muted-foreground));
   transition:
     background-color 0.2s,
     color 0.2s;
@@ -56,8 +67,8 @@
 }
 
 .control:hover {
-  background-color: var(--muted);
-  color: var(--foreground);
+  background-color: var(--pc-control-hover, var(--muted));
+  color: var(--pc-bar-ink, var(--foreground));
 }
 
 .close:hover {

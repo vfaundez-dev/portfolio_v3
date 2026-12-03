@@ -1,9 +1,60 @@
+/*
+ * Profile card — production integration of the approved BIOS/Vim design.
+ *
+ * Visual source of truth: temp/previews/profile-section-bios-v1.html.
+ * The card keeps its content, structure, dimensions, effects and container
+ * queries. The BIOS panel, frame, statusline and ghost actions follow the
+ * approved Profile/ProjectCard language. The local ink tokens are the audited
+ * contrast corrections for the new surfaces.
+ */
 .card {
   --pc-accent-strong: var(--brand);
+
+  /* BIOS outer shell, shared with ProjectCard. */
+  --pc-panel: color-mix(in srgb, var(--info) 9%, var(--card));
+  --pc-frame: var(--foreground);
+  --pc-line: color-mix(in srgb, var(--brand) 40%, var(--border));
+
+  /* BIOS statusline, shared with ProjectCard. */
+  --pc-bar-fill: var(--info);
+  --pc-bar-ink: var(--primary-foreground);
+  --pc-control-hover: color-mix(
+    in srgb,
+    var(--pc-bar-ink) 14%,
+    transparent
+  );
+  --terminal-bar-fill: var(--pc-bar-fill);
+  --terminal-bar-line: color-mix(
+    in srgb,
+    var(--pc-bar-ink) 22%,
+    transparent
+  );
+
+  /* Projects-style ghost actions. */
+  --pc-ghost-bg: color-mix(
+    in srgb,
+    var(--card) 62%,
+    var(--site-background)
+  );
+  --pc-selection: var(--brand);
+  --pc-selection-ink: var(--primary-foreground);
+  --pc-brand-ink: var(--brand);
+
+  /* Audited text inks. */
+  --pc-crust: #232634;
+  --pc-muted-ink: color-mix(
+    in srgb,
+    var(--muted-foreground) 80%,
+    var(--foreground)
+  );
+  --pc-accent-ink: color-mix(
+    in srgb,
+    var(--brand) 70%,
+    var(--foreground)
+  );
+  --pc-info-ink: var(--info);
+  --pc-warning-ink: var(--warning);
   --pc-on-dark: var(--foreground);
-  --pc-glow-ring: 40%;
-  --pc-glow-mid: 35%;
-  --pc-glow-outer: 17%;
   --pc-corners:
     linear-gradient(var(--brand), var(--brand)) 0 0 / 10px 2px,
     linear-gradient(var(--brand), var(--brand)) 0 0 / 2px 10px,
@@ -17,13 +68,16 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  container-type: inline-size;
   width: 100%;
   max-width: 440px;
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background-color: var(--card);
+  border: 2px solid var(--pc-frame);
+  border-radius: 0;
+  background-color: var(--pc-panel);
+  box-shadow: inset 0 0 44px
+    color-mix(in srgb, var(--brand) 6%, transparent);
   color: var(--foreground);
   transition:
     border-color 0.25s,
@@ -37,8 +91,43 @@
     var(--foreground)
   );
   --pc-on-dark: var(--primary-foreground);
-  --pc-glow-mid: 12%;
-  --pc-glow-outer: 6%;
+  --pc-line: color-mix(in srgb, var(--brand) 45%, var(--border));
+  --pc-bar-fill: color-mix(
+    in srgb,
+    var(--info) 40%,
+    var(--foreground)
+  );
+  --pc-control-hover: color-mix(
+    in srgb,
+    var(--foreground) 16%,
+    transparent
+  );
+  --pc-selection: color-mix(
+    in srgb,
+    var(--brand) 40%,
+    var(--foreground)
+  );
+  --pc-brand-ink: var(--pc-selection);
+  --pc-muted-ink: color-mix(
+    in srgb,
+    var(--muted-foreground) 60%,
+    var(--foreground)
+  );
+  --pc-accent-ink: color-mix(
+    in srgb,
+    var(--pc-accent-strong) 85%,
+    var(--foreground)
+  );
+  --pc-info-ink: color-mix(
+    in srgb,
+    var(--info) 55%,
+    var(--pc-crust)
+  );
+  --pc-warning-ink: color-mix(
+    in srgb,
+    var(--warning) 20%,
+    var(--foreground)
+  );
 }
 
 .card::before {
@@ -57,19 +146,6 @@
 
 .card:hover::before {
   transform: scaleX(1);
-}
-
-.card:hover {
-  --terminal-label-active: var(--pc-accent-strong);
-
-  border-color: var(--brand);
-  box-shadow:
-    0 0 0 1px
-      color-mix(in srgb, var(--brand) var(--pc-glow-ring), transparent),
-    0 0 14px
-      color-mix(in srgb, var(--brand) var(--pc-glow-mid), transparent),
-    0 0 34px
-      color-mix(in srgb, var(--brand) var(--pc-glow-outer), transparent);
 }
 
 .banner {
@@ -124,7 +200,7 @@
   border-radius: 50%;
   background-color: var(--muted);
   box-shadow:
-    0 0 0 4px var(--card),
+    0 0 0 4px var(--pc-panel),
     0 0 0 5px color-mix(in srgb, var(--brand) 30%, transparent),
     0 0 16px color-mix(in srgb, var(--brand) 20%, transparent);
 }
@@ -232,7 +308,7 @@
   z-index: 6;
   width: 16px;
   height: 16px;
-  border: 3px solid var(--card);
+  border: 3px solid var(--pc-panel);
   border-radius: 50%;
   background-color: var(--success);
   box-shadow: 0 0 8px var(--success);
@@ -277,7 +353,7 @@
 
 .roles {
   margin: 0 0 12px;
-  color: var(--muted-foreground);
+  color: var(--pc-muted-ink);
   font-size: 12px;
 }
 
@@ -325,7 +401,6 @@
 
 .stat:hover {
   border-color: var(--brand);
-  background-color: color-mix(in srgb, var(--brand) 10%, var(--muted));
   box-shadow: 0 0 10px
     color-mix(in srgb, var(--brand) 30%, transparent);
 }
@@ -337,7 +412,7 @@
 
 .stat small {
   display: block;
-  color: var(--muted-foreground);
+  color: var(--pc-muted-ink);
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -372,7 +447,7 @@
 
 .label {
   margin: 0 0 6px;
-  color: var(--info);
+  color: var(--pc-info-ink);
   font-size: 11px;
   font-weight: 500;
 }
@@ -414,7 +489,7 @@
   grid-column: 2;
   overflow: hidden;
   margin: 0;
-  color: var(--muted-foreground);
+  color: var(--pc-muted-ink);
   font-size: 11.5px;
   line-height: 1.5;
   -webkit-box-orient: vertical;
@@ -432,7 +507,7 @@
   border: 0.5px solid
     color-mix(in srgb, var(--brand) 55%, transparent);
   background-color: color-mix(in srgb, var(--brand) 8%, transparent);
-  color: var(--pc-accent-strong);
+  color: var(--pc-accent-ink);
   font-size: 11px;
   transition:
     background-color 0.2s,
@@ -442,7 +517,6 @@
 
 .tag:hover {
   border-color: var(--brand);
-  background-color: color-mix(in srgb, var(--brand) 18%, transparent);
   box-shadow: 0 0 8px
     color-mix(in srgb, var(--brand) 30%, transparent);
 }
@@ -450,12 +524,11 @@
 .tagAlt {
   border-color: color-mix(in srgb, var(--warning) 60%, transparent);
   background-color: color-mix(in srgb, var(--warning) 8%, transparent);
-  color: var(--warning);
+  color: var(--pc-warning-ink);
 }
 
 .tagAlt:hover {
   border-color: var(--warning);
-  background-color: color-mix(in srgb, var(--warning) 18%, transparent);
   box-shadow: 0 0 8px
     color-mix(in srgb, var(--warning) 30%, transparent);
 }
@@ -545,16 +618,52 @@
   transform: translateX(2px);
 }
 
+.btnGhost {
+  --pc-btn-corners: var(--brand);
+
+  align-self: center;
+  background-color: var(--pc-ghost-bg);
+  padding: 7px 14px;
+  line-height: normal;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms,
+    background-color 250ms,
+    border-color 250ms,
+    color 250ms;
+}
+
+.btnGhost svg {
+  color: var(--pc-brand-ink);
+}
+
 .btnGhost:hover {
-  border-color: var(--foreground);
-  background-color: var(--muted);
-  color: var(--foreground);
-  box-shadow: none;
+  border-color: var(--pc-selection);
+  background-color: var(--pc-selection);
+  color: var(--pc-selection-ink);
+  box-shadow: 0 0 12px
+    color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.btnGhost:hover svg {
+  color: var(--pc-selection-ink);
 }
 
 .btn:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+.btnGhost:focus-visible {
+  outline: 2px solid var(--pc-brand-ink);
+  outline-offset: 2px;
+}
+
+@container (min-width: 400px) {
+  .btnGhost {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
 }
 
 .btn:active {
