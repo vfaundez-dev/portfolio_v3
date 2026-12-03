@@ -14,6 +14,8 @@ The portfolio brings together three complementary areas of professional experien
 
 These areas represent a single integrated professional profile, not separate services or independent professional identities.
 
+The page closes with a Footer that reinforces the professional identity and provides direct contact actions.
+
 ## 2. Product Objectives
 
 The portfolio must:
@@ -57,7 +59,7 @@ The tone must be professional, direct and approachable.
 
 ## 5. Site Structure and Content Scope
 
-The landing page consists of exactly five sections, in the following order:
+The landing page consists of exactly five sections, followed by a closing Footer. The sections are, in the following order:
 
 ### 5.1. Hero
 
@@ -104,6 +106,8 @@ External links should open in a new tab when appropriate.
 The section must also communicate the user's openness to new employment opportunities and professional projects.
 
 The form's submission mechanism and technical implementation remain subject to later definition and approval.
+
+The five sections are followed by a Footer, not a sixth content section. It closes the page with the professional identity, the three areas of experience, a brief profile description, GitHub, LinkedIn, Email and CV actions, and the copyright. Email and CV remain pending until the real address and file are available.
 
 ## 6. Content Principles
 

@@ -756,6 +756,41 @@ The profile email and CV links remain pending until a real address and file are 
 - `aria-busy` is set while submitting, the submit button is disabled, and duplicate submissions are blocked.
 - The success message is a temporary simulation until a real submission service is approved.
 
+### Footer
+
+The Footer closes the page with the approved BIOS / System Setup composition. It is not a sixth content section and adds no navigation.
+
+#### Composition
+
+- Centered 1280px container with the approved fluid horizontal padding and a compact bottom inset. Contact's bottom spacing provides the separation above the Footer.
+- A single BIOS window: an info-toned `VFH SETUP UTILITY` bar with `v3.0`, three content cells separated by hairlines, and a bottom status bar with the centered copyright.
+- The identity cell contains the existing logo, the name and a brief professional description of no more than three lines.
+- The roles cell presents Soporte IT, Desarrollador Fullstack and Automatizador RPA.
+- The actions cell contains the 2×2 matrix GitHub, LinkedIn, Email and CV.
+- Desktop grid proportions are `1.2fr / 0.9fr / minmax(190px, 0.7fr)`. At 900px the identity spans the full width and roles/actions share two columns; at 560px all cells stack; at 360px name, description, action padding and status padding are compacted.
+
+#### Role selection
+
+- One solid absolutely positioned rectangle represents the active role. It uses `--brand` in Frappé and a brand/foreground mix in Latte.
+- The rectangle moves through the three roles every 3s using a 240ms transform transition.
+- On arrival, the role text switches to the inverse `--primary-foreground` ink and a 460ms brightness-only ignition flickers before stabilizing.
+- The rectangle keeps its approved solid surface, dimensions and treatment. It adds no tint, border, shadow, hover state or layout change.
+- Reduced motion stops the automatic cycle and disables the transition and ignition; the first/current role remains selected.
+
+#### Contact actions
+
+- Compact native anchors, not the shared 44px `Button`: the approved BIOS matrix uses smaller rows and the solid selection hover, without B1/B2 corner, glow or CRT effects.
+- Hover uses the solid brand/brand-mix surface with inverse ink and the approved 150ms color, border and background transition.
+- Email and CV keep dashed borders and pending accessible names; no address or file is invented.
+- Focus-visible uses the shared `--ring` outline.
+
+#### Theming and accessibility
+
+- Local `--footer-*` variables derive text-safe inks and surfaces from the existing tokens; no new palette is introduced. Theme overrides use `:global(.light)`.
+- The Footer is a `contentinfo` landmark. Decorative icons, the logo and the selection rectangle are hidden from assistive technology.
+- The action links keep visible labels and accessible names; external links open in a new tab with `noopener noreferrer`.
+- The copyright remains centered in the bottom BIOS bar in both themes.
+
 ## 9. Accessibility and Interaction States
 
 Accessibility must be considered throughout design and implementation.

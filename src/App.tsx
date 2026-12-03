@@ -1,3 +1,4 @@
+import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
 import { NAVBAR_SECTIONS } from "@/components/layout/navbar-sections"
 import { Contact } from "@/components/sections/contact/Contact"
@@ -47,6 +48,8 @@ export default function App() {
             ) : null,
         )}
       </main>
+
+      <Footer />
     </>
   )
 }

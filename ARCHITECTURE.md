@@ -68,7 +68,7 @@ src/
 
 - `assets/`: Images, fonts and other static assets imported by the application. `assets/profile/` holds the Profile avatar and `assets/skills/` holds the local technology logos used by Skills.
 - `components/`: Application components organized according to their purpose.
-- `components/layout/`: Structural application components; currently the navigation shell and the section registry it uses.
+- `components/layout/`: Structural application components; currently the navigation shell, the closing Footer and the section registry used by the navigation.
 - `components/sections/`: Page-section compositions. The Hero section lives in `sections/hero/` with its Roles module and Terminal components. The Profile section lives in `sections/profile/` with its card, summary, statistics, timeline and local terminal header. The Projects section lives in `sections/projects/` with its project card and card styles. The Skills section lives in `sections/skills/` with its technology pill component. The Contact section lives in `sections/contact/` with its profile panel, form and AL1 integration.
 - `components/ui/`: Shared interface components, including the configured ShadCN foundation and the project-owned interface components.
 - `data/`: Canonical typed content and data models; currently the Profile identity/content, the experience records, the project catalog and the Skills catalog.
@@ -214,6 +214,28 @@ The form owns one AL1 alert in the reserved area between the message field and t
 - `aria-busy` is set while submitting; AL1 keeps its default `status`/`alert` roles; the container is not a second live region.
 - The Alert API gained `dismissible` (default `true`), a backward-compatible extension used only by the loading state.
 
+### Footer Component
+
+The Footer is implemented in `src/components/layout/Footer.tsx` and integrated in `App.tsx` after `</main>`, following Contact in document order. It is a structural closing component, not a sixth content section.
+
+Components are layout-local:
+
+- `Footer`: `contentinfo` composition with the BIOS bar, identity, role selector, contact action matrix and copyright bar.
+- `RoleSelector`: the controlled role-selection animation. It uses one absolutely positioned highlight, local refs/timers and `useReducedMotion()`; the timers and resize listener are cleared on unmount.
+- `FooterAction`: a small anchor helper for the four compact contact actions.
+
+Data and links:
+
+- Name, roles, GitHub and LinkedIn come from `src/data/profile.ts`.
+- The brief description is a footer-specific condensation of `PROFILE.summary` and adds no professional claims.
+- Email and CV use the existing pending anchors; no address or file is invented.
+
+The role selector exposes `data-footer-roles`, `data-role-highlight`, `data-role-list`, `data-role-item`, `data-active` and `data-igniting` as styling/preview hooks. A single rectangle slides every 3s with a 240ms transform and a 460ms brightness-only ignition after arrival. The active text uses the inverse ink. There is no role hover, and reduced motion stops the cycle and transitions.
+
+The actions are native anchors rather than the shared `Button`: the approved BIOS matrix is compact and uses the solid selection hover, while `Button` enforces 44px geometry and the B1/B2/CRT interactions.
+
+Styling lives in `src/components/layout/footer.module.css`. Local `--footer-*` variables derive inks and surfaces from the existing tokens; `:global(.light)` provides the Latte overrides. The composition becomes two columns at 900px, one column at 560px and compacts type and padding at 360px. The approved integration reference is `temp/previews/footer_integration_v1.html`.
+
 ## 5. Styling Architecture
 
 Tailwind CSS 4 is integrated through the Vite plugin.
@@ -315,7 +337,7 @@ Zustand is not part of the current installed baseline.
 
 Do not introduce global state preemptively.
 
-Theme state remains the only shared state. The Hero's role rotation and terminal sequence, the Profile counters and the Timeline navigation use local component state. `useReducedMotion()` (`src/hooks/use-reduced-motion.ts`) shares the media-query preference across those components.
+Theme state remains the only shared state. The Hero's role rotation and terminal sequence, the Profile counters and the Timeline navigation, and the Footer role selector use local component state. `useReducedMotion()` (`src/hooks/use-reduced-motion.ts`) shares the media-query preference across those components.
 
 Theme state lives in `useTheme()` (`src/hooks/use-theme.ts`), is read once in `App.tsx` and passed to the navigation as props. The hook applies the `dark` and `light` classes to `<html>`.
 

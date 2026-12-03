@@ -133,6 +133,7 @@ Completed work:
   - Frappé and Latte adaptations.
 - Document the approved project-card specifications in `DESIGN.md`.
 - Define and approve the Hero composition and its Roles module visual direction.
+- Define and approve the BIOS / System Setup Footer composition, including its sequential role-selection animation and compact action matrix.
 
 Remaining work:
 
@@ -186,7 +187,7 @@ The five official sections must remain in their approved order.
 
 Implement the approved designs in the React application.
 
-The Navbar, Hero, Profile, Projects, Skills and Contact are implemented and documented. The contact submission is simulated; the real service and the final contact links remain pending.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented and documented. The contact submission is simulated; the real service and the final contact links remain pending.
 
 Completed work:
 
@@ -225,6 +226,11 @@ Completed work:
 - Implement the isolated simulated submission and the development-only error switch.
 - Validate Contact with `pnpm typecheck`, `pnpm build`, responsive widths, both themes, keyboard navigation and reduced motion.
 - Document the definitive Contact implementation.
+- Implement the approved BIOS / System Setup Footer with its identity, sequential role selection, contact action matrix and centered copyright bar.
+- Integrate the Footer after Contact in `App.tsx` without altering the existing sections.
+- Respect `prefers-reduced-motion` in the Footer role cycle and keep the compact action hover faithful to the approved preview.
+- Validate the Footer with `pnpm typecheck`, `pnpm build` and static integration checks.
+- Document the definitive Footer implementation.
 
 Remaining work:
 
@@ -268,7 +274,7 @@ Perform the final quality review before considering the portfolio ready for publ
 
 Main activities:
 
-- Review the complete experience and all five sections.
+- Review the complete experience, all five sections and the Footer.
 - Verify professional content accuracy.
 - Run TypeScript validation and production builds.
 - Check for runtime errors and broken interactions.
@@ -282,7 +288,7 @@ Deployment and publication details will be defined when release preparation is r
 
 ## 4. Pending Improvements and Known Issues
 
-The following items have been identified but are not resolved or approved for implementation. The Navbar, Hero, Profile, Projects, Skills and Contact are implemented; these items are content, contrast or product decisions that remain open.
+The following items have been identified but are not resolved or approved for implementation. The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented; these items are content, contrast or product decisions that remain open.
 
 ### Direct URL hash loading
 
@@ -305,6 +311,10 @@ The six projects in `src/data/projects.ts` are temporary sample content from the
 ### Hero Latte contrast
 
 The approved Latte visuals use the existing muted and success tokens for the description, statistics and terminal secondary text, and the G3 sky stop in the title. Their calculated contrast is below WCAG AA at the current sizes. A correction using existing tokens remains pending approval; no color was changed silently.
+
+### Footer Latte contrast
+
+The Footer keeps the approved Latte selection mix for the active role and the solid action hover. Its calculated contrast for the small text is approximately 4.1:1, below WCAG AA. A correction using existing tokens remains pending approval; no color was changed.
 
 ### Hero Roles pause
 
@@ -340,7 +350,7 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The Navbar, Hero, Profile, Projects, Skills and Contact are implemented, validated and documented. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
 
 The next immediate milestone is:
 
