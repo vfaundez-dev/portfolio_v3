@@ -678,30 +678,34 @@ The Projects section is the third section of the landing page. It is implemented
 
 ### Skills
 
-The Skills section is the fourth section of the landing page. It follows the approved **Design 01B — Terminal** direction: a `[ HABILIDADES ]` divider and the section heading, followed by a terminal-style list in which each category directly owns its technology pills.
+The Skills section is the fourth section of the landing page. It follows the approved **Design 01B — Terminal** direction with the final **Status Vim** interaction refinement: a `[ HABILIDADES ]` divider and the section heading, followed by a terminal-style list in which each category directly owns its technology pills.
 
 #### Hierarchy
 
 - Nine categories and 33 technologies. The hierarchy is strictly Category → Technologies: technologies never appear outside their category.
-- Each category is one terminal row with a `>` prompt, a two-digit index, the category name with its decorative `/`, the technology counter and the pills it groups.
+- Each category is one focusable terminal row with a `>` prompt, a leading `/` in the syntax-number accent, a two-digit index, the category name, the active block cursor, the technology counter and the pills it groups.
 - Display order follows the catalog: Backend, Frontend, Bases de datos, APIs e integración, Automatización RPA, Pruebas y automatización, Análisis de datos, Herramientas de desarrollo and Soporte TI.
-- Rows keep 17px vertical padding and a dashed bottom border, with a 4% category tint on hover.
+- Rows use 12px vertical padding and a dashed bottom border, with a 5% category tint on hover and while active.
+- A 3px `--ring` rail sits at `left: -10px` on hover, focus and the active row. It is absolutely positioned and does not affect layout.
+- The section keeps its original transparent background. It adds no section-level card, CRT treatment, vignette, scanline overlay, frame or wrapper.
 
 #### Category accents
 
 - Each category declares one existing semantic accent token: syntax-keyword, brand, syntax-number, info, success, syntax-function, warning, highlight or destructive.
-- The accent is exposed per row as `--cat` and remains decorative: the `/` suffix, the pill surface tint, border, hover glow, fallback icon ink and the row hover tint.
-- Category names use `var(--foreground)` in both themes. The prompt, index, counter and its brackets keep the shared terminal ink derived from the success and muted-foreground tokens.
+- The accent is exposed per row as `--cat` and remains decorative: the pill surface tint, border, hover glow, fallback icon ink and the row hover/active tint.
+- The leading `/` is not category-colored; it uses the existing `--syntax-number` token.
+- Category names use `var(--foreground)` in both themes. The prompt, index, counter and its brackets keep the shared terminal ink derived from the success and muted-foreground tokens. The active prompt uses `--ring`.
 
 #### Typography
 
 - Divider tag: 12px/600 with the syntax-number accent.
 - Section heading: 28–32px/600 with the approved local sky gradient.
-- Intro: fluid 14–15px with a 1.7 line height and a 72ch reading width.
-- Prompt: 12.5px/700.
+- Intro: fluid 14–15px with a 1.7 line height. It occupies 100% of the content width with no reading-width cap and wraps naturally.
+- Prompt: 12.5px/700. Leading slash: 12px/700 in the syntax-number accent.
 - Index and counter: 12px and 12.5px with tabular numerals.
 - Category name: 15.5px/700.
 - Pills: 0.72rem/500 in the foreground color.
+- Statusline: 10px, with a 9px mode chip and keyboard hint.
 
 #### Technology pills
 
@@ -716,26 +720,38 @@ The Skills section is the fourth section of the landing page. It follows the app
 - Desktop grid: `minmax(220px, 330px)` for the category label and a flexible pill column, with a 40px column gap and an 18px row gap.
 - Pills wrap with a 6px horizontal gap and a 10px vertical gap.
 - The intro is separated from the category list by 38px.
+- The statusline sits 14px below the rows and has a 30px minimum height. It uses the card/site-background mix and a top border as its only local surface.
+
+#### Statusline and keyboard navigation
+
+- The statusline mirrors the active category: `NORMAL` mode, active index (`01/09`), active name, technology count and a blinking block cursor.
+- It updates on pointer hover, row focus and keyboard navigation. The keyboard hint (`j/k · ↑/↓`) is hidden at 480px and below so the active name keeps its space.
+- Rows are focusable `role="group"` elements labelled by their category heading. `j`/`k`, Arrow Up/Down, Home and End move focus between categories without scrolling the page.
+- The statusline is `aria-hidden` because it duplicates information already exposed by the focused row and its labelled list.
 
 #### Responsive reference
 
 - Above 760px: two columns; the label column is capped at 330px, which keeps the longest category names on one line.
-- At and below 760px: single column with a 12px gap and 17px vertical padding. The pill vertical gap becomes 14px; the horizontal gap stays 6px.
+- At and below 760px: single column with a 10px gap and 12px vertical padding. The pill vertical gap becomes 14px; the horizontal gap stays 6px.
+- At and below 480px: the statusline gap tightens to 6px and the keyboard hint is hidden; the active name remains readable without overflow.
 - 390/320: pills wrap to multiple lines; the longest category names may wrap to two lines without overflow or clipping.
 
 #### Theme compatibility
 
 - Frappé and Latte share the same structure and hierarchy.
 - Latte lightens the pill surface and tint and strengthens the pill border to 2px. Terminal ink and prompt use existing-token mixtures towards the foreground to preserve readable contrast.
+- The statusline derives its local inks and fill from existing tokens, with Latte mixtures toward the foreground.
 - Category names remain foreground-based in both themes, and accents stay decorative.
 - Section-local variables are scoped to the section. No shared palette tokens are added.
 
 #### Accessibility
 
 - The section heading is the mobile-navigation focus target.
-- Each technology list is labelled by its category heading; the prompt, index, suffix and counter are hidden from assistive technology.
+- Each category row is a focusable group labelled by its category heading. Each technology list is labelled by the same heading; the prompt, leading slash, index, block cursor and counter are hidden from assistive technology.
+- The statusline is hidden from assistive technology because it mirrors the focused row.
 - Pills add no tab stops and no interactive semantics.
-- Reduced motion disables the pill and icon transitions.
+- `focus-visible` uses a 2px `--ring` outline with a -2px offset.
+- Reduced motion disables the rail, cursor and statusline transitions and blinking; both cursors remain solid and visible. Pill and icon transitions are also disabled.
 
 ### Contact
 

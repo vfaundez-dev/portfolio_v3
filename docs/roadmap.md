@@ -226,6 +226,8 @@ Completed work:
 - Centralize the category and technology catalog and the local SVGL logo assets in the data layer.
 - Validate the Skills section at desktop, intermediate and mobile widths in both themes.
 - Document the definitive Skills implementation.
+- Finalize the approved Skills Status Vim refinement: full-width intro, compact 12px rows, leading syntax-number slash, 3px active rail, block cursor, Vim statusline and j/k, arrow, Home/End navigation.
+- Close the Skills section after final user approval.
 - Implement the Projects section with its responsive card grid and project cards.
 - Centralize the project categories and project records in the data layer.
 - Validate the Projects section at desktop, intermediate and mobile widths in both themes.
@@ -363,7 +365,7 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip. The Profile card and Timeline job card use the approved BIOS adaptations and the audited contrast corrections. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Skills is approved and closed after its final Status Vim refinement. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip. The Profile card and Timeline job card use the approved BIOS adaptations and the audited contrast corrections. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
 
 The next immediate milestone is:
 

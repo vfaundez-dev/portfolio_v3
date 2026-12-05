@@ -90,7 +90,7 @@
 }
 
 .intro {
-  max-width: 72ch;
+  width: 100%;
   margin: 0 0 38px;
   color: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground));
   font-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
@@ -141,7 +141,7 @@
   /*
    * Latte contrast fix (WCAG AA, 4.5:1).
    * `--muted-foreground` and `--success` are too light on the Latte surface,
-   * including the 4% category tint applied on row hover. Mixing them towards
+   * including the 5% category tint applied on row hover. Mixing them towards
    * `--foreground` keeps the approved hues without adding new colors.
    */
   --sk-ink: color-mix(in srgb, var(--muted-foreground) 45%, var(--foreground));
@@ -149,24 +149,57 @@
 }
 
 .row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(220px, 330px) minmax(0, 1fr);
   gap: 18px 40px;
   align-items: start;
-  padding: 17px 0;
+  padding: 12px 0;
   border-bottom: 1px dashed
     color-mix(in srgb, var(--border) 80%, transparent);
-  transition: background-color 180ms ease;
+  outline: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
-.row:hover {
-  background-color: color-mix(in srgb, var(--cat) 4%, transparent);
+/* 3px active/hover rail. Absolute, so it never affects the row layout. */
+.row::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: -10px;
+  width: 3px;
+  background: var(--ring);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.row:hover::before,
+.row:focus-visible::before,
+.active::before {
+  opacity: 1;
+}
+
+.row:hover,
+.active {
+  background-color: color-mix(in srgb, var(--cat) 5%, transparent);
+}
+
+.active {
+  border-bottom-color: color-mix(in srgb, var(--ring) 45%, var(--border));
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
 }
 
 .label {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -174,6 +207,19 @@
   flex: none;
   color: var(--sk-prompt);
   font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.active .prompt {
+  color: var(--ring);
+}
+
+.slash {
+  flex: none;
+  margin-right: -2px;
+  color: var(--syntax-number);
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -197,9 +243,22 @@
   letter-spacing: -0.01em;
 }
 
-.suffix {
-  margin-left: 1px;
-  color: color-mix(in srgb, var(--cat) 55%, var(--muted-foreground));
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.02em;
+  margin-left: 4px;
+  vertical-align: -0.16em;
+  background: var(--ring);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.row:hover .cursor,
+.row:focus-visible .cursor,
+.active .cursor {
+  opacity: 1;
+  animation: vimBlink 1.5s step-end infinite;
 }
 
 .count {
@@ -235,6 +294,114 @@
 .tech {
   display: flex;
   max-width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+ * Vim statusline (approved Variant B)
+ * ------------------------------------------------------------------------- */
+.status {
+  --status-muted: var(--muted-foreground);
+  --status-info: var(--info);
+  --status-fill: var(--info);
+  --status-ink: var(--primary-foreground);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin-top: 14px;
+  padding: 0 9px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 55%, var(--site-background));
+  color: var(--status-muted);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+:global(.light) .status {
+  --status-muted: color-mix(
+    in srgb,
+    var(--muted-foreground) 60%,
+    var(--foreground)
+  );
+  --status-info: color-mix(in srgb, var(--info) 35%, var(--foreground));
+  --status-fill: color-mix(in srgb, var(--info) 40%, var(--foreground));
+}
+
+.statusMode {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  background: var(--status-fill);
+  color: var(--status-ink);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.statusSep {
+  flex: none;
+  color: var(--border);
+}
+
+.statusIndex {
+  flex: none;
+  color: var(--status-info);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusName {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusCount {
+  flex: none;
+  color: var(--status-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.statusSpacer {
+  flex: 1;
+}
+
+.statusHint {
+  flex: none;
+  color: var(--status-muted);
+  font-size: 9px;
+}
+
+.statusBlock {
+  flex: none;
+  width: 0.55em;
+  height: 1.1em;
+  background: var(--ring);
+  animation: vimBlink 1.5s step-end infinite;
+}
+
+@keyframes vimBlink {
+  0%,
+  54% {
+    opacity: 1;
+  }
+
+  55%,
+  89% {
+    opacity: 0.12;
+  }
+
+  90%,
+  100% {
+    opacity: 1;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -419,8 +586,8 @@
 @media (max-width: 760px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 17px 0;
+    gap: 10px;
+    padding: 12px 0;
   }
 
   .list {
@@ -428,9 +595,30 @@
   }
 }
 
+/* Touch layouts drop the keyboard hint so the active name stays readable. */
+@media (max-width: 480px) {
+  .status {
+    gap: 6px;
+  }
+
+  .statusHint {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .row {
+  .row,
+  .row::before,
+  .cursor {
     transition: none;
+  }
+
+  .cursor,
+  .row:hover .cursor,
+  .row:focus-visible .cursor,
+  .active .cursor,
+  .statusBlock {
+    animation: none;
   }
 
   .pill,

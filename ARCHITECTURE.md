@@ -178,12 +178,14 @@ The Skills section is implemented and integrated into `App.tsx`. It replaces the
 
 Technology logos are imported through Vite from `src/assets/skills/` (24 SVGL SVG files), so no guessed public paths are used. Logos with a light and a dark variant are rendered as a pair and switched by theme through CSS. The Tabler fallback paths live in `SkillPill.tsx` and are rendered inline, so no icon dependency is added.
 
-Skills components are section-local and presentational:
+Skills components are section-local:
 
-- `Skills`: section composition, divider, heading, intro and category rows.
-- `SkillPill`: informational pill that renders the local logo pair or the Tabler fallback.
+- `Skills`: section composition, divider, heading, full-width intro, category rows and Vim statusline. It owns the active-category state and the keyboard navigation.
+- `SkillPill`: presentational pill that renders the local logo pair or the Tabler fallback.
 
-Each category row injects its accent token as the `--cat` custom property. The row and its pills share the same local `--sk-*` variables for surfaces and effects, which are scoped in `skills.module.css`; theme-specific overrides use `:global(.light)`. Accent values always come from the catalog and the existing design tokens, so no section-specific palette is introduced. Pills are static `span` elements with no state, interaction or tab stops, and each category list is linked to its heading through `aria-labelledby`.
+`Skills` uses `useState` for the active category and `useRef` for the row elements. Pointer hover and focus activate a row; `j`/`k`, Arrow Up/Down, Home and End move focus and update the statusline. The statusline is decorative (`aria-hidden`) because each row and its labelled technology list already expose the same information. No global state or dependency is introduced.
+
+Each category row injects its accent token as the `--cat` custom property. The row and its pills share the same local `--sk-*` variables for surfaces and effects, which are scoped in `skills.module.css`; theme-specific overrides use `:global(.light)`. Accent values always come from the catalog and the existing design tokens, so no section-specific palette is introduced. Pills are static `span` elements with no state, interaction or tab stops, and each category row and list are linked to the category heading through `aria-labelledby`. The module also handles reduced motion by disabling the rail, cursor and statusline animations while keeping both cursors visible.
 
 ### Contact Data and Components
 
