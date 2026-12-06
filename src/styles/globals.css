@@ -61,6 +61,7 @@
 
   --muted: #414559;
   --muted-foreground: #a5adce;
+  --muted-foreground-strong: var(--muted-foreground);
 
   --accent: #51576d;
   --accent-foreground: #c6d0f5;
@@ -93,6 +94,11 @@
 
   --muted: #dce0e8;
   --muted-foreground: #6c6f85;
+  --muted-foreground-strong: color-mix(
+    in srgb,
+    var(--muted-foreground) 50%,
+    var(--foreground)
+  );
 
   --accent: #bcc0cc;
   --accent-foreground: #4c4f69;
