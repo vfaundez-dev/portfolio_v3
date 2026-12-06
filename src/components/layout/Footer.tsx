@@ -378,7 +378,21 @@ export function Footer() {
 
           <div className={styles.status}>
             <p className={styles.copyright}>
-              © {COPYRIGHT_YEAR} {PROFILE.identity.name}
+              <span>
+                © {COPYRIGHT_YEAR} {PROFILE.identity.name} - Todos los derechos reservados
+              </span>{" "}
+              <span className={styles.attribution}>
+                Inspirado en el tema{" "}
+                <a
+                  className={styles.attributionLink}
+                  href="https://catppuccin.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Catppuccin
+                </a>
+                .
+              </span>
             </p>
           </div>
         </div>

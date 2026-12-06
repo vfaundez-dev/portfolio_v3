@@ -340,12 +340,43 @@
 }
 
 .copyright {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  max-width: 100%;
   margin: 0;
   color: var(--muted-foreground);
   font-size: 10.5px;
   line-height: 1.4;
   letter-spacing: 0.02em;
   text-align: center;
+}
+
+.attribution {
+  color: var(--muted-foreground-strong);
+  font-size: 10px;
+}
+
+.attributionLink {
+  color: var(--footer-accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  transition:
+    color 150ms,
+    text-decoration-color 150ms;
+}
+
+.attributionLink:hover {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.attributionLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 @media (max-width: 900px) {
