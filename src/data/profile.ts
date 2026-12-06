@@ -1,3 +1,4 @@
+import avatarIllustrationUrl from "@/assets/profile/dev-duck-laptop.svg"
 import avatarUrl from "@/assets/profile/avatar_vfh_1.png"
 
 export type ProfileStatTone = "brand" | "highlight" | "success" | "warning"
@@ -8,6 +9,7 @@ export interface ProfileIdentity {
   name: string
   roles: string[]
   avatar: string
+  avatarIllustration: string
 }
 
 export interface ProfileDetails {
@@ -70,6 +72,9 @@ export const PROFILE = {
       "Automatizador RPA",
     ],
     avatar: avatarUrl,
+    /* Ilustración del avatar del Profile Card. `avatar` sigue siendo el retrato
+       que usa Contact. */
+    avatarIllustration: avatarIllustrationUrl,
   },
   details: {
     location: "Santiago, CL",
