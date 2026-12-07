@@ -29,6 +29,11 @@
   white-space: nowrap;
 }
 
+/* Latte: misma mezcla que Perfil y Contacto para mantener el texto en AA. */
+:global(.light) .tag {
+  color: color-mix(in srgb, var(--syntax-number) 35%, var(--foreground));
+}
+
 .rule {
   flex: 1;
   min-width: 24px;
