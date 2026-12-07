@@ -94,6 +94,8 @@
 
   --muted: #dce0e8;
   --muted-foreground: #6c6f85;
+  /* Tinta atenuada reforzada para texto pequeño sobre superficies claras
+     (Catppuccin Latte Subtext1). En Frappé conserva el valor actual. */
   --muted-foreground-strong: color-mix(
     in srgb,
     var(--muted-foreground) 50%,
