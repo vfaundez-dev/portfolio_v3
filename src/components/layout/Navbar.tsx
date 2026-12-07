@@ -237,6 +237,22 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       mobileQuery.removeEventListener("change", handleViewportChange)
   }, [])
 
+  // Al abrir el menú móvil, el foco entra en el primer enlace. Sin esto, Tab
+  // desde el botón saltaría al contenido porque el nav precede a las acciones
+  // en el DOM. Escape sigue devolviendo el foco al botón.
+  useEffect(() => {
+    if (!isMobile || !menuOpen) return
+
+    const frame = window.requestAnimationFrame(() => {
+      const firstLink = headerRef.current?.querySelector<HTMLAnchorElement>(
+        "#navbar-menu a",
+      )
+      firstLink?.focus({ preventScroll: true })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [isMobile, menuOpen])
+
   useEffect(() => {
     if (!menuOpen) return
 
