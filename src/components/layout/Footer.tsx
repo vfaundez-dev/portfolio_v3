@@ -257,7 +257,7 @@ function RoleSelector() {
   }, [reducedMotion])
 
   return (
-    <div className={styles.roleWrap} data-footer-roles>
+    <div className={styles.roleWrap} data-footer-roles ref={wrapRef}>
       <span
         className={styles.roleHighlight}
         data-role-highlight
