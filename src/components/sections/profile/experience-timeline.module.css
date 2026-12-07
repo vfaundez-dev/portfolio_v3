@@ -375,6 +375,11 @@
   .label {
     height: 88px;
   }
+
+  /* En la columna estrecha de 1024px la palabra completa no cabe a 15px. */
+  .role {
+    font-size: 13.5px;
+  }
 }
 
 @media (max-width: 719px) {
@@ -413,7 +418,7 @@
   .role {
     font-size: clamp(10px, 2.2vw + 2.6px, 14px);
     line-height: 1.35;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
     hyphens: auto;
   }
 
