@@ -282,10 +282,6 @@
   .list {
     flex: 1 1 100%;
   }
-
-  .status {
-    margin-left: auto;
-  }
 }
 
 @container (max-width: 360px) {

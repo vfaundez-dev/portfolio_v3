@@ -49,16 +49,16 @@ export function RoleModule() {
                     .join(" ")}
                   aria-current={active ? "true" : undefined}
                 >
-                  {index > 0 ? (
-                    <span className={styles.sep} aria-hidden="true">
-                      |
-                    </span>
-                  ) : null}
-
                   <span className={styles.label}>
                     <span className={styles.labelText}>{role}</span>
                     <span className={styles.crt} aria-hidden="true" />
                   </span>
+
+                  {index < ROLES.length - 1 ? (
+                    <span className={styles.sep} aria-hidden="true">
+                      |
+                    </span>
+                  ) : null}
                 </li>
               )
             })}
