@@ -305,6 +305,10 @@ function TopicSelect({
       onBlur={handleBlur}
       className={open ? styles.topicOpen : undefined}
     >
+      {/*
+        Button + listbox popup: focus moves into the options, so the trigger is
+        not a combobox. The required state is exposed through aria-describedby.
+      */}
       <button
         id="topic-button"
         ref={setButtonRef}
@@ -312,10 +316,12 @@ function TopicSelect({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls="topic-menu"
         aria-labelledby="topic-label topic-value"
-        aria-required="true"
         aria-invalid={invalid ? "true" : undefined}
-        aria-describedby={invalid ? "error-tipo" : undefined}
+        aria-describedby={
+          invalid ? "topic-required error-tipo" : "topic-required"
+        }
         onClick={() => {
           if (open) {
             setOpen(false)
@@ -340,6 +346,9 @@ function TopicSelect({
       <label htmlFor="topic-button" id="topic-label" className={styles.topicLabel}>
         Tipo de consulta
       </label>
+      <span id="topic-required" className="sr-only">
+        Obligatorio
+      </span>
 
       <ChevronDownIcon className={styles.chev} />
 
