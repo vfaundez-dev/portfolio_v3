@@ -132,6 +132,11 @@
   box-shadow: inset 3px 0 var(--syntax-number);
 }
 
+/* Latte: aclara la superficie activa lo justo para que la tinta cumpla AA. */
+:global(.light) .link[aria-current="location"] {
+  background-color: color-mix(in srgb, var(--accent) 75%, var(--card));
+}
+
 .link[aria-current="location"]::before {
   content: counter(navbar-link, decimal-leading-zero) " *";
 }
