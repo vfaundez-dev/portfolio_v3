@@ -1,0 +1,457 @@
+/* Programmer cat — approved Option B Hero visual.
+ * Pixel-art geometry and animation timing are preserved. Mocha colors are
+ * remapped to semantic Frappé/Latte roles through vfhg-* variables. */
+.vfhg {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  font-family: inherit;
+
+  --vfhg-outline: var(--primary-foreground);
+  --vfhg-screen: var(--primary-foreground);
+  --vfhg-screen-raised: color-mix(
+    in srgb,
+    var(--primary-foreground) 78%,
+    var(--foreground)
+  );
+  --vfhg-table: color-mix(
+    in srgb,
+    var(--muted-foreground) 38%,
+    var(--site-background)
+  );
+  --vfhg-table-edge: color-mix(
+    in srgb,
+    var(--muted-foreground) 58%,
+    var(--site-background)
+  );
+  --vfhg-monitor: color-mix(
+    in srgb,
+    var(--warning) 38%,
+    var(--muted-foreground)
+  );
+  --vfhg-monitor-shadow: color-mix(
+    in srgb,
+    var(--warning) 30%,
+    var(--syntax-comment)
+  );
+  --vfhg-light: color-mix(in srgb, var(--warning) 45%, var(--foreground));
+  --vfhg-highlight: color-mix(in srgb, var(--warning) 58%, var(--foreground));
+  --vfhg-muted: var(--muted-foreground);
+  --vfhg-mug-shadow: color-mix(
+    in srgb,
+    var(--warning) 30%,
+    var(--syntax-comment)
+  );
+  --vfhg-smoke-light: var(--foreground);
+  --vfhg-smoke-mid: var(--muted-foreground);
+  --vfhg-smoke-soft: color-mix(
+    in srgb,
+    var(--foreground) 70%,
+    var(--muted-foreground)
+  );
+  --vfhg-lavender: color-mix(
+    in srgb,
+    var(--syntax-keyword) 75%,
+    var(--info)
+  );
+  --vfhg-code-blue: var(--syntax-function);
+  --vfhg-code-mauve: var(--syntax-keyword);
+  --vfhg-code-green: var(--success);
+  --vfhg-code-yellow: var(--warning);
+  --vfhg-cat: var(--syntax-number);
+  --vfhg-cat-shadow: color-mix(
+    in srgb,
+    var(--syntax-number) 72%,
+    var(--site-background)
+  );
+  --vfhg-pink: var(--highlight);
+  --vfhg-teal: var(--brand);
+  --vfhg-caption: var(--muted-foreground);
+  --vfhg-caption-kw: var(--syntax-keyword);
+  --vfhg-caption-fn: var(--syntax-function);
+  --vfhg-caption-cursor: var(--warning);
+}
+
+:global(.light) .vfhg {
+  --vfhg-outline: var(--foreground);
+  --vfhg-screen: var(--foreground);
+  --vfhg-screen-raised: color-mix(
+    in srgb,
+    var(--foreground) 78%,
+    var(--primary-foreground)
+  );
+  --vfhg-table: color-mix(
+    in srgb,
+    var(--warning) 14%,
+    var(--site-background)
+  );
+  --vfhg-table-edge: color-mix(
+    in srgb,
+    var(--vfhg-table) 62%,
+    var(--foreground)
+  );
+  --vfhg-monitor: color-mix(in srgb, var(--warning) 20%, var(--card));
+  --vfhg-monitor-shadow: color-mix(
+    in srgb,
+    var(--vfhg-monitor) 60%,
+    var(--foreground)
+  );
+  --vfhg-light: color-mix(
+    in srgb,
+    var(--warning) 12%,
+    var(--primary-foreground)
+  );
+  --vfhg-highlight: color-mix(
+    in srgb,
+    var(--warning) 8%,
+    var(--primary-foreground)
+  );
+  --vfhg-muted: var(--muted-foreground);
+  --vfhg-mug-shadow: color-mix(
+    in srgb,
+    var(--vfhg-monitor) 60%,
+    var(--foreground)
+  );
+  --vfhg-smoke-light: color-mix(
+    in srgb,
+    var(--muted-foreground) 70%,
+    var(--foreground)
+  );
+  --vfhg-smoke-mid: var(--muted-foreground);
+  --vfhg-smoke-soft: color-mix(
+    in srgb,
+    var(--muted-foreground) 55%,
+    var(--site-background)
+  );
+  --vfhg-lavender: color-mix(
+    in srgb,
+    var(--syntax-keyword) 72%,
+    var(--info)
+  );
+  --vfhg-code-blue: color-mix(
+    in srgb,
+    var(--syntax-function) 55%,
+    var(--primary-foreground)
+  );
+  --vfhg-code-mauve: color-mix(
+    in srgb,
+    var(--syntax-keyword) 55%,
+    var(--primary-foreground)
+  );
+  --vfhg-code-green: color-mix(
+    in srgb,
+    var(--success) 55%,
+    var(--primary-foreground)
+  );
+  --vfhg-code-yellow: color-mix(
+    in srgb,
+    var(--warning) 60%,
+    var(--primary-foreground)
+  );
+  --vfhg-cat: color-mix(
+    in srgb,
+    var(--syntax-number) 72%,
+    var(--primary-foreground)
+  );
+  --vfhg-cat-shadow: color-mix(
+    in srgb,
+    var(--vfhg-cat) 72%,
+    var(--foreground)
+  );
+  --vfhg-pink: color-mix(
+    in srgb,
+    var(--highlight) 70%,
+    var(--primary-foreground)
+  );
+  --vfhg-caption: color-mix(
+    in srgb,
+    var(--muted-foreground) 62%,
+    var(--foreground)
+  );
+  --vfhg-caption-kw: color-mix(
+    in srgb,
+    var(--syntax-keyword) 75%,
+    var(--foreground)
+  );
+  --vfhg-caption-fn: color-mix(
+    in srgb,
+    var(--syntax-function) 75%,
+    var(--foreground)
+  );
+  --vfhg-caption-cursor: color-mix(
+    in srgb,
+    var(--warning) 70%,
+    var(--foreground)
+  );
+}
+
+.vfhg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  shape-rendering: crispEdges;
+  overflow: visible;
+}
+
+.vfhg-float {
+  animation: vfhg-bob 2.6s steps(1) infinite;
+}
+
+@keyframes vfhg-bob {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-1px);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+
+  75% {
+    transform: translateY(-1px);
+  }
+}
+
+.vfhg-sh {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vfhg-shrink 2.6s steps(1) infinite;
+}
+
+@keyframes vfhg-shrink {
+  0% {
+    transform: scaleX(1);
+  }
+
+  25% {
+    transform: scaleX(0.96);
+  }
+
+  50% {
+    transform: scaleX(0.92);
+  }
+
+  75% {
+    transform: scaleX(0.96);
+  }
+}
+
+.vfhg-cat {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: vfhg-breath 3s steps(1) infinite;
+}
+
+@keyframes vfhg-breath {
+  0% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.04);
+  }
+}
+
+.vfhg-ln {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: vfhg-type 5s steps(8) var(--d) infinite;
+}
+
+@keyframes vfhg-type {
+  0% {
+    transform: scaleX(0);
+  }
+
+  45% {
+    transform: scaleX(1);
+  }
+
+  85% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.vfhg-blink {
+  animation: vfhg-bl 1s steps(1) infinite;
+}
+
+@keyframes vfhg-bl {
+  50% {
+    opacity: 0;
+  }
+}
+
+.vfhg-z {
+  opacity: 0;
+  animation: vfhg-zz 3.9s steps(6) var(--d) infinite;
+}
+
+@keyframes vfhg-zz {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(4px, -7px);
+    opacity: 0;
+  }
+}
+
+.vfhg-st {
+  opacity: 0;
+  animation: vfhg-sr 3.2s steps(1) var(--d) infinite;
+}
+
+@keyframes vfhg-sr {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.9;
+  }
+
+  25% {
+    transform: translate(1px, -3px);
+  }
+
+  50% {
+    transform: translate(-1px, -6px);
+    opacity: 0.7;
+  }
+
+  75% {
+    transform: translate(1px, -9px);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(-1px, -12px);
+    opacity: 0;
+  }
+}
+
+.vfhg-sp {
+  animation: vfhg-tw 2.4s steps(1) var(--d) infinite;
+}
+
+@keyframes vfhg-tw {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.vfhg-glow {
+  animation: vfhg-gl 6s steps(1) infinite;
+}
+
+@keyframes vfhg-gl {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.vfhg-dust {
+  opacity: 0;
+  animation: vfhg-du 8s steps(12) var(--d) infinite;
+}
+
+@keyframes vfhg-du {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translate(var(--dx), -22px);
+    opacity: 0;
+  }
+}
+
+.vfhg-led {
+  animation: vfhg-ld 4s steps(1) infinite;
+}
+
+@keyframes vfhg-ld {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+
+  93%,
+  97% {
+    opacity: 0.25;
+  }
+}
+
+.vfhg-cap {
+  margin: clamp(8px, 2cqw, 14px) 0 0;
+  color: var(--vfhg-caption);
+  font-size: clamp(10px, 2.6cqw, 13px);
+  text-align: center;
+}
+
+.vfhg-cap .vfhg-kw {
+  color: var(--vfhg-caption-kw);
+}
+
+.vfhg-cap .vfhg-fn {
+  color: var(--vfhg-caption-fn);
+}
+
+.vfhg-cap .vfhg-pn {
+  color: var(--vfhg-caption);
+}
+
+.vfhg-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--vfhg-caption-cursor);
+  animation: vfhg-bl 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfhg *,
+  .vfhg-cap .vfhg-caret {
+    animation: none !important;
+  }
+
+  .vfhg-z,
+  .vfhg-st,
+  .vfhg-dust {
+    display: none;
+  }
+}

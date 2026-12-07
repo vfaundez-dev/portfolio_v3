@@ -242,7 +242,7 @@
 .description {
   max-width: 58ch;
   margin: 0 0 28px;
-  color: var(--muted-foreground);
+  color: var(--muted-foreground-strong);
   font-size: clamp(15.5px, 0.25vw + 12.8px, 16.2px);
   line-height: 1.75;
   text-wrap: pretty;
@@ -365,12 +365,12 @@
 }
 
 .statLabel {
-  color: var(--muted-foreground);
+  color: var(--muted-foreground-strong);
   font-size: 13px;
   line-height: 1.45;
 }
 
-.terminalColumn {
+.visualColumn {
   min-width: 0;
 }
 
@@ -384,6 +384,12 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
+  }
+
+  .visualColumn {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
   }
 }
 

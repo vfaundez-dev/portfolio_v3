@@ -2,8 +2,8 @@ import { Badge } from "@/components/ui/badge"
 import { ButtonLink } from "@/components/ui/button-link"
 import { PROFILE } from "@/data/profile"
 
+import { ProgrammerCat } from "./ProgrammerCat"
 import { RoleModule } from "./RoleModule"
-import { Terminal } from "./Terminal"
 import styles from "./hero.module.css"
 
 const NAME = PROFILE.identity.name
@@ -140,8 +140,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={styles.terminalColumn}>
-          <Terminal />
+        <div className={styles.visualColumn}>
+          <ProgrammerCat />
         </div>
       </div>
     </section>
