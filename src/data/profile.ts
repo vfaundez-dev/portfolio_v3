@@ -1,5 +1,5 @@
 import avatarIllustrationUrl from "@/assets/profile/dev-duck-laptop.svg"
-import avatarUrl from "@/assets/profile/avatar_vfh_1.png"
+import avatarUrl from "@/assets/profile/avatar_vfh_1.webp"
 
 export type ProfileStatTone = "brand" | "highlight" | "success" | "warning"
 
