@@ -50,6 +50,53 @@
       name="twitter:image:alt"
       content="Tarjeta de VFH Portfolio con el saludo «Hola, soy Vladimir Faundez», sus roles de Soporte IT, Desarrollador Fullstack y Automatizador RPA, y una ilustración pixel art de un gato naranja dormido junto a un monitor CRT y una taza de café."
     />
+
+    <!-- Schema.org (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://vfh-portfolio.netlify.app/#website",
+            "url": "https://vfh-portfolio.netlify.app/",
+            "name": "VFH Portfolio",
+            "inLanguage": "es",
+            "publisher": { "@id": "https://vfh-portfolio.netlify.app/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://vfh-portfolio.netlify.app/#webpage",
+            "url": "https://vfh-portfolio.netlify.app/",
+            "name": "Vladimir Faundez | Soporte IT · Desarrollador Fullstack · Automatizador RPA",
+            "description": "Hola, soy Vladimir Faundez. Combino desarrollo web, soporte tecnológico y automatización de procesos para crear soluciones prácticas.",
+            "inLanguage": "es",
+            "isPartOf": { "@id": "https://vfh-portfolio.netlify.app/#website" },
+            "mainEntity": { "@id": "https://vfh-portfolio.netlify.app/#person" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://vfh-portfolio.netlify.app/og-image.png",
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://vfh-portfolio.netlify.app/#person",
+            "name": "Vladimir Faundez",
+            "url": "https://vfh-portfolio.netlify.app/",
+            "jobTitle": "Soporte IT | Desarrollador Fullstack | Automatizador RPA",
+            "description": "Hola, soy Vladimir Faundez. Combino desarrollo web, soporte tecnológico y automatización de procesos para crear soluciones prácticas.",
+            "sameAs": [
+              "https://github.com/vfaundez-dev",
+              "https://www.linkedin.com/in/vladimir-faundezh/"
+            ],
+            "address": "Santiago, Chile",
+            "mainEntityOfPage": { "@id": "https://vfh-portfolio.netlify.app/#webpage" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
