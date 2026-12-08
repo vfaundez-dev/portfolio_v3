@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vfh-portfolio.netlify.app/sitemap.xml
