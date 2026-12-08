@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    /*
+     * Marca de la Navbar (Frappé por defecto, Latte en interfaces claras).
+     * Colores literales: un favicon no puede leer las variables CSS del sitio.
+     */
+    .mark-bg {
+      fill: #81c8be;
+    }
+
+    .mark-fg {
+      stroke: #232634;
+    }
+
+    @media (prefers-color-scheme: light) {
+      .mark-bg {
+        fill: #179299;
+      }
+
+      .mark-fg {
+        stroke: #eff1f5;
+      }
+    }
+  </style>
+
+  <rect class="mark-bg" x="2" y="2" width="28" height="28" rx="6" stroke="none" />
+  <path
+    class="mark-fg"
+    d="M13 11l-5 5 5 5M19 11l5 5-5 5"
+    fill="none"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
