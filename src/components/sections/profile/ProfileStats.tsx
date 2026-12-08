@@ -36,10 +36,12 @@ function initialDisplay(value: string) {
 export function ProfileStats({ stats }: ProfileStatsProps) {
   const reducedMotion = useReducedMotion()
   const statusRef = useRef<HTMLDivElement>(null)
+  /* El primer render debe coincidir con el del servidor: arranca con los
+     valores reales. En la primera aparición se conservan tal cual (sin salto
+     a cero); al salir del viewport se reinician a `initialDisplay`, así que
+     las siguientes entradas vuelven a animarse desde cero. */
   const [display, setDisplay] = useState<string[]>(() =>
-    stats.map((stat) =>
-      reducedMotion ? stat.value : initialDisplay(stat.value),
-    ),
+    stats.map((stat) => stat.value),
   )
 
   useEffect(() => {
@@ -53,7 +55,11 @@ export function ProfileStats({ stats }: ProfileStatsProps) {
 
     let frame = 0
     let armed = true
+    /* `shown`: los valores en pantalla son los finales (reales o animados) y
+       hay que reiniciarlos al salir. `appeared`: ya hubo una primera
+       aparición, que no se anima porque los valores reales ya están visibles. */
     let shown = false
+    let appeared = false
 
     const stop = () => {
       if (frame === 0) return
@@ -116,6 +122,13 @@ export function ProfileStats({ stats }: ProfileStatsProps) {
           if (!armed || entry.intersectionRatio < 0.4) return
 
           armed = false
+
+          if (!appeared) {
+            appeared = true
+            shown = true
+            return
+          }
+
           animate()
         })
       },

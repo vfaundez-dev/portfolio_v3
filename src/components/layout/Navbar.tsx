@@ -53,26 +53,6 @@ interface SectionTarget {
   element: HTMLElement
 }
 
-function getIsMobile() {
-  return typeof window !== "undefined"
-    ? window.matchMedia(MOBILE_QUERY).matches
-    : false
-}
-
-function getInitialScrolled() {
-  return (
-    typeof window !== "undefined" &&
-    window.scrollY > NAVBAR_SCROLL_THRESHOLD
-  )
-}
-
-function getInitialShowBackToTop() {
-  return (
-    typeof window !== "undefined" &&
-    window.scrollY > BACK_TO_TOP_THRESHOLD
-  )
-}
-
 function readSectionFromHash(): NavbarSectionId | null {
   if (typeof window === "undefined") return null
 
@@ -170,16 +150,15 @@ function BackToTop({ visible }: BackToTopProps) {
 }
 
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
-  const [activeId, setActiveId] = useState<NavbarSectionId>(
-    () => readSectionFromHash() ?? "inicio",
-  )
-  const [isMobile, setIsMobile] = useState(getIsMobile)
+  /* Estados iniciales deterministas: el primer render del cliente debe ser
+     idéntico al del servidor. El hash, el viewport y el scroll se sincronizan
+     en los efectos de montaje, ya después de la hidratación. */
+  const [activeId, setActiveId] = useState<NavbarSectionId>("inicio")
+  const [isMobile, setIsMobile] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuAnimated, setMenuAnimated] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(getInitialScrolled)
-  const [showBackToTop, setShowBackToTop] = useState(
-    getInitialShowBackToTop,
-  )
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const navigationLockRef = useRef<NavigationLock | null>(null)
@@ -219,12 +198,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       setActiveId(sectionId)
     }
 
+    // Sincroniza el hash presente en la URL tras la hidratación.
+    syncActiveSection()
+
     window.addEventListener("hashchange", syncActiveSection)
     return () => window.removeEventListener("hashchange", syncActiveSection)
   }, [lockNavigation])
 
   useEffect(() => {
     const mobileQuery = window.matchMedia(MOBILE_QUERY)
+
+    // Valor real del viewport solo tras montar; el servidor desconoce el ancho.
+    setIsMobile(mobileQuery.matches)
 
     const handleViewportChange = (event: MediaQueryListEvent) => {
       setIsMobile(event.matches)
