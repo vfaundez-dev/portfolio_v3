@@ -26,7 +26,7 @@
   right: 12px;
   left: 12px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   max-width: 1100px;
@@ -136,9 +136,9 @@
   content: counter(navbar-link, decimal-leading-zero) " *";
 }
 
-/* Escritorio (>= 861px): el hueco número → nombre pasa de un espacio duro
+/* Escritorio (>= 934px): el hueco número → nombre pasa de un espacio duro
    (~9px a 15px) a un margen de 6px. En tablet/móvil se mantiene intacto. */
-@media (min-width: 861px) {
+@media (min-width: 934px) {
   .link::before {
     content: counter(navbar-link, decimal-leading-zero);
     margin-inline-end: 6px;
@@ -304,7 +304,7 @@
   height: 20px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 933px) {
   .navbar {
     grid-template-columns: 1fr auto;
   }

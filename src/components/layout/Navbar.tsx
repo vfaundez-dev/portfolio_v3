@@ -13,7 +13,7 @@ import { BrandLogo } from "./BrandLogo"
 import { NAVBAR_SECTIONS, type NavbarSectionId } from "./navbar-sections"
 import styles from "./navbar.module.css"
 
-const MOBILE_QUERY = "(max-width: 860px)"
+const MOBILE_QUERY = "(max-width: 933px)"
 const NAVBAR_SCROLL_THRESHOLD = 8
 const BACK_TO_TOP_THRESHOLD = 320
 
