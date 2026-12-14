@@ -84,9 +84,10 @@ export function Hero() {
           <RoleModule />
 
           <p className={styles.description}>
-            Combino desarrollo web, soporte tecnológico y automatización de
-            procesos para crear soluciones prácticas que simplifican el trabajo
-            y mejoran la experiencia de las personas.
+            Me apasiona entender cómo funcionan las cosas y encontrar formas de
+            mejorarlas. Por eso, he forjado experiencia en desarrollo web,
+            soporte TI y automatización de procesos, buscando siempre resolver
+            problemas y simplificar el trabajo diario.
           </p>
 
           <div className={styles.actions}>
@@ -121,7 +122,7 @@ export function Hero() {
                 <span className={styles.statLabel}>Años de Experiencia</span>
               </li>
               <li>
-                <span className={styles.statValue}>+15</span>
+                <span className={styles.statValue}>+10</span>
                 <span className={styles.statLabel}>Proyectos Completados</span>
               </li>
               <li>

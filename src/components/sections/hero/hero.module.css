@@ -242,9 +242,9 @@
 .description {
   max-width: 58ch;
   margin: 0 0 28px;
-  color: var(--muted-foreground-strong);
+  color: var(--foreground);
   font-size: clamp(15.5px, 0.25vw + 12.8px, 16.2px);
-  line-height: 1.75;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
