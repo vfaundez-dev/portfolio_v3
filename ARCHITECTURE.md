@@ -73,7 +73,7 @@ src/
 - `components/ui/`: Shared interface components, including the configured ShadCN foundation and the project-owned interface components.
 - `data/`: Canonical typed content and data models; currently the Profile identity/content, the experience records, the project catalog and the Skills catalog.
 - `hooks/`: Reusable React hooks; currently the theme state hook and the reduced-motion preference hook.
-- `lib/`: Shared utilities, helpers and library configuration; currently the isolated contact submission simulation in `contact.ts`.
+- `lib/`: Shared utilities, helpers and library configuration; currently the isolated contact submission boundary in `contact.ts` (Netlify Forms in production, simulated in development).
 - `styles/`: Global styles, design tokens and shared styling configuration.
 - `App.tsx`: Main application component and composition entry point.
 - `main.tsx`: React application initialization and rendering.
@@ -208,19 +208,22 @@ The form uses React Hook Form, installed as a production dependency, with local 
 - An invalid submission focuses the first invalid field.
 - No form library beyond React Hook Form is introduced.
 
-Submission is simulated in `src/lib/contact.ts`:
+Submission lives in `src/lib/contact.ts`:
 
-- `submitContactMessage` waits 1.6s and resolves. It is the only boundary that knows how a message leaves the form.
-- There is no backend, endpoint, email provider or third-party form service.
+- `submitContactMessage` is the only boundary that knows how a message leaves the form. In production it posts to Netlify Forms; in development (`import.meta.env.DEV`) it keeps the 1.6s simulation.
+- The production request is a `fetch` POST to `/` with `application/x-www-form-urlencoded`, `form-name=contacto`, the five fields and the `bot-field` honeypot. `tipo` is sent as its readable label. A 15s `AbortController` timeout applies, and only `response.ok` counts as success; network errors, timeouts and non-success responses reject and show the error state.
+- Netlify detects the form through the static blueprint `public/__forms.html` (hidden form `contacto` with `data-netlify` and `netlify-honeypot`). The visible React form carries no Netlify attributes, so Netlify never rewrites the prerendered markup. Field names in the blueprint, in `contact.ts` and in the form must stay in sync.
+- The honeypot is a `hidden` input registered as `bot-field`, absent from the tab order and the accessibility tree. Spam filtering relies on Netlify's native filtering plus the honeypot; no CAPTCHA is used.
+- A short privacy notice sits under the submit button.
 - In development, `?contact-error=1` rejects the simulated request. The switch is disabled in production builds and is not exposed in the interface.
-- The success state is a simulation; a real service must replace this function when approved.
+- Notification recipients and form detection are configured in the Netlify dashboard, not in the repository.
 
 The form owns one AL1 alert in the reserved area between the message field and the submit button:
 
 - The container keeps `min-height: 64px` and grows when a message needs more lines.
 - Loading uses the base variant, the approved message, no timeout and no close button (`dismissible={false}`). A synchronous ref guard and a disabled submit button prevent duplicate submissions.
 - Error stays until the user closes it; values are preserved and a retry replaces the alert.
-- Success clears the form only after the simulated operation resolves and auto-dismisses after 5s.
+- Success clears the form only after the submission succeeds and auto-dismisses after 5s.
 - `aria-busy` is set while submitting; AL1 keeps its default `status`/`alert` roles; the container is not a second live region.
 - The Alert API gained `dismissible` (default `true`), a backward-compatible extension used only by the loading state.
 
@@ -359,11 +362,11 @@ The Contact section includes the approved form and external contact links. It is
 
 The form uses React Hook Form, installed as a production dependency, for validation and field state.
 
-Submission is simulated in `src/lib/contact.ts`: `submitContactMessage` waits 1.6s and resolves. No backend, API endpoint, email provider, Netlify Forms or other external service is configured, and no request leaves the browser.
+Submission uses Netlify Forms, isolated in `src/lib/contact.ts`: in production `submitContactMessage` posts the form to Netlify; in development it keeps the 1.6s simulation, so no request leaves the browser while developing. Netlify detects the form through the static blueprint `public/__forms.html`; the visible React form has no Netlify attributes. Form detection and the notification recipient are configured in the Netlify dashboard, and real delivery can only be verified on a deployed site.
 
-The simulated function is the single replacement point for a future service. In development, `?contact-error=1` rejects the request to exercise the error state; the switch is disabled in production builds and has no interface control.
+`submitContactMessage` remains the single replacement point for the delivery mechanism. In development, `?contact-error=1` rejects the request to exercise the error state; the switch is disabled in production builds and has no interface control.
 
-Do not assume a backend or introduce external services without user approval. When a real mechanism is selected, replace the function body and keep the form and AL1 behavior unchanged.
+Do not assume a backend or introduce additional external services without user approval. Keep the form and AL1 behavior unchanged when changing the delivery mechanism.
 
 ## 9. Navigation and Application Scope
 

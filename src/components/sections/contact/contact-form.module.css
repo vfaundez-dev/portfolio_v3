@@ -322,6 +322,15 @@
   font-weight: 700;
 }
 
+/* Discreet privacy notice under the submit button */
+.privacy {
+  margin: -6px 0 0;
+  color: var(--vim-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 /* Submit button: B1–B4 + CRT identity */
 .send {
   position: relative;

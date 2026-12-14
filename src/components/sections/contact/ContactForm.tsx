@@ -384,8 +384,9 @@ function TopicSelect({
 /**
  * Contact form with React Hook Form validation and the approved AL1 states.
  *
- * Submission is simulated by `submitContactMessage`. The alert area is a
- * persistent 64px-minimum container, so the layout does not collapse.
+ * Submission goes through `submitContactMessage` (Netlify Forms in production,
+ * detected via the static blueprint in `public/__forms.html`). The alert area
+ * is a persistent 64px-minimum container, so the layout does not collapse.
  */
 export function ContactForm() {
   const {
@@ -405,6 +406,7 @@ export function ContactForm() {
       asunto: "",
       tipo: "",
       mensaje: "",
+      "bot-field": "",
     },
   })
 
@@ -422,7 +424,13 @@ export function ContactForm() {
       setSubmission({ id: ++submissionId.current, status: "loading" })
 
       try {
-        await submitContactMessage(values)
+        // The message carries the readable topic label, not the internal value.
+        const topic = TOPICS.find((item) => item.value === values.tipo)
+
+        await submitContactMessage({
+          ...values,
+          tipo: topic?.label ?? values.tipo,
+        })
         setSubmission({ id: ++submissionId.current, status: "success" })
         reset()
       } catch {
@@ -536,6 +544,23 @@ export function ContactForm() {
           })}
         />
 
+        {/*
+          Honeypot for Netlify spam filtering. `hidden` removes it from view,
+          the tab order and the accessibility tree; bots that fill every input
+          reveal themselves by completing it.
+        */}
+        <div hidden>
+          <label>
+            No completes este campo si eres una persona
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              {...register("bot-field")}
+            />
+          </label>
+        </div>
+
         <div className={styles.alertSlot}>
           {submission ? (
             <Alert
@@ -561,6 +586,11 @@ export function ContactForm() {
           <span>Enviar mensaje</span>
           <SendIcon />
         </button>
+
+        <p className={styles.privacy}>
+          Los datos enviados se utilizarán para gestionar y responder tu
+          consulta.
+        </p>
       </div>
     </form>
   )

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Formularios</title>
+  </head>
+  <body>
+    <!--
+      Static blueprint for Netlify Forms. Netlify detects forms by parsing the
+      deployed HTML, and the visible contact form is rendered by React, so this
+      hidden copy declares the form name and every field it submits. It is
+      never shown, linked or listed in the sitemap. Keep the field names in sync
+      with `src/lib/contact.ts`.
+    -->
+    <form
+      name="contacto"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="text" name="nombre" />
+      <input type="email" name="email" />
+      <input type="text" name="asunto" />
+      <input type="text" name="tipo" />
+      <textarea name="mensaje"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+  </body>
+</html>
