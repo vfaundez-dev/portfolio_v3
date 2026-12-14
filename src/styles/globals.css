@@ -14,6 +14,18 @@
 }
 
 /*
+ * Fallback with matched glyph widths. While JetBrains Mono loads, Consolas
+ * (advance 0.55em) is scaled to JetBrains Mono's advance (0.60em): 600 / 549.8
+ * = 109.1%. The font swap then no longer re-wraps text or shifts the layout.
+ * Calibrated for Windows Consolas only; other platforms fall through the stack.
+ */
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Consolas");
+  size-adjust: 109.1%;
+}
+
+/*
  * Variante `dark` basada en la clase `.dark` (patrón de shadcn/ui para Tailwind CSS 4).
  * El tema oscuro Frappé se declara en :root; el tema claro Latte se activa con
  * la clase `.light` en <html>. La clase `dark` debe permanecer en <html> para que
@@ -224,7 +236,8 @@
 @theme inline {
   /* Tipografía */
   --font-mono:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
 
   /* Semánticos generales */
   --color-background: var(--background);
@@ -396,7 +409,7 @@
     @apply text-foreground;
     background-color: var(--site-background);
     font-family:
-      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-      monospace;
+      "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace;
   }
 }

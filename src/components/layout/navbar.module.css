@@ -34,7 +34,9 @@
   margin: 0 auto;
   padding: 0 12px 0 14px;
   color: var(--foreground);
-  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-family:
+    "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, Menlo, Consolas,
+    monospace;
   background: linear-gradient(
     to bottom,
     color-mix(

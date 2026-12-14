@@ -30,7 +30,7 @@ export default function App() {
         className="relative z-10 pt-[calc(96px+env(safe-area-inset-top,0px))]"
         style={{
           fontFamily:
-            '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace',
+            '"JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, Menlo, Consolas, monospace',
         }}
       >
         <Hero />
