@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { PROFILE } from "@/data/profile"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 
+import { BrandLogo } from "./BrandLogo"
 import styles from "./footer.module.css"
 
 /* Pending links: no real email address or CV file exists yet. */
@@ -313,24 +314,7 @@ export function Footer() {
             <div className={`${styles.cell} ${styles.identity}`}>
               <div className={styles.brand}>
                 <span className={styles.logo} aria-hidden="true">
-                  <svg viewBox="0 0 32 32" focusable="false">
-                    <rect
-                      x="2"
-                      y="2"
-                      width="28"
-                      height="28"
-                      rx="6"
-                      fill="var(--brand)"
-                    />
-                    <path
-                      d="M13 11l-5 5 5 5M19 11l5 5-5 5"
-                      fill="none"
-                      stroke="var(--primary-foreground)"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <BrandLogo size="footer" />
                 </span>
                 <span className={styles.name}>{PROFILE.identity.name}</span>
               </div>

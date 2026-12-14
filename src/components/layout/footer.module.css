@@ -129,17 +129,10 @@
 }
 
 .logo {
-  display: grid;
+  display: flex;
   flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-}
-
-.logo svg {
-  display: block;
-  width: 26px;
-  height: 26px;
+  align-items: center;
+  height: 28px;
 }
 
 .name {

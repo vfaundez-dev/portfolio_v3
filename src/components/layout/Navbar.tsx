@@ -9,6 +9,7 @@ import {
 import { Spin } from "@/components/ui/spin"
 import type { Theme } from "@/hooks/use-theme"
 
+import { BrandLogo } from "./BrandLogo"
 import { NAVBAR_SECTIONS, type NavbarSectionId } from "./navbar-sections"
 import styles from "./navbar.module.css"
 
@@ -476,25 +477,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           onClick={() => handleNavigate("inicio")}
         >
           <span className={styles.logoMark}>
-            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-              <rect
-                x="2"
-                y="2"
-                width="28"
-                height="28"
-                rx="6"
-                fill="var(--brand)"
-                stroke="none"
-              />
-              <path
-                d="M13 11l-5 5 5 5M19 11l5 5-5 5"
-                fill="none"
-                stroke="var(--primary-foreground)"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <BrandLogo size="navbar" />
           </span>
         </a>
 

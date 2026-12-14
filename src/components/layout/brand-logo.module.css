@@ -1,0 +1,31 @@
+.logo {
+  display: block;
+  flex: none;
+  max-width: none;
+}
+
+.navbar {
+  width: 105px;
+  height: 34px;
+}
+
+.footer {
+  width: 87px;
+  height: 28px;
+}
+
+.themeDark {
+  display: block;
+}
+
+.themeLight {
+  display: none;
+}
+
+:global(.light) .themeDark {
+  display: none;
+}
+
+:global(.light) .themeLight {
+  display: block;
+}
