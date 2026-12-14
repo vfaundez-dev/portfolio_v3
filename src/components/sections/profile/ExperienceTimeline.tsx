@@ -66,11 +66,12 @@ function slugify(value: string) {
 }
 
 export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
-  const timeline = [...experiences].reverse()
+  // Data is newest first: the first entry renders on the left and the last on
+  // the right. It starts on the most recent entry; every tick then moves one
+  // step to the left, wrapping from the first entry to the last one.
+  const timeline = experiences
   const reducedMotion = useReducedMotion()
-  const [activeIndex, setActiveIndex] = useState(() =>
-    Math.max(timeline.length - 1, 0),
-  )
+  const [activeIndex, setActiveIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [cycle, setCycle] = useState(0)
   const [isHidden, setIsHidden] = useState(false)
@@ -198,7 +199,11 @@ export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
 
               return (
                 <li
-                  className={[styles.step, isActive ? styles.active : ""]
+                  className={[
+                    styles.step,
+                    isActive ? styles.active : "",
+                    index === 0 ? styles.latest : "",
+                  ]
                     .filter(Boolean)
                     .join(" ")}
                   key={experience.id}

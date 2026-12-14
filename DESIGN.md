@@ -617,15 +617,16 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 
 #### Experience Timeline
 
-- A T4-style horizontal timeline with one milestone per experience record. The most recent experience is on the right and older entries progress to the left.
+- A T4-style horizontal timeline with one milestone per experience record. The most recent experience is on the left and older entries progress to the right.
 - Each milestone shows the role above the line and the abbreviated Spanish period below. Role labels use 15px/600 Catppuccin Lavender; Latte uses an accessible Lavender/foreground mixture. Periods use 11px muted type.
+- The most recent milestone (the first data record, on the left) is distinguished only in its role and period, which use the semantic `--success` token; Latte mixes it with the foreground for 4.5:1 contrast. Other milestones and the job detail card keep their existing colors.
 - The progress fill and active dot use the orange syntax accent; the remaining track uses the border token. The active milestone has a filled dot and a subtle ping, and the fill extends from the active milestone to the right.
 - A toolbar provides a pause/resume control and a short hint.
 - The job detail card reuses the Projects BIOS frame and terminal bar (2px foreground frame, square corners, informational bar fill with inverse ink and the path `vfh@dev: ~/experiencia/{slug}`), keeping the existing `--card` surface, CRT treatment and internal layout. The BIOS panel background and glow are not applied. The bar is static; the terminal controls keep their hover.
 - The panel below the bar uses a brand-toned role heading at approximately 22px/800, an organization/period meta line and a short description.
 - The Timeline secondary text, job heading, meta and controls meet AA; the fill and dots meet the 3:1 non-text reference. The thin track and pause border remain intentionally subtle because the fill, dots and text carry the state.
 - Frappé and Latte share the same frame and bar structure; Latte mixes the bar fill and control hover toward the foreground while keeping the inverse bar ink.
-- Rotation advances every 3.8s from the newest experience toward older entries. Pause/resume and direct milestone selection are supported; the active dot exposes `aria-current`.
+- The Timeline initially shows the most recent experience (the leftmost milestone). Every 3.8s the active milestone moves one step to the left, so the first tick goes to the oldest (rightmost) entry and the rotation then travels from right to left, wrapping from the leftmost back to the rightmost. Pause/resume and direct milestone selection are supported; the active dot exposes `aria-current`.
 - The detail panel uses a restrained CRT scanline and vignette treatment plus a short content swap. Reduced motion stops rotation, ping, the swap and the related transitions.
 - Below 720px, periods are hidden, role labels use a fluid clamp and panel padding is reduced. The label block height adapts at narrower container widths to keep the dots aligned.
 

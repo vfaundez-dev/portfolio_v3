@@ -6,6 +6,8 @@
   /* Catppuccin Lavender, local accent for the milestone roles. */
   --t4-role: #babbf1;
   --t4-muted: var(--muted-foreground);
+  /* Subtle success tint for the most recent milestone's role and period. */
+  --t4-latest: var(--success);
   --t4-line: var(--border);
   --t4-dot: var(--muted-foreground);
   --t4-crt-line: color-mix(
@@ -43,6 +45,8 @@
     var(--muted-foreground) 55%,
     var(--foreground)
   );
+  /* Latte success is too light for small text; mix for 4.5:1 contrast. */
+  --t4-latest: color-mix(in srgb, var(--success) 33%, var(--foreground));
   --t4-crt-line: color-mix(in srgb, var(--foreground) 9%, transparent);
   --t4-crt-vignette: color-mix(
     in srgb,
@@ -198,6 +202,12 @@
   color: var(--t4-muted);
   font-size: 11px;
   line-height: 1.4;
+}
+
+/* The most recent milestone (first data entry) is tinted with success. */
+.latest .role,
+.latest .period {
+  color: var(--t4-latest);
 }
 
 .dot {
