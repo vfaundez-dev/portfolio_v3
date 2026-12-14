@@ -22,6 +22,8 @@ export interface ContactMessage {
 }
 
 const NETLIFY_FORM_NAME = "contacto"
+/** Notification email subject; keep it equal to the blueprint's `subject`. */
+const NOTIFICATION_SUBJECT = "Nuevo mensaje de contacto | Portfolio VFH"
 const REQUEST_TIMEOUT_MS = 15_000
 const SIMULATED_DELAY_MS = 1600
 
@@ -58,6 +60,7 @@ function encodeMessage(message: ContactMessage): string {
   body.set("tipo", message.tipo)
   body.set("mensaje", message.mensaje)
   body.set("bot-field", message["bot-field"] ?? "")
+  body.set("subject", NOTIFICATION_SUBJECT)
 
   return body.toString()
 }
