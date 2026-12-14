@@ -375,12 +375,18 @@
   overflow-wrap: anywhere;
 }
 
+/* The `|` separator lives inside the period and is pulled out to the left of
+   it (negative margin). On one line it sits between company and period, as
+   before; when the period wraps to a new line it falls outside the clipped
+   box, so it never ends up alone at the end or the start of a line. */
 .meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.65em;
+  column-gap: calc(1ch + 1.3em);
+  row-gap: 0.65em;
   margin: 8px 0 10px;
+  overflow: hidden;
   color: var(--t4-muted);
   font-size: var(--t4-xs);
 }
@@ -390,13 +396,18 @@
   font-weight: 600;
 }
 
+.meta > span {
+  margin-left: calc(-1ch - 0.65em);
+}
+
 .sep {
+  margin-right: 0.65em;
   color: var(--t4-line);
 }
 
 .description {
   max-width: 65ch;
-  margin: 0;
+  margin: 16px 0 0;
   color: var(--t4-muted);
   font-size: var(--t4-sm);
   line-height: 1.65;

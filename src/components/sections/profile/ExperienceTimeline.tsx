@@ -254,10 +254,12 @@ export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
                 <h3 className={styles.jobTitle}>{experience.role}</h3>
                 <div className={styles.meta}>
                   <b>{experience.organization ?? "Proyectos personales"}</b>
-                  <span className={styles.sep} aria-hidden="true">
-                    |
+                  <span>
+                    <span className={styles.sep} aria-hidden="true">
+                      |
+                    </span>
+                    {formatExperiencePeriod(experience.period)}
                   </span>
-                  <span>{formatExperiencePeriod(experience.period)}</span>
                 </div>
                 <p className={styles.description}>{experience.description}</p>
               </div>

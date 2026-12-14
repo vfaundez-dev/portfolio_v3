@@ -29,46 +29,33 @@ const MONTHS_ES = [
   "Dic",
 ] as const
 
-/*
- * Temporary sample content. Organizations, dates and descriptions are
- * placeholders from the approved visual reference and must be replaced with
- * verified professional experience before the portfolio is considered final.
- */
+/* Experience records, newest first. */
 export const EXPERIENCES = [
   {
-    id: "experience-fullstack-nova-studio",
+    id: "experience-rpa-giorgo-barkos",
+    role: "Automatizador RPA",
+    organization: "Giorgo Barkos (Remoto)",
+    period: { start: "2025-09", end: "2026-05" },
+    description:
+      "Desarrollo y mantenimiento de automatizaciones RPA con Python, Playwright y herramientas de procesamiento de datos. Implementación de flujos para extracción, validación y transferencia de documentos, junto con monitoreo y corrección de errores en procesos automatizados.",
+    technologies: [],
+  },
+  {
+    id: "experience-fullstack-ltg-tecnologia-y-gestion",
     role: "Desarrollador Fullstack",
-    organization: "Nova Studio",
-    period: { start: "2023-01", end: null },
+    organization: "LTG Tecnología y Gestión (Remoto)",
+    period: { start: "2020-10", end: "2025-08" },
     description:
-      "Diseño y desarrollo de plataformas web completas, desde la API y el modelo de datos hasta interfaces React accesibles y medibles.",
+      "Desarrollo de aplicaciones web y APIs REST utilizando PHP, Laravel y JavaScript. Participación en plataformas de gestión logística, dashboards de reportes, sistemas de manufactura e integraciones para ecommerce, trabajando con bases de datos relacionales.",
     technologies: [],
   },
   {
-    id: "experience-frontend-lumen-labs",
-    role: "Frontend Engineer",
-    organization: "Lumen Labs",
-    period: { start: "2021-01", end: "2023-12" },
+    id: "experience-it-support-ltg-tecnologia-y-gestion",
+    role: "Soporte IT",
+    organization: "LTG Tecnología y Gestión (Remoto)",
+    period: { start: "2017-11", end: "2025-08" },
     description:
-      "Construcción de interfaces React para productos SaaS, con foco en rendimiento, accesibilidad y sistemas de componentes reutilizables.",
-    technologies: [],
-  },
-  {
-    id: "experience-web-taller-cobalto",
-    role: "Desarrollador Web",
-    organization: "Taller Cobalto",
-    period: { start: "2019-01", end: "2021-12" },
-    description:
-      "Sitios corporativos y tiendas en línea con HTML, CSS y JavaScript; integración de CMS, analítica y despliegues automatizados.",
-    technologies: [],
-  },
-  {
-    id: "experience-first-steps-personal-projects",
-    role: "Primeros pasos",
-    organization: null,
-    period: { start: "2017-01", end: "2019-12" },
-    description:
-      "Fundamentos de la web y primeros proyectos open source: maquetación, scripts del lado del cliente y aprendizaje continuo.",
+      "Gestión de soporte técnico y funcional para usuarios, sistemas ERP/CRM e infraestructura TI. Administración de incidencias mediante OTRS y Proactivanet, análisis de datos, reportes y mantenimiento de bases de datos. Desarrollo de automatizaciones con UiPath y Power Automate, además de soporte y desarrollo de módulos para pTotal CRM.",
     technologies: [],
   },
 ] satisfies Experience[]
