@@ -140,13 +140,8 @@ export function Skills() {
         </div>
 
         <h2 id="habilidades-title" tabIndex={-1} className={styles.title}>
-          Habilidades
+          Mi stack tecnológico
         </h2>
-
-        <p className={styles.intro}>
-          Nueve categorías independientes. Cada categoría reúne directamente
-          sus tecnologías.
-        </p>
 
         <div className={styles.rows}>
           {CATEGORIES.map(([id, category], index) => (
