@@ -32,6 +32,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  /* Icon and label are centered together as one group at any button width. */
+  justify-content: center;
   gap: 0.5em;
   padding: 10px 18px;
   /* Approved height: 44px minimum, with the content vertically centered. */

@@ -322,12 +322,15 @@
   animation: hero-shimmer 7s linear infinite;
 }
 
+/* Latte: the plain green was 2.5:1 on the page and the shimmer peak 1.5:1.
+   Both stops are darkened toward the foreground so every point of the
+   animation stays at or above 3:1 (base ~3.6:1, brightest ~3.1:1). */
 :global(.light) .statValue {
   --stat-shimmer: linear-gradient(
     90deg,
-    var(--success) 0%,
-    color-mix(in srgb, var(--success) 45%, var(--site-background)) 50%,
-    var(--success) 100%
+    color-mix(in srgb, var(--success) 60%, var(--foreground)) 0%,
+    color-mix(in srgb, var(--success) 75%, var(--foreground)) 50%,
+    color-mix(in srgb, var(--success) 60%, var(--foreground)) 100%
   );
 }
 
@@ -407,6 +410,26 @@
 }
 
 @media (max-width: 519px) {
+  /* The first two actions share the first row; the CV action spans the second.
+     Labels never wrap and items keep `min-width: auto`, so a button keeps its
+     44px height; when two cannot fit in a row they stack at full width. */
+  .actions > * {
+    flex: 1 1 0;
+    white-space: nowrap;
+  }
+
+  .actions > :nth-child(3) {
+    flex-basis: 100%;
+  }
+
+  /* The B1 corner layer rests at `scale(1.12)`; on a full-width button that
+     pushed the invisible layer past the viewport and made the page scroll
+     sideways. Resting at scale 1 keeps the hover and focus state identical
+     (the shared rule still sets `scale(1)` and `opacity: 1`). */
+  .actions > :is(a, button)::before {
+    transform: none;
+  }
+
   .stats li {
     padding: 0 10px;
   }

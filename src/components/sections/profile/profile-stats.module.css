@@ -25,6 +25,13 @@
   --stat-ink-strong: color-mix(in srgb, #232634 60%, #000);
 }
 
+/* Latte: the raw accents are far more saturated than Frappé's. Mixing each
+   tone with the card surface keeps the four identities and lands near the
+   Frappé pastel balance; the ink stays above 4.5:1 (about 9:1). */
+:global(.light) .segment {
+  background-color: color-mix(in srgb, var(--stat-tone) 50%, var(--card));
+}
+
 .segment {
   display: flex;
   flex: 1 1 auto;

@@ -155,8 +155,6 @@ export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
 
   if (!active) return null
 
-  const org = active.organization ?? "Proyectos personales"
-  const period = formatExperiencePeriod(active.period)
   const path = `vfh@dev: ~/experiencia/${slugify(active.role)}`
 
   const select = (index: number) => {
@@ -229,18 +227,37 @@ export function ExperienceTimeline({ experiences }: ExperienceTimelineProps) {
       <div className={styles.window}>
         <TerminalHeader path={path} />
 
+        {/* Every entry shares one grid cell, so the panel always reserves the
+            height of the tallest one and rotating entries never moves the
+            page. Inactive entries are hidden from sight and from assistive
+            technologies. */}
         <div className={styles.panel} aria-live="polite" aria-atomic="true">
-          <div className={styles.panelContent} key={active.id}>
-            <h3 className={styles.jobTitle}>{active.role}</h3>
-            <div className={styles.meta}>
-              <b>{org}</b>
-              <span className={styles.sep} aria-hidden="true">
-                |
-              </span>
-              <span>{period}</span>
-            </div>
-            <p className={styles.description}>{active.description}</p>
-          </div>
+          {timeline.map((experience, index) => {
+            const isActive = index === activeIndex
+
+            return (
+              <div
+                className={[
+                  styles.panelContent,
+                  isActive ? styles.panelContentActive : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                key={experience.id}
+                aria-hidden={isActive ? undefined : true}
+              >
+                <h3 className={styles.jobTitle}>{experience.role}</h3>
+                <div className={styles.meta}>
+                  <b>{experience.organization ?? "Proyectos personales"}</b>
+                  <span className={styles.sep} aria-hidden="true">
+                    |
+                  </span>
+                  <span>{formatExperiencePeriod(experience.period)}</span>
+                </div>
+                <p className={styles.description}>{experience.description}</p>
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>

@@ -116,6 +116,18 @@
   padding-bottom: 10px;
 }
 
+/* The scroll container clips overflow, which cut the first dot's 44px touch
+   area and focus outline. Padding and a matching negative margin make room
+   for them without moving the timeline. Below 720px the container is already
+   `overflow: visible`, so nothing changes there. */
+@media (min-width: 720px) {
+  .scroll {
+    margin: 0 0 -3px -13px;
+    padding: 0 0 13px 13px;
+    scroll-padding-left: 13px;
+  }
+}
+
 .track {
   position: relative;
   display: flex;
@@ -212,7 +224,7 @@
 .dot::before {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -15px;
   border-radius: 50%;
 }
 
@@ -295,6 +307,8 @@
 .panel {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding: clamp(16px, 2.4vw, 22px);
 }
 
@@ -320,7 +334,14 @@
     100% 2px;
 }
 
+/* All entries stack in the same grid cell; only the active one is visible. */
 .panelContent {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.panelContentActive {
+  visibility: visible;
   animation: t4-swap-in 0.4s var(--t4-ease);
 }
 
@@ -441,7 +462,7 @@
     box-shadow: none;
   }
 
-  .panelContent {
+  .panelContentActive {
     animation: none;
   }
 

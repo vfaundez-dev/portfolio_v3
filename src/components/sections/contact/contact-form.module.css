@@ -142,7 +142,11 @@
   position: relative;
 }
 
-.selectField .topicLabel {
+/* The label rests inside the field (base `.field label`) and floats while the
+   field has focus, the menu is open or an option is selected, like the input
+   labels. */
+.selectField [data-floating="true"] .topicLabel,
+.selectField [data-floating]:focus-within .topicLabel {
   top: 0;
   left: 8px;
   z-index: 3;
@@ -266,7 +270,9 @@
 .field.invalid input:focus + label,
 .field.invalid textarea:focus + label,
 .field.invalid input:not(:placeholder-shown) + label,
-.field.invalid textarea:not(:placeholder-shown) + label {
+.field.invalid textarea:not(:placeholder-shown) + label,
+.field.invalid [data-floating="true"] .topicLabel,
+.field.invalid [data-floating]:focus-within .topicLabel {
   color: var(--vim-error);
 }
 

@@ -304,6 +304,7 @@ function TopicSelect({
       ref={rootRef}
       onBlur={handleBlur}
       className={open ? styles.topicOpen : undefined}
+      data-floating={open || selected !== null ? "true" : "false"}
     >
       {/*
         Button + listbox popup: focus moves into the options, so the trigger is
@@ -551,7 +552,7 @@ export function ContactForm() {
             </Alert>
           ) : (
             <p className={styles.alertIdle}>
-              Completa los campos para enviar el mensaje.
+              Todos los campos son obligatorios.
             </p>
           )}
         </div>

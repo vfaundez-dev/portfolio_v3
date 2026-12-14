@@ -298,7 +298,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     let observer: IntersectionObserver | null = null
     let frame = 0
     let resizeFrame = 0
-    let wasAtBottom = isAtPageBottom()
 
     const computeActiveId = (): NavbarSectionId => {
       const lock = navigationLockRef.current
@@ -378,12 +377,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
           return
         }
-      } else {
-        const atBottom = isAtPageBottom()
-        if (atBottom === wasAtBottom) return
-        wasAtBottom = atBottom
       }
 
+      // Sin bloqueo, cada scroll programa una sincronización (una por frame).
+      // El observer no avisa cuando el borde superior de una sección cruza
+      // `SPY_LINE` si esa sección ya intersecta la banda de activación.
       scheduleSync()
     }
 
