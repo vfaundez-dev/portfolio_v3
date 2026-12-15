@@ -478,6 +478,12 @@
   display: inline-block;
 }
 
+/* The glyph is generated content, so it is not part of the heading text that
+   search engines and assistive technology read. */
+.titleMarkGlyph::before {
+  content: "❯";
+}
+
 .titleMarkRight .titleMarkGlyph {
   transform: scaleX(-1);
 }
@@ -513,6 +519,11 @@
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+/* Generated content: the label stays out of the description text. */
+.infoTag::before {
+  content: "[info]";
 }
 
 /* Technologies: Footer-like cell with solid selection ------------- */

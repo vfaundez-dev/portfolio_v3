@@ -1,11 +1,17 @@
-import miniCrmCover from "@/assets/projects/mini-crm/cover.jpg"
-import rpaPreviredCover from "@/assets/projects/rpa-gestion-fun-previred/cover.jpeg"
-import transformadoresCover from "@/assets/projects/sistema-produccion-transformadores/cover.jpg"
+import miniCrmCover from "@/assets/projects/mini-crm/cover.webp"
+import miniCrmThumbnail from "@/assets/projects/mini-crm/cover-thumb.webp"
+import rpaPreviredCover from "@/assets/projects/rpa-gestion-fun-previred/cover.webp"
+import rpaPreviredThumbnail from "@/assets/projects/rpa-gestion-fun-previred/cover-thumb.webp"
+import transformadoresCover from "@/assets/projects/sistema-produccion-transformadores/cover.webp"
+import transformadoresThumbnail from "@/assets/projects/sistema-produccion-transformadores/cover-thumb.webp"
 
 import type { ProjectCategoryId } from "./project-categories"
 
 export interface ProjectImage {
+  /** Full-size image, shown in the Lightbox (and in the card without a thumbnail). */
   src: string
+  /** Smaller version for the project card. Falls back to `src` when absent. */
+  thumbnail?: string
   alt: string
 }
 
@@ -29,7 +35,9 @@ export interface Project {
  * Real portfolio projects. The collection order is the display order.
  *
  * Project images live in `src/assets/projects/<project-id>/`, where `cover.*`
- * is the main image. They are imported so Vite fingerprints and serves them.
+ * is the main image (up to 1920px, shown in the Lightbox) and
+ * `cover-thumb.*` is the card thumbnail (960px). They are WebP files imported so
+ * Vite fingerprints and serves them.
  * Projects without an image keep `image: null`. Projects without a public
  * demo or repository keep `demo: null` / `github: null`; the card renders the
  * corresponding disabled state.
@@ -53,6 +61,7 @@ export const PROJECTS = [
     ],
     image: {
       src: miniCrmCover,
+      thumbnail: miniCrmThumbnail,
       alt: "Captura del dashboard de VFH Mini CRM: totales de clientes, contactos, actividades y oportunidades, gráficos del pipeline y del estado de las actividades, e ingresos estimados.",
     },
     links: {
@@ -91,6 +100,7 @@ export const PROJECTS = [
     technologies: ["php", "laravel", "mysql", "javascript", "jquery"],
     image: {
       src: transformadoresCover,
+      thumbnail: transformadoresThumbnail,
       alt: "Captura del Sistema de Producción de Transformadores: detalle de un ciclo de producción en la etapa de calidad, con la tabla de consumos reales y el panel de detalle del ciclo.",
     },
     links: {
@@ -108,6 +118,7 @@ export const PROJECTS = [
     technologies: ["python", "playwright", "pandas", "openpyxl", "sqlalchemy"],
     image: {
       src: rpaPreviredCover,
+      thumbnail: rpaPreviredThumbnail,
       alt: "Infografía del flujo de la automatización RPA de gestión de FUN Previred en tres etapas: obtención y registro de FUN, procesamiento y validación del estado del trabajador, y registro y respaldo.",
     },
     links: {

@@ -226,7 +226,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   >
                     <img
                       className={styles.shot}
-                      src={project.image.src}
+                      src={project.image.thumbnail ?? project.image.src}
                       alt={project.image.alt}
                       loading="lazy"
                       decoding="async"
@@ -264,21 +264,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 className={`${styles.titleMark} ${styles.titleMarkLeft}`}
                 aria-hidden="true"
               >
-                <span className={styles.titleMarkGlyph}>❯</span>
+                <span className={styles.titleMarkGlyph} />
               </span>
               <span className={styles.titleText}>{project.title}</span>
               <span
                 className={`${styles.titleMark} ${styles.titleMarkRight}`}
                 aria-hidden="true"
               >
-                <span className={styles.titleMarkGlyph}>❯</span>
+                <span className={styles.titleMarkGlyph} />
               </span>
             </span>
           </h3>
 
           <div className={styles.description}>
             <p className={styles.descriptionText}>
-              <span className={styles.infoTag}>[info]</span>
+              <span className={styles.infoTag} aria-hidden="true" />
               {project.description}
             </p>
           </div>
