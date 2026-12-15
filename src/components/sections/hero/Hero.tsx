@@ -125,7 +125,7 @@ export function Hero() {
               </li>
               <li>
                 <span className={styles.statValue}>+10</span>
-                <span className={styles.statLabel}>Proyectos Completados</span>
+                <span className={styles.statLabel}>Proyectos profesionales</span>
               </li>
               <li>
                 <span

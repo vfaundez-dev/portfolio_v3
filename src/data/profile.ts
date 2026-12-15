@@ -155,7 +155,7 @@ export const PROFILE = {
     {
       id: "stat-metric-b",
       value: "+10",
-      label: "Proyectos",
+      label: "Proyectos profesionales",
       tone: "warning",
     },
     {

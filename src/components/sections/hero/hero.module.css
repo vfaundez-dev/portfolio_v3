@@ -435,6 +435,15 @@
   }
 }
 
+/* The middle column holds the longest label ("Proyectos profesionales");
+   trimming its side padding keeps the word inside the column. */
+@media (min-width: 361px) and (max-width: 399px) {
+  .stats li:nth-child(2) {
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+}
+
 @media (max-width: 360px) {
   .stats {
     grid-template-columns: minmax(0, 1fr);

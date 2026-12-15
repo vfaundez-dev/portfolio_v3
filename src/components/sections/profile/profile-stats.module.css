@@ -144,12 +144,14 @@
 @container (max-width: 320px) {
   .status {
     --stat-lead: 10px;
-    --stat-lead-notch: 20px;
+    --stat-lead-notch: 16px;
   }
 
+  /* Slightly tighter tracking and notch lead keep "PROFESIONALES" clear of the
+     value in the narrowest two-column chevrons. */
   .label {
     padding-right: 0;
-    letter-spacing: 0;
+    letter-spacing: -0.04em;
   }
 
   .value {
