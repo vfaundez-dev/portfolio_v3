@@ -6,9 +6,6 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { BrandLogo } from "./BrandLogo"
 import styles from "./footer.module.css"
 
-/* Pending link: no real CV file exists yet. */
-const CV_PENDING = "#cv-pendiente"
-
 /**
  * Approved brief footer description. It condenses `PROFILE.summary` without
  * adding professional claims and is local because it is specific to this
@@ -370,12 +367,10 @@ export function Footer() {
                   icon={<MailIcon />}
                 />
                 <FooterAction
-                  href={CV_PENDING}
+                  href={PROFILE.links.cv}
                   label="CV"
                   icon={<CvIcon />}
-                  pending
-                  pendingTitle="CV — archivo pendiente"
-                  pendingAriaLabel="CV (archivo pendiente)"
+                  external
                 />
               </div>
             </div>

@@ -5,9 +5,6 @@ import { PROFILE } from "@/data/profile"
 import { ContactForm } from "./ContactForm"
 import styles from "./contact.module.css"
 
-/* Pending link: no real CV file exists yet. */
-const CV_PENDING = "#cv-pendiente"
-
 function GitHubIcon() {
   return (
     <svg
@@ -216,8 +213,10 @@ export function Contact() {
             <div className={styles.cvFooter}>
               <a
                 className={styles.cv}
-                href={CV_PENDING}
-                aria-label="Descargar CV (archivo pendiente)"
+                href={PROFILE.links.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Descargar CV"
               >
                 <DownloadIcon />
                 <span className={styles.cvLabel}>Descargar CV</span>

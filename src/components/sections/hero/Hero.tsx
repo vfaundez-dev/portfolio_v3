@@ -105,7 +105,9 @@ export function Hero() {
             </ButtonLink>
 
             <ButtonLink
-              href="#"
+              href={PROFILE.links.cv}
+              target="_blank"
+              rel="noopener noreferrer"
               variant="highlight"
               icon={<DownloadIcon />}
               iconPosition="end"
