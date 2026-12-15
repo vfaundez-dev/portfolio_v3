@@ -28,6 +28,7 @@ The current technical baseline is:
 | TypeScript | Application language and type safety |
 | Vite | Development server and build tool |
 | Tailwind CSS 4 | Styling framework |
+| React Hook Form | Contact form validation and field state |
 | PNPM | Package manager |
 | ShadCN UI | Source and workflow for selected UI components |
 | Radix UI | Accessible component primitives used by the configured ShadCN setup |
@@ -61,9 +62,20 @@ src/
 ├── styles/
 │   └── globals.css
 ├── App.tsx
+├── entry-server.tsx
 ├── main.tsx
 └── vite-env.d.ts
 ```
+
+Outside `src/`, the project also contains:
+
+```text
+public/    Static files copied as-is to the publish directory
+scripts/
+└── prerender.mjs
+```
+
+The current `public/` contents are `__forms.html` (Netlify Forms blueprint), `_headers` (cache rules), `404.html`, `robots.txt`, `sitemap.xml`, the favicon set (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`), `og-image.png`, `brand/` (navigation logo PNGs in light and dark variants) and `cv/` (the CV PDF).
 
 ### Directory Responsibilities
 
@@ -77,7 +89,8 @@ src/
 - `lib/`: Shared utilities, helpers and library configuration; currently the isolated contact submission boundary in `contact.ts` (Netlify Forms in production, simulated in development).
 - `styles/`: Global styles, design tokens and shared styling configuration.
 - `App.tsx`: Main application component and composition entry point.
-- `main.tsx`: React application initialization and rendering.
+- `entry-server.tsx`: SSR entry used only at build time; it renders `<App />` to a string for the prerender.
+- `main.tsx`: React application initialization; it hydrates the prerendered markup and falls back to a normal render when the container is empty (development).
 - `vite-env.d.ts`: Vite and TypeScript environment declarations.
 
 Create additional directories only when real implementation needs justify them.
@@ -125,7 +138,7 @@ The file declares its own types and uses `satisfies`. The avatar is imported thr
 - Periods use `YYYY-MM`, records are stored newest first, and a null end date formats as `Actualidad`.
 - `formatExperiencePeriod()` produces deterministic abbreviated Spanish months without relying on locale-dependent output.
 
-Hero and Profile consume the same identity. `Hero` reads the name and `RoleModule` reads the roles from `src/data/profile.ts`; the Profile Card uses the same values. Links are centralized in the same file: Hero (CV button), the Profile Card (email), Contact (GitHub, LinkedIn, email and CV) and the Footer (all four) read them from `PROFILE.links`. Identity and links must not be duplicated in section components. The Hero statistics (`+4 Años de Experiencia`, `+10 Proyectos Completados` and the infinity `Cafés Consumidos`) are declared in `Hero.tsx` and are independent of `PROFILE.stats`.
+Hero and Profile consume the same identity. `Hero` reads the name and `RoleModule` reads the roles from `src/data/profile.ts`; the Profile Card uses the same values. Links are centralized in the same file: Hero (CV button), the Profile Card (email), Contact (GitHub, LinkedIn, email and CV) and the Footer (all four) read them from `PROFILE.links`. Identity and links must not be duplicated in section components. The Hero statistics (`+4 Años de Experiencia`, `+10 Proyectos profesionales` and the infinity `Cafés Consumidos`) are declared in `Hero.tsx` and are independent of `PROFILE.stats`, whose second statistic carries the same `+10 Proyectos profesionales` wording. The figure counts the professional projects across the whole career, not the five projects shown in the Projects section.
 
 Profile components are section-local and receive typed props:
 
@@ -259,7 +272,7 @@ The role selector exposes `data-footer-roles`, `data-role-highlight`, `data-role
 
 The actions are native anchors rather than the shared `Button`: the approved BIOS matrix is compact and uses the solid selection hover, while `Button` enforces 44px geometry and the B1/B2/CRT interactions.
 
-Styling lives in `src/components/layout/footer.module.css`. Local `--footer-*` variables derive inks and surfaces from the existing tokens; `:global(.light)` provides the Latte overrides. The composition becomes two columns at 900px, one column at 560px and compacts type and padding at 360px. The approved integration reference is `temp/previews/footer_integration_v1.html`.
+Styling lives in `src/components/layout/footer.module.css`. Local `--footer-*` variables derive inks and surfaces from the existing tokens; `:global(.light)` provides the Latte overrides. The composition becomes two columns at 900px, one column at 560px and compacts type and padding at 360px.
 
 ## 5. Styling Architecture
 
@@ -483,12 +496,28 @@ pnpm build
 ```
 
 - `pnpm dev`: Starts the local development server.
-- `pnpm typecheck`: Runs TypeScript validation.
-- `pnpm build`: Generates the production build.
+- `pnpm typecheck`: Runs TypeScript validation (`tsc`).
+- `pnpm build`: Generates the production build (see below).
+- `pnpm preview`: Serves the production build locally.
 
 Run the relevant checks after implementation changes and report their results.
 
 Do not claim that a command or verification was completed unless it was actually executed.
+
+### Build and Prerendering
+
+`pnpm build` runs four steps in order:
+
+1. `tsc`: type checking.
+2. `vite build`: the client build into `dist/`, with fingerprinted files under `dist/assets/`.
+3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr`: the SSR bundle used only at build time (`dist-ssr/` is not published and is ignored by Git).
+4. `node scripts/prerender.mjs`: renders `<App />` through `entry-server.tsx`, injects the markup into the empty `<div id="root">` of `dist/index.html` and marks it `data-prerendered="true"`. The script fails the build if the root container is missing, the SSR output is empty, any of the five section IDs is absent, or a referenced `/assets/` file does not exist.
+
+In production, `main.tsx` detects `data-prerendered="true"` and hydrates the existing markup; in development the container is empty and the application is mounted normally. Because the content is prerendered, the sections exist in the HTML before JavaScript runs.
+
+### Deployment
+
+The site is published on Netlify at `https://vfh-portfolio.netlify.app/`. Netlify deploys automatically on every push to the `main` branch of the GitHub repository, and the published output is the build in `dist/` (it includes the copied `public/` files). The repository contains no `netlify.toml`, so no build or deployment settings are stored in it; the form detection and notification recipient mentioned in section 8 are configured in the Netlify dashboard. The only deployment files in the repository are in `public/`: `_headers`, `404.html` and `__forms.html`.
 
 ### Caching and Publication Metadata
 
@@ -499,10 +528,23 @@ Do not claim that a command or verification was completed unless it was actually
 - Title and meta description: `Vladimir Faundez | Soporte IT, Desarrollador Fullstack y RPA` and a Spanish summary based on the Hero and Profile content (more than 4 years of experience; web development, IT support and process automation).
 - `og:title`, `og:description`, `twitter:title` and `twitter:description` repeat those same texts. `og:image` and `twitter:image` use `https://vfh-portfolio.netlify.app/og-image.png` (1200×630).
 - The canonical URL and `og:url` are `https://vfh-portfolio.netlify.app/`.
+- A `google-site-verification` meta tag in `<head>` verifies ownership of the site in Google Search Console. Keep it in `index.html`; removing it can revoke the verification.
+- `public/robots.txt` allows all crawlers and points to `public/sitemap.xml`, which lists the home page only.
 
 **Structured data.** A JSON-LD `@graph` declares `WebSite`, `ProfilePage` and `Person`, linked by `@id` (`#website`, `#webpage`, `#person`). `ProfilePage.name` and the descriptions reuse the title and meta description. `Person.address` is a `PostalAddress` (`addressLocality: "Santiago"`, `addressCountry: "CL"`) and `Person.image` is an `ImageObject` (512×512) that points to the fingerprinted avatar, `https://vfh-portfolio.netlify.app/assets/avatar_vfh_1-CS_-xi3u.webp`. That URL contains the file hash, so it must be updated in `index.html` if the avatar file changes. No ratings, dates, credentials or organizations are declared.
 
 When the title, description or Hero wording changes, update `index.html` (including the JSON-LD) so the metadata stays consistent.
+
+### Accessibility and Validation Decisions
+
+The HTML was checked with the W3C Nu Validator and the following decisions came out of that review:
+
+- **Explicit `role="list"` is intentionally kept** on the technology lists of the project cards and on the Skills category lists. Their CSS removes the list markers, and some browsers and screen readers (Safari with VoiceOver) may stop announcing such lists as lists without the explicit role. The validator therefore still reports its "list role is unnecessary" notice for these 13 elements; it is accepted. Their `aria-label` and `aria-labelledby` names are preserved.
+- **Native `required` without `aria-required`.** The contact form fields use the native `required` attribute only; the redundant `aria-required="true"` was removed.
+- **`safeImageSrc` for SVG data URLs.** Vite inlines small SVGs as `data:` URLs and leaves `{` and `}` unencoded, which is not a valid URL. The OpenCode logo carries an inline `<style>` block, so `SkillPill.tsx` runs every logo source through `safeImageSrc`, which percent-encodes the braces in `data:` URLs and leaves other sources unchanged. The SVG assets themselves are not modified.
+- **Void element slashes.** The validator also reports informational notices for trailing slashes on void elements. They come from React's rendering output and are intentionally left as they are.
+
+No complete accessibility audit against a WCAG level has been performed, so no conformance is claimed.
 
 ## 12. Architecture Decision Ownership
 

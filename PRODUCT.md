@@ -79,7 +79,9 @@ The content must reflect actual experience and professional capabilities.
 
 Showcases representative projects that demonstrate practical experience and technical capabilities.
 
-Project selection, descriptions, categories, presentation and final quantity will be defined during the corresponding design and implementation stage.
+The section currently shows five real projects, organized in the `web-app`, `api` and `rpa` categories.
+
+The `+10 Proyectos profesionales` metric shown in the Hero and in the Profile represents the professional projects developed across the user's whole career, including those listed in the CV. It is not the number of projects displayed in this section.
 
 The selection must reflect the user's actual work and must not force equal representation across the three professional areas.
 
@@ -87,13 +89,13 @@ The selection must reflect the user's actual work and must not force equal repre
 
 Presents relevant professional skills, technologies and tools across the three areas.
 
-The content must prioritize actual knowledge and experience. Its final organization and presentation will be defined during the corresponding stage.
+The content must prioritize actual knowledge and experience. The section is organized in eight categories with 52 skills.
 
 ### 5.5. Contacto
 
 Provides straightforward ways to establish professional contact.
 
-The planned contact options are:
+The contact options are:
 
 - Contact form.
 - Email.
@@ -105,9 +107,9 @@ External links should open in a new tab when appropriate.
 
 The section must also communicate the user's openness to new employment opportunities and professional projects.
 
-The form's submission mechanism and technical implementation remain subject to later definition and approval.
+The form is implemented and sends its messages through Netlify Forms. The CV is integrated as a downloadable PDF that opens in a new tab.
 
-The five sections are followed by a Footer, not a sixth content section. It closes the page with the professional identity, the three areas of experience, a brief profile description, GitHub, LinkedIn, Email and CV actions, and the copyright. Email and CV remain pending until the real address and file are available.
+The five sections are followed by a Footer, not a sixth content section. It closes the page with the professional identity, the three areas of experience, a brief profile description, GitHub, LinkedIn, Email and CV actions, and the copyright.
 
 ## 6. Content Principles
 

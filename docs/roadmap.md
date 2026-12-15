@@ -99,7 +99,7 @@ No application code changes are included in this stage.
 
 ### Stage 4 — Visual Design and Design System
 
-**Status: In Progress**
+**Status: Completed**
 
 Translate the approved visual direction into concrete and validated interface decisions.
 
@@ -118,7 +118,6 @@ Completed work:
 - Define and approve the badge treatments:
   - BA1 — Badge Live.
   - BA2 — Block Cursor Status.
-- Define and approve the chip appearance and hover treatment.
 - Define and approve the AL1 alert types, `base` and `line` variants, neutral generic presentation and interaction behavior.
 - Select the `Spin` component from Toggles for the theme selector.
 - Complete and approve the visual exploration of the project cards:
@@ -139,29 +138,21 @@ Completed work:
 - Define and approve the Hero composition and its Roles module visual direction.
 - Define and approve the BIOS / System Setup Footer composition, including its sequential role-selection animation and compact action matrix.
 
-Remaining work:
-
-- Continue defining and validating the remaining visual components required by the landing page.
-- Evaluate typography during actual page construction, preserving the approved baseline.
-- Review the visual system in real interface compositions.
-- Continue reviewing accessibility and contrast during visual decisions.
-- Create standalone HTML previews when they materially help evaluate alternatives.
-
-The approved palette, typography baseline, responsive criteria and other established design decisions must be preserved.
+The visual system was defined according to actual implementation needs and is fully applied in the implemented interface. The approved palette, typography baseline, responsive criteria and other established design decisions must be preserved.
 
 The definitive BIOS/Vim project-card design is approved and implemented in production, including the compact dark `[info]` chip. The ProjectCard integration is complete.
 
 The Profile card and Timeline job card BIOS adaptations are approved, including the audited contrast corrections. Their production integration is complete.
 
-This stage does not require every possible component or visual detail to be defined in advance. Decisions should be made according to actual implementation needs.
+The known contrast gaps in the Hero and Footer for Latte are recorded in section 4 and remain pending approval.
 
 Reference: `DESIGN.md`.
 
 ### Stage 5 — Section Design and Composition
 
-**Status: In Progress**
+**Status: Completed**
 
-The Hero, Profile, Projects, Skills and Contact compositions are designed and approved. All five official sections have an approved design.
+The Hero, Profile, Projects, Skills and Contact compositions are designed, approved and implemented, together with the closing Footer. All five official sections have an approved design.
 
 Define the composition, content hierarchy and responsive behavior of each official section.
 
@@ -193,7 +184,7 @@ The five official sections must remain in their approved order.
 
 Implement the approved designs in the React application.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented and documented. The contact email and CV links are final; the contact form submits to Netlify Forms in production, and its dashboard setup and first real delivery remain to be verified.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, documented and published. The contact email and CV links are final, and the contact form submits to Netlify Forms in production.
 
 Completed work:
 
@@ -265,16 +256,17 @@ Completed work:
 - Update the JSON-LD: `PostalAddress` for Santiago, Chile, the avatar `ImageObject` and the new title and description, keeping the `@id` relationships.
 - Move the project card `❯` marks and the `[info]` label to CSS generated content, hidden from the accessible text, without visual changes.
 - Verify direct fragment navigation (`/#proyectos`) on the local production build and the published site: it scrolls to the section (smooth scroll, which can begin after the page loads) in direct navigation, refresh and a new tab. Verified in Chrome only.
+- Publish the portfolio on Netlify with automatic deployment from `main`, prerendered HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`), `robots.txt`, `sitemap.xml` and `404.html`.
+- Verify the cache headers in production: `/assets/*` is served as immutable for one year, while HTML and other non-fingerprinted files keep revalidation.
+- Resolve the W3C HTML validation issues: encode the braces of the SVG data URL (`safeImageSrc`) and remove the redundant `aria-required` attributes. The 13 explicit `role="list"` attributes are intentionally kept for Safari and VoiceOver, so their validator notice remains.
+- Add the Google Search Console verification tag. Ownership is verified, the sitemap was submitted and read successfully, and the user confirmed that the site is indexed.
+- Rename the project metric in the Hero and the Profile to `+10 Proyectos profesionales`; it counts the projects of the whole career, not the five shown in Projects.
+- Verify the contact form delivery through Netlify Forms in production (approved by the user).
+- Complete the functional and visual verification of the button interactions, including the click effect, its reduced-motion behavior and the B3 press interaction (approved by the user).
 
 Remaining work:
 
-- Build shared interface components when justified.
-- Integrate the remaining approved interface iconography.
-- Configure form detection and the notification recipient in the Netlify dashboard, and verify the first real contact delivery after deployment.
-- Maintain consistency with the documented architecture and design system.
-- Verify the button click effect under real `prefers-reduced-motion` emulation.
-- Perform a reliable real-time visual review of the button click effect animation.
-- Complete the final verification of the B3 press interaction.
+- No mandatory implementation work remains. The stage closes with the Stage 7 validation and the Stage 8 final review.
 
 Implementation must follow the approved previews and decisions.
 
@@ -301,7 +293,7 @@ Responsive and accessibility decisions must respect the approved design criteria
 
 ### Stage 8 — Quality Assurance and Release Preparation
 
-**Status: Pending**
+**Status: In Progress**
 
 Perform the final quality review before considering the portfolio ready for publication.
 
@@ -312,21 +304,20 @@ Main activities:
 - Run TypeScript validation and production builds.
 - Check for runtime errors and broken interactions.
 - Review links, contact options and CV access.
-- Evaluate loading performance. The project covers are already optimized and fingerprinted assets have a long cache policy; remaining items include evaluating a font preload and the main-thread rendering cost (style recalculation and layout on a large DOM with continuous CSS animations), which would need design-neutral changes.
-- Check metadata, document language and basic SEO requirements. The title, meta description, Open Graph/Twitter metadata and JSON-LD are updated; still pending are verifying indexing in Search Console, the `❯` mark in the Profile card heading (it still renders as real text) and any `theme-color`, web manifest or PDF metadata, which have not been approved.
-- Verify the long-cache headers on the deployed site.
-- Verify the final experience in the supported browsers and screen sizes, including direct fragment navigation (`/#proyectos`) in Safari and Firefox, which were not tested.
+- Evaluate loading performance. The project covers are already optimized and fingerprinted assets have a long cache policy; optional follow-ups are a font preload and the main-thread rendering cost (style recalculation and layout on a large DOM with continuous CSS animations), which would need design-neutral changes.
+- Check metadata, document language and basic SEO requirements. The title, meta description, Open Graph/Twitter metadata and JSON-LD are updated and the site is indexed in Google Search Console. Optional follow-ups: the `❯` mark in the Profile card heading (it still renders as real text) and `theme-color`, web manifest or PDF metadata, which have not been approved.
+- Verify the final experience in the supported browsers and screen sizes. Only Chrome has been tested; checking the experience, including direct fragment navigation (`/#proyectos`), in Safari and Firefox is an outstanding compatibility check that does not block project closure.
 - Resolve outstanding issues and obtain final user approval.
 
-Deployment and publication details will be defined when release preparation is reached.
+The portfolio is already published at `https://vfh-portfolio.netlify.app/` and deploys automatically from `main`.
 
 ## 4. Pending Improvements and Known Issues
 
-The following items have been identified but are not resolved or approved for implementation. The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented; these items are content, contrast or product decisions that remain open.
+The following items have been identified but are not resolved or approved for implementation. All sections are implemented and published; these items are content, contrast, product or verification decisions that remain open.
 
 ### Hero content and links
 
-The Hero content was finalized in commit `42bd4f5`: the statistics are `+4 Años de Experiencia`, `+10 Proyectos Completados` and `Cafés Consumidos` (infinity), and `Descargar CV` opens `/cv/vladimir_faundez_cv_2027.pdf` in a new tab. The statistics are declared in `Hero.tsx` and are not shared with `PROFILE.stats`, so any future change to the project or experience figures must be applied in both places.
+The Hero content is final. The current approved statistics are `+4 Años de Experiencia`, `+10 Proyectos profesionales` and `Cafés Consumidos` (infinity), and `Descargar CV` opens `/cv/vladimir_faundez_cv_2027.pdf` in a new tab. The statistics are declared in `Hero.tsx` and are not shared with `PROFILE.stats`, so any future change to the project or experience figures must be applied in both places. The `+10` figure counts the professional projects of the whole career, including those in the CV, not the five shown in Projects.
 
 ### Projects content and links
 
@@ -344,14 +335,6 @@ The Footer keeps the approved Latte selection mix for the active role and the so
 
 The approved Hero does not include a pause control for the roles rotation. Rotation stops only under reduced motion. Adding a visible pause affordance remains a pending product decision.
 
-### Contact delivery verification
-
-In production the Contact form posts to Netlify Forms (`src/lib/contact.ts`, with the `public/__forms.html` blueprint); in development the submission is simulated with a 1.6s delay. Form detection and the notification recipient are configured in the Netlify dashboard, not in the repository, so real delivery cannot be confirmed locally. It must be verified with the first real submission after deployment.
-
-In development, `?contact-error=1` exercises the error state; the switch is disabled in production and has no interface control.
-
-The former Chip hover discrepancy no longer applies: the `Chip` component was removed because it had no remaining usage or planned purpose.
-
 ## 5. Working Principles
 
 The roadmap must be followed incrementally.
@@ -368,10 +351,12 @@ The user has final authority over priorities, scope and completion decisions.
 
 ## 6. Current Project Position
 
-The project has completed its initial technical foundation, product definition, official color system and documentation stages.
+The project has completed its technical foundation, product definition, color system, documentation, visual design and section design stages. The portfolio is published at `https://vfh-portfolio.netlify.app/`, deploys automatically from `main` and is indexed in Google Search Console.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Skills is approved and closed after its final Status Vim refinement. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip, shows five real projects and opens cover images in the reusable `ImageLightbox`; two projects still lack a cover image. The Profile card and Timeline job card use the approved BIOS adaptations and the audited contrast corrections. The Navbar uses a static CRT surface, and the Hero, Contact and Footer use the final email and CV links. The contact form submits to Netlify Forms in production; its dashboard setup and the first real delivery are still to be verified. Responsive/accessibility validation and release preparation remain ahead.
+All sections and the Footer are implemented, validated and documented. Projects shows five real projects with the approved BIOS/Vim card design and opens cover images in the reusable `ImageLightbox`; two projects still lack a cover image. The Hero, Contact and Footer use the final email and CV links, and the contact form submits to Netlify Forms in production. SEO metadata, structured data, image optimization, cache headers and the W3C validation corrections are completed. Chrome is the only browser tested so far.
+
+What remains is the formal responsive and accessibility validation (Stage 7), the pending Latte contrast decisions in the Hero and Footer, and the final quality review and approval (Stage 8). Safari and Firefox testing is an outstanding compatibility check that does not block project closure.
 
 The next immediate milestone is:
 
-**Review this roadmap update, then verify the contact delivery configuration after deployment and continue with responsive and accessibility validation.**
+**Carry out the responsive and accessibility validation and the final review for project closure.**

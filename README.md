@@ -12,6 +12,10 @@ El proyecto reúne tres áreas complementarias de una misma trayectoria profesio
 - Tailwind CSS
 - pnpm
 
+## Sitio publicado
+
+https://vfh-portfolio.netlify.app/
+
 ## Secciones del portfolio
 
 1. **Inicio:** presentación e identidad profesional.
@@ -34,7 +38,13 @@ pnpm install
 pnpm dev
 ```
 
-Compilación para producción:
+Verificación de tipos:
+
+```bash
+pnpm typecheck
+```
+
+Compilación para producción (incluye la verificación de tipos y el prerender del HTML):
 
 ```bash
 pnpm build

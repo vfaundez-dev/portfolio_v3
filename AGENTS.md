@@ -136,9 +136,9 @@ These sources have different purposes and must not be interchanged.
 
 ### Theme Toggle
 
-The light/dark theme selector (`ToggleTheme`) will use [Toggles](https://toggles.dev/) as its component library.
+The light/dark theme selector uses the `Spin` component from [Toggles](https://toggles.dev/), selected and approved by the user. It lives in `src/components/ui/spin.tsx`.
 
-The user will choose the specific component to use. Agents must ask the user before selecting or implementing any component from this library.
+Agents must ask the user before selecting, replacing or adding any other component from this library.
 
 Do not independently choose a replacement or introduce another toggle library.
 

@@ -255,27 +255,6 @@ Glow intensities are derived with `color-mix` from the semantic success token. N
 
 With reduced motion, ping and blink are disabled and the badges remain visible in their static state.
 
-### Chips
-
-- Chips use a pill shape (`border-radius: 999px`).
-- Base appearance: `--card` background, `--border` border, and `--muted-foreground` text.
-- Use 12px text, 3px 10px padding, and a 0.5px border.
-- Chips are non-interactive visual elements (`span`).
-
-#### Hover — Effect 05: Inner Light
-
-- Change the border color to `--primary`.
-- Apply an inset glow using `inset 0 0 10px`.
-- The glow uses `color-mix()` with `--primary` and an adjustable opacity.
-- The glow must remain inside the chip.
-- Do not add external glow, reflections, or additional lighting effects.
-- Keep the background and text color unchanged on hover.
-- Do not apply scaling, translation, elevation, or positional movement.
-- Only border color and box shadow transition, using 180ms.
-- Preserve the chip's dimensions and layout during hover.
-
-Respect reduced-motion preferences by disabling transitions.
-
 ### Alerts
 
 AL1 is the approved alert system for form feedback and interface states, implemented as the shared `Alert` component.
@@ -554,7 +533,7 @@ The Hero follows the approved `hero_v3` composition and is implemented as a sect
 - Two columns with a `1.5fr / 1fr` ratio and a 48px gap. The gap becomes 32px below 1100px and the layout becomes one column below 1024px with a 44px gap. In one column, the terminal is capped at 640px.
 - The badge is BA1 with a Hero-specific 14px size, `3px 10px` padding and mixed foreground/secondary ink. The shared Badge component retains its documented 13px and `3px 12px` treatment.
 - The title uses the approved display sizes and weight 800 from §3, including the mobile floor. G3 uses component-scoped effect variables: its base stops reuse syntax, info and brand tokens, while the approved sky/pink stops remain local to the Hero and are not promoted to global palette tokens.
-- Statistics use the Blueprint Markers line and Phosphor Shimmer with existing success, foreground and site-background tokens. The three statistics are `+4 Años de Experiencia`, `+10 Proyectos Completados` and an infinity icon with `Cafés Consumidos`.
+- Statistics use the Blueprint Markers line and Phosphor Shimmer with existing success, foreground and site-background tokens. The three statistics are `+4 Años de Experiencia`, `+10 Proyectos profesionales` and an infinity icon with `Cafés Consumidos`.
 - The action row holds `Ver proyectos` (primary, to the Projects section), `Contáctame` (secondary, to Contact) and `Descargar CV` (highlight), which opens the CV PDF (`PROFILE.links.cv`) in a new tab.
 
 #### Roles module
@@ -625,7 +604,7 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 #### Profile Statistics
 
 - A transparent, full-width powerline bar of chevron segments. The first chevron of each row has a flat left edge; the following ones have a notched left edge that nests into the previous point (10px point, -9px overlap).
-- The current statistics are `+4 Años de experiencia` (highlight), `+10 Proyectos` (warning) and `3 Áreas tecnológicas` (success). Each statistic declares a semantic tone. `brand` uses the teal brand token, `highlight` uses the orange syntax accent from the approved reference, `success` uses the success token and `warning` uses the warning token.
+- The current statistics are `+4 Años de experiencia` (highlight), `+10 Proyectos profesionales` (warning) and `3 Áreas tecnológicas` (success). Each statistic declares a semantic tone. `brand` uses the teal brand token, `highlight` uses the orange syntax accent from the approved reference, `success` uses the success token and `warning` uses the warning token.
 - Each segment has two zones: a left-aligned label that wraps naturally and a numeric indicator centered in the visible area (excluding the chevron point). The indicator takes 25% of the segment in the three-column layout and 30% in the two-column layout, and grows to its content instead of compressing.
 - Labels use 12px/600 uppercase type and never go below 12px; values use 1.3em/800 with tabular numerals. Segments in the same row share the height of the tallest label, and shorter labels are centered.
 - Segment text uses the local Crust ink over the bright accents. Latte uses a darker local derivation so small labels keep at least 4.5:1 contrast.
@@ -861,7 +840,9 @@ Do not modify the official palette values to solve a contrast issue without user
 
 First evaluate semantic color usage, component treatment, background selection and visual context.
 
-The applicable accessibility conformance target remains to be defined.
+Accessibility decisions are made case by case with the criteria above. Contrast has been calculated for several components against WCAG AA ratios, and the known gaps are listed in `docs/roadmap.md`. A complete accessibility audit against a WCAG level has not been performed, and no conformance level is claimed.
+
+Native semantics are preferred. The technology lists keep an explicit `role="list"` because their markers are removed with CSS, and form fields use the native `required` attribute without `aria-required`. See `ARCHITECTURE.md` for the rationale.
 
 ## 10. Design References and Previews
 
