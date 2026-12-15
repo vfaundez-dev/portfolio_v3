@@ -17,20 +17,21 @@ const toneClass: Record<ProfileStatTone, string> = {
 }
 
 function parseStatValue(value: string) {
-  const match = value.match(/^(\d+)(.*)$/)
+  const match = value.match(/^(\D*)(\d+)(.*)$/)
 
   if (!match) return null
 
   return {
-    target: Number(match[1]),
-    suffix: match[2],
+    prefix: match[1],
+    target: Number(match[2]),
+    suffix: match[3],
   }
 }
 
 function initialDisplay(value: string) {
   const parsed = parseStatValue(value)
 
-  return parsed ? `0${parsed.suffix}` : value
+  return parsed ? `${parsed.prefix}0${parsed.suffix}` : value
 }
 
 export function ProfileStats({ stats }: ProfileStatsProps) {
@@ -86,7 +87,7 @@ export function ProfileStats({ stats }: ProfileStatsProps) {
           stats.map((stat, index) => {
             const value = parsed[index]
             return value
-              ? `${Math.round(value.target * eased)}${value.suffix}`
+              ? `${value.prefix}${Math.round(value.target * eased)}${value.suffix}`
               : stat.value
           }),
         )

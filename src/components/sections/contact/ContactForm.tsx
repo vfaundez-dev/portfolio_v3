@@ -37,7 +37,7 @@ const TOPICS: Array<{ value: TopicValue; label: string }> = [
   { value: "cotizacion", label: "Cotización" },
   { value: "soporte", label: "Soporte Técnico" },
   { value: "desarrollo", label: "Desarrollo Web" },
-  { value: "rpa", label: "Automatización RPA" },
+  { value: "rpa", label: "Automatizaciones" },
 ]
 
 const ALERT_MESSAGES: Record<SubmissionStatus, string> = {

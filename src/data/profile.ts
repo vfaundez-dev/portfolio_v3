@@ -86,19 +86,19 @@ export const PROFILE = {
       id: "service-web",
       title: "Desarrollo web",
       description:
-        "Aplicaciones con Laravel, PHP y JavaScript, con enfoque backend.",
+        "Creación de sitios web, aplicaciones y sistemas a medida, desde su estructura y funcionamiento hasta su interfaz.",
     },
     {
       id: "service-rpa",
-      title: "Automatización RPA",
+      title: "Automatización y RPA",
       description:
-        "Procesos repetitivos automatizados con Python, Playwright y Pandas.",
+        "Desarrollo de automatizaciones que conectan tareas, aplicaciones y flujos de trabajo, desde procesos individuales hasta procesos que involucran distintas plataformas.",
     },
     {
       id: "service-support",
-      title: "Soporte IT",
+      title: "Soporte TI",
       description:
-        "Resolución de incidencias y soporte a usuarios y sistemas.",
+        "Soporte técnico y funcional a usuarios, resolución de incidencias y asistencia en sistemas y plataformas empresariales.",
     },
   ],
   lookingFor: [
@@ -118,6 +118,11 @@ export const PROFILE = {
       type: "specialty",
     },
     {
+      id: "looking-administrative",
+      label: "administrativo",
+      type: "specialty",
+    },
+    {
       id: "looking-full-time",
       label: "full-time",
       type: "opportunity",
@@ -131,37 +136,31 @@ export const PROFILE = {
   links: {
     github: "https://github.com/vfaundez-dev",
     linkedin: "https://www.linkedin.com/in/vladimir-faundezh/",
-    email: "contacto@correo.com",
+    email: "v.faundezh@gmail.com",
   },
   summary: {
     title: "Resumen profesional",
     description:
-      "Profesional del área TI con más de 4 años de experiencia en desarrollo de software y soporte técnico, combinando la construcción de soluciones web con la automatización de procesos. Experiencia trabajando con PHP, Laravel, JavaScript y bases de datos SQL, además de herramientas como Playwright, Python, UiPath y Power Automate. Me interesa desarrollar soluciones prácticas que mejoren los procesos, resuelvan problemas y aporten valor a las personas y organizaciones.",
+      "Profesional del área TI con más de 4 años de experiencia en desarrollo de software, soporte tecnológico y automatización de procesos. He trabajado en el desarrollo de aplicaciones web e integración de sistemas utilizando PHP, Laravel y JavaScript, además de implementar automatizaciones con Python, Playwright, UiPath, Power Automate y n8n. Cuento también con experiencia en bases de datos SQL y soporte de plataformas empresariales.",
   },
   stats: [
     {
       id: "stat-metric-a",
-      value: "10+",
-      label: "Métrica A",
+      value: "+4",
+      label: "Años de experiencia",
       tone: "highlight",
     },
     {
       id: "stat-metric-b",
-      value: "20+",
-      label: "Métrica B",
+      value: "+10",
+      label: "Proyectos",
       tone: "warning",
     },
     {
       id: "stat-metric-c",
-      value: "30+",
-      label: "Métrica C",
+      value: "3",
+      label: "Áreas tecnológicas",
       tone: "success",
-    },
-    {
-      id: "stat-metric-d",
-      value: "40",
-      label: "Métrica D",
-      tone: "brand",
     },
   ],
 } satisfies ProfileData

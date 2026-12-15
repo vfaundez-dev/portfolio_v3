@@ -9,8 +9,29 @@
   --stat-ink-strong: #232634;
   --stat-tone: var(--brand);
 
-  display: flex;
-  flex-wrap: wrap;
+  /* Flat edge for the first chevron of a row, notched edge for the others. */
+  --stat-clip-flat: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 50%,
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  --stat-clip-notch: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 50%,
+    calc(100% - 10px) 100%,
+    0 100%,
+    10px 50%
+  );
+  --stat-lead: 16px;
+  --stat-lead-notch: 26px;
+  --stat-indicator: 30%;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 4px;
   width: 100%;
   font-size: 14px;
   line-height: 1.5;
@@ -26,7 +47,7 @@
 }
 
 /* Latte: the raw accents are far more saturated than Frappé's. Mixing each
-   tone with the card surface keeps the four identities and lands near the
+   tone with the card surface keeps the identities and lands near the
    Frappé pastel balance; the ink stays above 4.5:1 (about 9:1). */
 :global(.light) .segment {
   background-color: color-mix(in srgb, var(--stat-tone) 50%, var(--card));
@@ -34,34 +55,18 @@
 
 .segment {
   display: flex;
-  flex: 1 1 auto;
-  align-items: baseline;
-  gap: 10px;
+  align-items: stretch;
   min-width: 0;
-  margin-left: -9px;
-  padding: 9px 22px 9px 28px;
   background-color: var(--stat-tone);
   color: var(--stat-ink-strong);
-  clip-path: polygon(
-    0 0,
-    calc(100% - 10px) 0,
-    100% 50%,
-    calc(100% - 10px) 100%,
-    0 100%,
-    10px 50%
-  );
+  clip-path: var(--stat-clip-flat);
 }
 
-.segment:first-child {
-  margin-left: 0;
-  padding-left: 16px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 10px) 0,
-    100% 50%,
-    calc(100% - 10px) 100%,
-    0 100%
-  );
+/* Notched chevron, nested into the previous point. Narrow layout (2 columns):
+   every second item. */
+.segment:nth-child(even) {
+  margin-left: -9px;
+  clip-path: var(--stat-clip-notch);
 }
 
 .toneBrand {
@@ -81,41 +86,111 @@
   --stat-tone: var(--warning);
 }
 
+/* Label zone: left aligned, natural wrapping, shorter labels centered in the
+   row height set by the tallest one. */
 .label {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+  padding: 9px 4px 9px var(--stat-lead);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: left;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
+.segment:nth-child(even) .label {
+  padding-left: var(--stat-lead-notch);
+}
+
+/* Indicator zone: a share of the chevron that grows to its content instead of
+   compressing, centered in the visible area (the 10px point is excluded). */
 .value {
+  display: flex;
+  flex: 0 0 var(--stat-indicator);
+  align-items: center;
+  justify-content: center;
+  min-width: max-content;
+  padding: 8px 12px 8px 4px;
   font-size: 1.3em;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-@container (max-width: 640px) {
+/* The font size stays at 12px; tracking and padding give long words room. */
+@container (max-width: 420px) {
   .status {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    --stat-lead: 12px;
+    --stat-lead-notch: 22px;
   }
 
-  .segment,
-  .segment:first-child {
-    flex: initial;
-    justify-content: space-between;
-    width: 100%;
-    margin: 0;
-    padding: 8px 16px;
-    clip-path: none;
+  .label {
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .value {
+    padding: 8px 11px 8px 2px;
   }
 }
 
-@container (max-width: 300px) {
-  .segment,
-  .segment:first-child {
-    padding: 8px 12px;
+@container (max-width: 320px) {
+  .status {
+    --stat-lead: 10px;
+    --stat-lead-notch: 20px;
+  }
+
+  .label {
+    padding-right: 0;
+    letter-spacing: 0;
+  }
+
+  .value {
+    padding: 8px 10px 8px 0;
+  }
+}
+
+/* Mobile (2 columns): an odd last item takes the whole second row. With a
+   fourth item it falls into the second column, forming a 2x2 grid. */
+@container (max-width: 480px) {
+  .segment:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop and tablet: one row of equal columns. Chevrons are notched by
+   column position, so any extra item wraps into a new chain. */
+@container (min-width: 481px) {
+  .status {
+    --stat-indicator: 25%;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .segment:nth-child(even) {
+    margin-left: 0;
+    clip-path: var(--stat-clip-flat);
+  }
+
+  .segment:nth-child(3n + 2),
+  .segment:nth-child(3n) {
+    margin-left: -9px;
+    clip-path: var(--stat-clip-notch);
+  }
+
+  .segment:nth-child(even) .label {
+    padding-left: var(--stat-lead);
+  }
+
+  .segment:nth-child(3n + 2) .label,
+  .segment:nth-child(3n) .label {
+    padding-left: var(--stat-lead-notch);
   }
 }
