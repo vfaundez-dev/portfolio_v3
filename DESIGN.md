@@ -59,7 +59,7 @@ JetBrains Mono is the project typeface.
 The approved typography baseline is:
 
 - Font family: JetBrains Mono, loaded locally from the project's WOFF2 asset.
-- Font weights: 400, 500 and 600, plus 800 for approved display and emphasis uses: the Hero title and statistics, the Profile card name and statistics values, and the Timeline detail role heading.
+- Font weights: 400, 500 and 600, plus 800 for approved display and emphasis uses: the Hero title and statistics, the Profile card name and statistics values, and the Timeline detail role heading. The Project card title uses 700.
 - Base text: 16px.
 - Secondary text: 14px.
 - Metadata: 12px.
@@ -388,9 +388,11 @@ Its visual treatment includes:
 - CRT scanlines.
 - A bottom-right LED that stays neutral at rest and activates with the success color on card hover.
 - A non-interactive overlay that does not interfere with pointer interaction.
-- An image that fills the available area when a project image is provided, using `object-fit: cover`.
+- An image that fills the available area when a project image is provided, using `object-fit: cover`. The image is the trigger of the Image Lightbox described below.
 
-The card corners are square; only the CRT bezel and screen keep their rounded inner frame. The image must appear above the CRT background treatment.
+The card corners are square; only the CRT bezel and screen keep their rounded inner frame. The image must appear above the CRT background treatment, while the vignette and scanlines stay above the image.
+
+The 16:10 area crops images with another aspect ratio (for example 16:9 or wider screenshots) at the sides; the complete image is available in the Lightbox.
 
 The preview area can include two independent badges:
 
@@ -407,7 +409,7 @@ Do not add unrelated decorative elements to the lower-left area of the preview.
 
 #### Project Title
 
-The project title uses a bold monospaced treatment, approximately 22px, in the main foreground color.
+The project title uses a bold monospaced treatment, 20px/700 on desktop and tablet and 18px on viewports of 767px or less, in the main foreground color. Cards whose own width is 340px or less also use 18px.
 
 The title is centered. Two mirrored terminal marks frame it: `❯` on the left and `❮` on the right, both in the brand ink.
 
@@ -495,6 +497,17 @@ Do not introduce an independent palette, duplicate HEX values or use colors outs
 
 The `[info]` chip text reaches adequate contrast in both themes; no separate contrast workaround is required.
 
+#### Image Lightbox
+
+A project image can be enlarged in a minimal overlay. Only the image area is interactive; the card itself is not clickable, and cards without an image keep the plain CRT surface with no trigger.
+
+- **Trigger:** the image area uses a zoom cursor and a small square zoom chip (Tabler `zoom-in`) at the lower-left of the preview, using the card surface, border and foreground tokens. The chip is subtle at rest (about 72% opacity) and becomes fully opaque with a brand border on hover and keyboard focus. Keyboard focus shows an inset ring in the `--ring` color.
+- **Overlay:** it covers the viewport with a Crust surface at 88% opacity in both themes, with no blur or additional effects.
+- **Image:** it is centered and shown at its natural size when it fits, otherwise scaled down with its proportions preserved (`object-fit: contain`), never cropped or stretched. It has a 1px `--border` outline and square corners, and the layout reserves a 64px top zone and a fluid side margin (12–48px) so it never sits under the close control.
+- **Close control:** a 44px square button at the top-right using `--card`, `--border` and `--foreground`, with the brand color on hover and a visible focus ring.
+- **Motion:** opening fades the overlay, image and close control in 220ms with a subtle 0.98 to 1 scale on the image. Closing fades them out in 200ms. With `prefers-reduced-motion` the overlay opens and closes immediately.
+- **Closing:** the close button, Escape and a click outside the image close it; clicking the image does not.
+
 #### Interaction and Accessibility
 
 - Hover effects must not alter the card's content structure or cause layout shifts.
@@ -515,7 +528,9 @@ The navigation bar is a fixed application shell that remains available while scr
 - Composition: brand logo on the left, the five section links centered, theme selector and responsive menu control on the right.
 - Section links are numbered with CSS counters (`01`–`05`). The active section is marked with `*` and receives the active background treatment. Only one link is active at a time.
 - The theme selector reflects the current theme state and keeps a visible focus indicator.
-- Below 861px the section links collapse into a dropdown menu with an almost opaque surface, a subtle border and a soft shadow. Escape and outside clicks close it. It is a disclosure, not a modal, and has no focus trap.
+- At 933px and below the section links collapse into a dropdown menu with an almost opaque surface, a subtle border and a soft shadow. Escape and outside clicks close it. It is a disclosure, not a modal, and has no focus trap.
+- The bar and the dropdown share the same near-square corners (2px outer radius, 1px for the inner CRT layer) and add no new borders or outlines. The theme and menu buttons keep their own radii.
+- A subtle, static CRT layer sits between the surface and the content of both the bar and the dropdown: a faint brand glow at the top edge, 1px scanlines every 3px (`--foreground` at 5%), a barely visible vertical phosphor texture (`--brand` at 2.5%) and a soft inset brand glow. It uses only existing tokens, never receives pointer events, has no animation or filter, and works in Frappé and Latte.
 - A floating back-to-top control appears after scrolling down, is hidden and inert at the top, and returns to the beginning of the page.
 - Transitions are suppressed when `prefers-reduced-motion` is enabled.
 
@@ -539,7 +554,8 @@ The Hero follows the approved `hero_v3` composition and is implemented as a sect
 - Two columns with a `1.5fr / 1fr` ratio and a 48px gap. The gap becomes 32px below 1100px and the layout becomes one column below 1024px with a 44px gap. In one column, the terminal is capped at 640px.
 - The badge is BA1 with a Hero-specific 14px size, `3px 10px` padding and mixed foreground/secondary ink. The shared Badge component retains its documented 13px and `3px 12px` treatment.
 - The title uses the approved display sizes and weight 800 from §3, including the mobile floor. G3 uses component-scoped effect variables: its base stops reuse syntax, info and brand tokens, while the approved sky/pink stops remain local to the Hero and are not promoted to global palette tokens.
-- Statistics use the Blueprint Markers line and Phosphor Shimmer with existing success, foreground and site-background tokens.
+- Statistics use the Blueprint Markers line and Phosphor Shimmer with existing success, foreground and site-background tokens. The three statistics are `+4 Años de Experiencia`, `+10 Proyectos Completados` and an infinity icon with `Cafés Consumidos`.
+- The action row holds `Ver proyectos` (primary, to the Projects section), `Contáctame` (secondary, to Contact) and `Descargar CV` (highlight), which opens the CV PDF (`PROFILE.links.cv`) in a new tab.
 
 #### Roles module
 
@@ -599,7 +615,7 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 - The avatar uses a 104px frame and a 96px circular crop, lowered 8px. A brand-tinted hairline, a thin outer ring and a restrained teal halo integrate it with the card; the status LED turns success on hover.
 - The name uses the accent-strong Teal at 22px/800. Roles use 12px type with `|` separators and the audited `--pc-muted-ink`.
 - Three compact detail cells for location, modality and availability use uppercase micro-labels and short values on muted surfaces with hairline borders. Labels use `--pc-muted-ink`; values use the accent-strong ink. Hover keeps the brand border, glow and corner indicators but no longer changes the background tint.
-- The `[servicios]` labels use `--pc-info-ink`; the three entries present `▸` markers, 12px/600 titles and 11.5px descriptions in `--pc-muted-ink`, limited to two lines.
+- The `[servicios]` labels use `--pc-info-ink`; the three entries (Desarrollo web, Automatización y RPA and Soporte TI) present `▸` markers, 12px/600 titles and 11.5px descriptions in `--pc-muted-ink`. Descriptions are shown in full, with no line limit, so the card grows with its content.
 - The `[busco]` block uses specialty tags with `--pc-accent-ink` and opportunity tags with `--pc-warning-ink`. Hover keeps the brand/warning border and glow but not the background tint.
 - GitHub and LinkedIn use the Projects GitHub ghost treatment: `--pc-ghost-bg`, square corners, 12px/500 type, 15px icons, brand hover fill with inverse ink, brand-ink icon and the B1 corner indicators. Email remains the primary action.
 - Card actions retain B1/B2/B3/B4 with compact card geometry.
@@ -608,12 +624,13 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 
 #### Profile Statistics
 
-- A transparent, full-width powerline bar with four segments and clipped chevron edges.
-- Each statistic declares a semantic tone. `brand` uses the teal brand token, `highlight` uses the orange syntax accent from the approved reference, `success` uses the success token and `warning` uses the warning token.
-- Labels use 12px/600 uppercase type; values use 1.3em/800 with tabular numerals.
+- A transparent, full-width powerline bar of chevron segments. The first chevron of each row has a flat left edge; the following ones have a notched left edge that nests into the previous point (10px point, -9px overlap).
+- The current statistics are `+4 Años de experiencia` (highlight), `+10 Proyectos` (warning) and `3 Áreas tecnológicas` (success). Each statistic declares a semantic tone. `brand` uses the teal brand token, `highlight` uses the orange syntax accent from the approved reference, `success` uses the success token and `warning` uses the warning token.
+- Each segment has two zones: a left-aligned label that wraps naturally and a numeric indicator centered in the visible area (excluding the chevron point). The indicator takes 25% of the segment in the three-column layout and 30% in the two-column layout, and grows to its content instead of compressing.
+- Labels use 12px/600 uppercase type and never go below 12px; values use 1.3em/800 with tabular numerals. Segments in the same row share the height of the tallest label, and shorter labels are centered.
 - Segment text uses the local Crust ink over the bright accents. Latte uses a darker local derivation so small labels keep at least 4.5:1 contrast.
-- At a container width of 640px or less, the bar becomes a 2×2 grid with unclipped segments.
-- Counters animate for 1200ms with cubic ease-out when the bar reaches 40% visibility. They reset after the bar fully leaves the viewport and replay on re-entry once it reaches 40% visibility again. Reduced motion shows the final values immediately.
+- From 481px of container width the three segments share one row in equal columns. At 480px or less the bar uses two columns: the odd last segment spans the full second row, and a fourth statistic would take the second column. Label tracking and padding tighten at 420px and again at 320px.
+- Counters animate for 1200ms with cubic ease-out when the bar reaches 40% visibility; a leading prefix such as `+` is kept while the number animates. They reset after the bar fully leaves the viewport and replay on re-entry once it reaches 40% visibility again. Reduced motion shows the final values immediately.
 
 #### Experience Timeline
 
@@ -633,9 +650,9 @@ The Profile section is the second section of the landing page. It keeps the `[ P
 #### Responsive reference
 
 - 1440/1280: two columns; the card is 440px wide inside the 467px left column.
-- 1200/1100/1024: the card follows the left column width; at 1024 the statistics use the 2×2 grid and the card actions wrap to two rows.
+- 1200/1100/1024: the card follows the left column width; at 1024 the card actions wrap to two rows and the statistics keep a single row of three segments.
 - 900/768: single column; the card remains 440px and the right column follows below.
-- 390/340/320: the card fills the available width, actions wrap, statistics use the 2×2 grid, periods are hidden and role labels compress.
+- 390/340/320: the card fills the available width, actions wrap, statistics use two columns with the third spanning the full row, periods are hidden and role labels compress.
 
 #### Accessibility
 
@@ -651,14 +668,14 @@ The Projects section is the third section of the landing page. It is implemented
 
 #### Composition
 
-- `[ PROYECTOS ]` divider, `Proyectos` heading and a short intro, with the same section shell as the other sections: 1280px container, approved fluid horizontal padding and bottom spacing.
+- `[ PROYECTOS ]` divider, the heading `De la práctica a la solución` and the intro `Un vistazo a las soluciones que he desarrollado y los desafíos que he enfrentado.`, with the same section shell as the other sections: 1280px container, approved fluid horizontal padding and bottom spacing.
 - The divider tag uses 12px/600 and the syntax-number accent. The heading uses the 28–32px/600 fluid scale with its local sky gradient, and the intro uses a fluid 15–16px scale with a 1.7 line height.
-- Cards are arranged in a centered grid: three columns above 1200px with a 40px gap, two columns from 768px to 1199px with a 36px gap, and one column below 768px with a 32px gap. Cards are capped at 480px in the two- and one-column layouts.
+- Cards are arranged in a grid: three columns above 1200px with a 40px gap, two centered columns from 768px to 1199px with a 36px gap, and one centered column below 768px with a 32px gap. Cards are capped at 480px in the two- and one-column layouts. In the three-column layout an incomplete last row is left-aligned.
 
 #### Cards and content
 
 - Every card uses the approved BIOS/Vim frame, terminal statusline header, CRT preview area, dark category badge and, when featured, the star badge, plus the centered title, `[info]` description, numbered technologies and GitHub/Demo actions. Standard cards keep the same structure without the star.
-- Titles use 22px/800 in the foreground color, are centered and reserve two lines to keep cards aligned. Symmetric `❯` and `❮` marks are revealed from the edges on card hover.
+- Titles use 20px/700 (18px on mobile) in the foreground color, are centered and reserve two lines to keep cards aligned; longer titles wrap to more lines. Symmetric `❯` and `❮` marks are revealed from the edges on card hover.
 - Descriptions use 12px with a 1.65 line height inside the muted terminal container; the area reserves space for about three lines. The `[info]` label sits in a compact dark chip inspired by Contact's `NORMAL`, and the description continues inline after it.
 - Technologies are rendered as a zero-based numbered inline list (`0:react`) at 12px, wrapping with 8px/10px gaps. Hovering a technology or the whole card inverts the strip using the brand accent.
 - Actions keep compact square corners and 12px/500 type: GitHub uses the ghost treatment and Demo the primary treatment, with B1 corner indicators, B2 glow, B3 press displacement and B4 icon movement. Unavailable links render a disabled, non-functional action with the same geometry.
@@ -667,7 +684,7 @@ The Projects section is the third section of the landing page. It is implemented
 #### Container queries and themes
 
 - Cards adapt to their own width: at 340px or less, padding, title size, description padding, technology spacing and type, and action padding are reduced; at 300px or less the middle window control is hidden.
-- Project images are optional. When absent, the CRT area keeps its approved surface, scanline and vignette treatment.
+- Project images are optional. When absent, the CRT area keeps its approved surface, scanline and vignette treatment. When present, the cover fills the 16:10 area with `object-fit: cover` and opens in the Image Lightbox described under Project Cards.
 - Frappé and Latte share the same structure and the same dark Crust CRT and bezel. Latte mixes the statusline and selection toward existing foreground tokens, reduces glow intensity and gives the `[info]` chip a dark foreground surface with light ink.
 
 #### Accessibility
@@ -675,6 +692,7 @@ The Projects section is the third section of the landing page. It is implemented
 - Each card is an `article` labelled by its project title.
 - The technology list is labelled "Tecnologías"; the window controls, the LED and both title marks are decorative and hidden from assistive technology.
 - Featured cards expose "Proyecto destacado". Links open in a new tab with explicit accessible names, and unavailable actions are disabled buttons.
+- The image trigger is a native button named "Ampliar imagen de {title}"; the Lightbox is a modal dialog named "Imagen ampliada: {title}" with a close button named "Cerrar imagen ampliada".
 - Focus-visible outlines are preserved, and reduced motion disables card transitions and icon movement.
 
 ### Skills
@@ -683,16 +701,16 @@ The Skills section is the fourth section of the landing page. It follows the app
 
 #### Hierarchy
 
-- Nine categories and 33 technologies. The hierarchy is strictly Category → Technologies: technologies never appear outside their category.
+- Eight categories and 52 technologies. The hierarchy is strictly Category → Technologies: technologies never appear outside their category.
 - Each category is one focusable terminal row with a `>` prompt, a leading `/` in the syntax-number accent, a two-digit index, the category name, the active block cursor, the technology counter and the pills it groups.
-- Display order follows the catalog: Backend, Frontend, Bases de datos, APIs e integración, Automatización RPA, Pruebas y automatización, Análisis de datos, Herramientas de desarrollo and Soporte TI.
+- Display order follows the catalog: Desarrollo Web y Fullstack, Python y Automatización, APIs e Integración, Bases de Datos y SQL, Herramientas, Entornos y DevOps, Soporte IT, Análisis de datos and Herramientas de IA. The section heading is `Mi stack tecnológico`.
 - Rows use 12px vertical padding and a dashed bottom border, with a 5% category tint on hover and while active.
 - A 3px `--ring` rail sits at `left: -10px` on hover, focus and the active row. It is absolutely positioned and does not affect layout.
 - The section keeps its original transparent background. It adds no section-level card, CRT treatment, vignette, scanline overlay, frame or wrapper.
 
 #### Category accents
 
-- Each category declares one existing semantic accent token: syntax-keyword, brand, syntax-number, info, success, syntax-function, warning, highlight or destructive.
+- Each category declares one existing semantic accent token; in catalog order they are syntax-keyword, success, info, syntax-number, highlight, destructive, warning and brand.
 - The accent is exposed per row as `--cat` and remains decorative: the pill surface tint, border, hover glow, fallback icon ink and the row hover/active tint.
 - The leading `/` is not category-colored; it uses the existing `--syntax-number` token.
 - Category names use `var(--foreground)` in both themes. The prompt, index, counter and its brackets keep the shared terminal ink derived from the success and muted-foreground tokens. The active prompt uses `--ring`.
@@ -701,10 +719,10 @@ The Skills section is the fourth section of the landing page. It follows the app
 
 - Divider tag: 12px/600 with the syntax-number accent.
 - Section heading: 28–32px/600 with the approved local sky gradient.
-- Intro: fluid 14–15px with a 1.7 line height. It occupies 100% of the content width with no reading-width cap and wraps naturally.
+- The section has no intro paragraph: the list follows the heading directly.
 - Prompt: 12.5px/700. Leading slash: 12px/700 in the syntax-number accent.
 - Index and counter: 12px and 12.5px with tabular numerals.
-- Category name: 15.5px/700.
+- Category name: 14px/600.
 - Pills: 0.72rem/500 in the foreground color.
 - Statusline: 10px, with a 9px mode chip and keyboard hint.
 
@@ -720,12 +738,11 @@ The Skills section is the fourth section of the landing page. It follows the app
 - Centered 1280px container with the approved fluid horizontal padding and bottom spacing.
 - Desktop grid: `minmax(220px, 330px)` for the category label and a flexible pill column, with a 40px column gap and an 18px row gap.
 - Pills wrap with a 6px horizontal gap and a 10px vertical gap.
-- The intro is separated from the category list by 38px.
 - The statusline sits 14px below the rows and has a 30px minimum height. It uses the card/site-background mix and a top border as its only local surface.
 
 #### Statusline and keyboard navigation
 
-- The statusline mirrors the active category: `NORMAL` mode, active index (`01/09`), active name, technology count and a blinking block cursor.
+- The statusline mirrors the active category: `NORMAL` mode, active index (`01/08`), active name, technology count and a blinking block cursor.
 - It updates on pointer hover, row focus and keyboard navigation. The keyboard hint (`j/k · ↑/↓`) is hidden at 480px and below so the active name keeps its space.
 - Rows are focusable `role="group"` elements labelled by their category heading. `j`/`k`, Arrow Up/Down, Home and End move focus between categories without scrolling the page.
 - The statusline is `aria-hidden` because it duplicates information already exposed by the focused row and its labelled list.
@@ -765,13 +782,13 @@ The Contact section uses the approved VIM composition: a profile panel on the le
 - Square 48px social buttons with tooltips; 44px when stacked.
 - Full-width CV footer whose hover reveals the typed command `$ ./descargar_cv.sh`.
 
-The profile email and CV links remain pending until a real address and file are provided.
+The Email button opens a `mailto:` link with the address in `PROFILE.links.email`, and the CV footer opens the CV PDF (`PROFILE.links.cv`) in a new tab. GitHub and LinkedIn also open in a new tab.
 
 #### Form
 
 - Five fields with outlined floating labels: Nombre y Apellido, Email, Asunto, Tipo de consulta and Mensaje.
 - Two-column field rows on desktop and one column below 900px.
-- The topic selector is a custom listbox with arrow, Home/End, Enter/Space, Escape and Tab behavior.
+- The topic selector is a custom listbox with arrow, Home/End, Enter/Space, Escape and Tab behavior. Its options are Consulta General, Cotización, Soporte Técnico, Desarrollo Web and Automatizaciones.
 - Errors render below their field with the approved alert-circle icon and destructive styling. Field validation never uses AL1.
 - A reserved alert area of at least 64px sits between Mensaje and the submit button. It grows for multiline alerts on narrow widths instead of clipping.
 - The submit button follows B1–B4 and the CRT identity, and shows a disabled state while the form is submitting.
@@ -787,9 +804,9 @@ The profile email and CV links remain pending until a real address and file are 
 
 - Required fields; name and subject at least 4 characters; message at least 6; valid email; a selected topic.
 - An invalid submit focuses the first invalid field and does not show an alert.
-- Submission is simulated: there is no backend, email service or real delivery. The form clears only after the simulated operation resolves, and the error state preserves every value.
+- In production the message is sent to Netlify Forms; in development the submission is simulated. The form clears only after the submission succeeds, and the error state preserves every value.
 - `aria-busy` is set while submitting, the submit button is disabled, and duplicate submissions are blocked.
-- The success message is a temporary simulation until a real submission service is approved.
+- A short privacy notice sits under the submit button.
 
 ### Footer
 
@@ -816,15 +833,15 @@ The Footer closes the page with the approved BIOS / System Setup composition. It
 
 - Compact native anchors, not the shared 44px `Button`: the approved BIOS matrix uses smaller rows and the solid selection hover, without B1/B2 corner, glow or CRT effects.
 - Hover uses the solid brand/brand-mix surface with inverse ink and the approved 150ms color, border and background transition.
-- Email and CV keep dashed borders and pending accessible names; no address or file is invented.
+- Email (`mailto:` with `PROFILE.links.email`) and CV (`PROFILE.links.cv`, opened in a new tab) use the same treatment as GitHub and LinkedIn.
 - Focus-visible uses the shared `--ring` outline.
 
 #### Theming and accessibility
 
 - Local `--footer-*` variables derive text-safe inks and surfaces from the existing tokens; no new palette is introduced. Theme overrides use `:global(.light)`.
 - The Footer is a `contentinfo` landmark. Decorative icons, the logo and the selection rectangle are hidden from assistive technology.
-- The action links keep visible labels and accessible names; external links open in a new tab with `noopener noreferrer`.
-- The copyright remains centered in the bottom BIOS bar in both themes.
+- The action links keep visible labels and accessible names; GitHub, LinkedIn and CV open in a new tab with `noopener noreferrer`, and Email uses `mailto:`.
+- The copyright remains centered in the bottom BIOS bar in both themes. It shows a Tabler copyright icon (inline SVG, inheriting the text color), the current year, the name and `Todos los derechos reservados`; the year is computed at runtime.
 
 ## 9. Accessibility and Interaction States
 

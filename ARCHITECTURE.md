@@ -44,6 +44,7 @@ The current source structure is:
 src/
 ├── assets/
 │   ├── profile/
+│   ├── projects/
 │   └── skills/
 ├── components/
 │   ├── layout/
@@ -66,7 +67,7 @@ src/
 
 ### Directory Responsibilities
 
-- `assets/`: Images, fonts and other static assets imported by the application. `assets/profile/` holds the Profile avatar and `assets/skills/` holds the local technology logos used by Skills.
+- `assets/`: Images, fonts and other static assets imported by the application. `assets/profile/` holds the Profile avatar, `assets/projects/` holds the project cover images (one folder per project ID) and `assets/skills/` holds the local technology logos used by Skills.
 - `components/`: Application components organized according to their purpose.
 - `components/layout/`: Structural application components; currently the navigation shell, the closing Footer and the section registry used by the navigation.
 - `components/sections/`: Page-section compositions. The Hero section lives in `sections/hero/` with its Roles module and Terminal components. The Profile section lives in `sections/profile/` with its card, summary, statistics, timeline and local terminal header. The Projects section lives in `sections/projects/` with its project card and card styles. The Skills section lives in `sections/skills/` with its technology pill component. The Contact section lives in `sections/contact/` with its profile panel, form and AL1 integration.
@@ -112,11 +113,11 @@ The Profile section is implemented and integrated into `App.tsx`. It replaces th
 `src/data/profile.ts` is the canonical source for the professional identity and Profile content:
 
 - Name, roles and avatar.
-- Profile details, services, looking-for entries and shared links.
+- Profile details, services, looking-for entries and shared links (GitHub, LinkedIn, email address and CV).
 - Professional summary.
-- Statistics with string values, stable IDs and an explicit semantic tone (`brand`, `highlight`, `success` or `warning`).
+- Statistics with string values, stable IDs and an explicit semantic tone (`brand`, `highlight`, `success` or `warning`). The current statistics are `+4`, `+10` and `3`.
 
-The file declares its own types and uses `satisfies`. The avatar is imported through Vite from the profile data; no guessed public path is used.
+The file declares its own types and uses `satisfies`. The avatar is imported through Vite from the profile data; no guessed public path is used. The CV is a static file in `public/cv/` (`vladimir_faundez_cv_2027.pdf`); `links.cv` holds its public URL, `/cv/vladimir_faundez_cv_2027.pdf`.
 
 `src/data/experience.ts` owns the experience model and the period formatter:
 
@@ -124,20 +125,20 @@ The file declares its own types and uses `satisfies`. The avatar is imported thr
 - Periods use `YYYY-MM`, records are stored newest first, and a null end date formats as `Actualidad`.
 - `formatExperiencePeriod()` produces deterministic abbreviated Spanish months without relying on locale-dependent output.
 
-Hero and Profile consume the same identity. `Hero` reads the name and `RoleModule` reads the roles from `src/data/profile.ts`; the Profile Card uses the same values. Links are centralized in the same file so Contact can reuse them later. Identity and links must not be duplicated in section components.
+Hero and Profile consume the same identity. `Hero` reads the name and `RoleModule` reads the roles from `src/data/profile.ts`; the Profile Card uses the same values. Links are centralized in the same file: Hero (CV button), the Profile Card (email), Contact (GitHub, LinkedIn, email and CV) and the Footer (all four) read them from `PROFILE.links`. Identity and links must not be duplicated in section components. The Hero statistics (`+4 Años de Experiencia`, `+10 Proyectos Completados` and the infinity `Cafés Consumidos`) are declared in `Hero.tsx` and are independent of `PROFILE.stats`.
 
 Profile components are section-local and receive typed props:
 
 - `Profile`: section composition and data distribution.
 - `ProfileCard`: identity, details, services, looking-for tags and actions. It renders the BIOS frame/panel, the shared terminal header and the ghost actions.
 - `ProfileSummary`: professional summary.
-- `ProfileStats`: semantic tone mapping and counter behavior.
+- `ProfileStats`: semantic tone mapping, counter behavior (a leading non-digit prefix such as `+` is preserved while the number animates) and the chevron markup.
 - `ExperienceTimeline`: milestone navigation and detail presentation. The job card applies the BIOS frame/bar while keeping the existing card surface.
 - `TerminalHeader`: BIOS terminal bar shared by the card and the timeline inside the section. Its surface, ink, separator and control colors come from custom properties supplied by the closest card or timeline window.
 
 The counters and timeline navigation use local component state. The counters use native `IntersectionObserver` to start and reset the animation; the timeline manages rotation, pause and direct selection. Both respect the shared `useReducedMotion()` preference. No global store or new dependency is introduced.
 
-Styling lives in `profile.module.css`, `profile-card.module.css`, `profile-stats.module.css` and `experience-timeline.module.css`. `profile-card.module.css` owns the BIOS frame, info-tinted panel, statusline variables, ghost actions and the audited local inks (`--pc-muted-ink`, `--pc-info-ink`, `--pc-accent-ink`, `--pc-warning-ink`). `terminal-header.module.css` is shared by the card and the timeline; it reads the bar fill/ink/line and control colors from custom properties supplied by the closest card/window. The Profile card and the Timeline keep their outer frame and statusline variables static; only the terminal controls keep their independent hover. `experience-timeline.module.css` gives the job card a 2px foreground frame and square corners while retaining `var(--card)` as its surface and leaving its internal CRT/panel treatment untouched. `profile.module.css` owns the section accent (`--section-accent-ink`) and the Latte title-sky mix. No global token or dependency is introduced.
+Styling lives in `profile.module.css`, `profile-card.module.css`, `profile-stats.module.css` and `experience-timeline.module.css`. `profile-card.module.css` owns the BIOS frame, info-tinted panel, statusline variables, ghost actions and the audited local inks (`--pc-muted-ink`, `--pc-info-ink`, `--pc-accent-ink`, `--pc-warning-ink`). `terminal-header.module.css` is shared by the card and the timeline; it reads the bar fill/ink/line and control colors from custom properties supplied by the closest card/window. The Profile card and the Timeline keep their outer frame and statusline variables static; only the terminal controls keep their independent hover. `experience-timeline.module.css` gives the job card a 2px foreground frame and square corners while retaining `var(--card)` as its surface and leaving its internal CRT/panel treatment untouched. `profile.module.css` owns the section accent (`--section-accent-ink`) and the Latte title-sky mix. `profile-stats.module.css` keeps the flat and notched chevron clip paths as custom properties and lays the segments out with container queries: three columns from 481px, and two columns up to 480px where an odd last segment spans the full row. The card's service descriptions are not line-clamped. No global token or dependency is introduced.
 
 ### Projects Data and Components
 
@@ -146,24 +147,34 @@ The Projects section is implemented and integrated into `App.tsx`. It preserves 
 Project data is split into two files:
 
 - `src/data/project-categories.ts` declares `PROJECT_CATEGORIES` as a typed constant array of IDs and display labels. `ProjectCategoryId` is derived from it, so adding an entry automatically extends the allowed category IDs.
-- `src/data/projects.ts` owns the `Project` model (ID, title, category, featured flag, description, technologies, a nullable image and nullable GitHub/Demo links) and the `PROJECTS` catalog declared with `satisfies Project[]`. Insertion order is display order.
+- `src/data/projects.ts` owns the `Project` model and the `PROJECTS` catalog declared with `satisfies Project[]`. Insertion order is display order. A `Project` has an `id`, `title`, `category` (`ProjectCategoryId`), `featured` flag, `description`, `technologies` (lowercase strings such as `"tailwind css"`, with no separate technology catalog), a nullable `image` (`ProjectImage`: `{ src, thumbnail?, alt }`) and `links` with nullable `github` and `demo` URLs.
 
-The current `PROJECTS` content is temporary sample material taken from the approved preview: the six entries use sample descriptions and technologies, their available links point to `example.com`, and every image is `null` because no project image assets exist yet. It must be replaced with verified project information before the portfolio is considered final.
+`PROJECTS` holds the five real projects: `mini-crm`, `sistema-reserva-restaurantes`, `sistema-produccion-transformadores`, `rpa-gestion-fun-previred` and `consulta-tributaria-sii`. They use the `web-app`, `api` and `rpa` categories, none is featured, none has a demo URL, and private projects keep `github: null`.
+
+Cover images are WebP files in `src/assets/projects/<project-id>/`, two per project with a cover:
+
+- `cover.webp`: the full-size cover, up to 1920px wide. It is the Lightbox image.
+- `cover-thumb.webp`: the card thumbnail, 960px wide.
+
+`projects.ts` imports both through Vite with the `@/assets/projects/...` alias, so Vite fingerprints and serves them, and passes the resulting URLs as `image.src` (full-size) and `image.thumbnail` (card) with a descriptive `alt`. `thumbnail` is optional in `ProjectImage`: when it is absent, the card falls back to `src`. The covers were converted from the original JPEG files and resized, which reduced the three covers from about 2.3 MB to about 279 KB, plus about 87 KB for the thumbnails; the RPA cover went from 1.8 MB to about 139 KB. Projects without a cover (`sistema-reserva-restaurantes` and `consulta-tributaria-sii`) keep `image: null`. No gallery or secondary images exist yet.
 
 Project components are section-local:
 
 - `Projects`: section composition, divider, heading, intro and card grid.
 - `ProjectCard`: BIOS/Vim frame, terminal statusline header, CRT preview (bezel, screen, media and LED), badges, body, technology list and actions. It also declares its local icon set and the category-label resolver.
+- `ImageLightbox` (`src/components/ui/`): reusable click-to-enlarge image, documented in section 6.
 
-Cards are purely presentational and keep their `project: Project` prop. No state, observer or new dependency is introduced. The project ID doubles as the terminal path slug, and the category ID is resolved to its display label at render. The grid adapts at the section level, while each card adapts through CSS container queries on its own shell.
+Cards are presentational and keep their `project: Project` prop; they hold no state of their own. The project ID doubles as the terminal path slug, and the category ID is resolved to its display label at render. The grid adapts at the section level, while each card adapts through CSS container queries on its own shell.
 
-The title is an `h3` whose text is wrapped by `titleTextWrap`. Two absolutely positioned decorative marks, `titleMarkLeft` and `titleMarkRight`, frame the text. Both render the same `❯` glyph; the right one is mirrored with `scaleX(-1)` to read as `❮`. The marks are vertically centered on the complete title block, including wrapped titles, and are revealed symmetrically on card hover.
+When `project.image` is not `null`, `ProjectCard` wraps the card `<img>` (`src={image.thumbnail ?? image.src}`, `loading="lazy"`, `object-fit: cover`) in `ImageLightbox`, passing the full-size `src` and the `alt` from the project image, so cards load the thumbnail and the Lightbox opens the full-resolution cover only when requested, the project title as `label` and the local class `zoomTrigger` (absolutely positioned over the media area, below the vignette and scanline overlays). Cards without an image render only the empty CRT surface, with no trigger or dialog.
 
-The `[info]` label is an inline element inside the description paragraph: `<span class="infoTag">[info]</span>` is followed immediately by the description text, so both share the same line when space allows. Its compact dark box reuses the Contact `NORMAL` chip through two local variables, `--pc-chip-bg` and `--pc-chip-ink`, which resolve to existing tokens in both themes. The box is pure CSS on the existing span; no markup or content change is required.
+The title is an `h3` whose text is wrapped by `titleTextWrap`. Two absolutely positioned decorative marks, `titleMarkLeft` and `titleMarkRight`, frame the text. Both render the same `❯` glyph as CSS generated content (`.titleMarkGlyph::before`), so the glyph is not part of the heading text; the right one is mirrored with `scaleX(-1)` to read as `❮`. The marks are vertically centered on the complete title block, including wrapped titles, and are revealed symmetrically on card hover.
 
-Project data, links, enabled/disabled actions and image behavior are unchanged. A `null` image renders the empty CRT surface; a provided image fills the screen with `object-fit: cover`. Unavailable GitHub or Demo links still render a disabled button with the same geometry.
+The `[info]` label is an inline element inside the description paragraph: `<span class="infoTag" aria-hidden="true"></span>` is followed immediately by the description text, so both share the same line when space allows. The `[info]` text is CSS generated content (`.infoTag::before`), so it stays out of the description text and the accessible name. Its compact dark box reuses the Contact `NORMAL` chip through two local variables, `--pc-chip-bg` and `--pc-chip-ink`, which resolve to existing tokens in both themes. The box is pure CSS on the existing span.
 
-Styling lives in `projects.module.css` and `project-card.module.css`. The card keeps its Crust constant (`--pc-crust`) local, following the existing `button.module.css` precedent, and uses `:global(.light)` for Latte overrides. The statusline, selection and `[info]` chip variables are card-local and resolve to existing tokens; no new palette or dependency is introduced. No project image directory is created until real images exist.
+Unavailable GitHub or Demo links render a disabled button with the same geometry. In the grid, the section applies three columns above 1200px, two columns from 768px to 1199px and one column below 768px (`projects.module.css`).
+
+Styling lives in `projects.module.css` and `project-card.module.css`. The card keeps its Crust constant (`--pc-crust`) local, following the existing `button.module.css` precedent, and uses `:global(.light)` for Latte overrides. The statusline, selection and `[info]` chip variables are card-local and resolve to existing tokens; no new palette or dependency is introduced. The title is 20px/700, reduced to 18px by a viewport query (`max-width: 767px`) and by the existing container query at 340px.
 
 ### Skills Data and Components
 
@@ -174,13 +185,13 @@ The Skills section is implemented and integrated into `App.tsx`. It replaces the
 - `SKILLS` is keyed by `SkillCategoryId` and declared with `satisfies Record<SkillCategoryId, SkillCategory>`. Its insertion order is the display order.
 - Each category declares its name, one semantic accent token and the technologies it owns.
 - Each technology declares its name and a `SkillIcon`: either a local logo (`light`, optional `dark`, optional `wordmark`) or a Tabler fallback identifier.
-- The catalog contains nine categories and 33 technologies; no technology is duplicated across categories.
+- The catalog contains eight categories and 52 technologies (36 with a local logo and 16 with a Tabler fallback); no technology is duplicated across categories.
 
-Technology logos are imported through Vite from `src/assets/skills/` (24 SVGL SVG files), so no guessed public paths are used. Logos with a light and a dark variant are rendered as a pair and switched by theme through CSS. The Tabler fallback paths live in `SkillPill.tsx` and are rendered inline, so no icon dependency is added.
+Technology logos are imported through Vite from `src/assets/skills/` (51 SVG files, of which 50 are imported by the catalog), so no guessed public paths are used. Logos with a light and a dark variant are rendered as a pair and switched by theme through CSS. The Tabler fallback paths live in `SkillPill.tsx` and are rendered inline, so no icon dependency is added.
 
 Skills components are section-local:
 
-- `Skills`: section composition, divider, heading, full-width intro, category rows and Vim statusline. It owns the active-category state and the keyboard navigation.
+- `Skills`: section composition, divider, heading, category rows and Vim statusline. It owns the active-category state and the keyboard navigation.
 - `SkillPill`: presentational pill that renders the local logo pair or the Tabler fallback.
 
 `Skills` uses `useState` for the active category and `useRef` for the row elements. Pointer hover and focus activate a row; `j`/`k`, Arrow Up/Down, Home and End move focus and update the statusline. The statusline is decorative (`aria-hidden`) because each row and its labelled technology list already expose the same information. No global state or dependency is introduced.
@@ -191,7 +202,7 @@ Each category row injects its accent token as the `--cat` custom property. The r
 
 The Contact section is implemented and integrated into `App.tsx`. It replaces the former generic placeholder while preserving `id="contacto"`, the `contacto-title` heading target, section ordering and the existing navigation and scrollspy behavior.
 
-Contact reuses the canonical identity and links from `src/data/profile.ts`: name, roles, avatar, GitHub and LinkedIn. No new data file is introduced for the section. The profile email and the CV file are still pending; their links remain placeholders.
+Contact reuses the canonical identity and links from `src/data/profile.ts`: name, roles, avatar, GitHub, LinkedIn, email (`mailto:`) and CV (opened in a new tab). No new data file is introduced for the section.
 
 Components are section-local:
 
@@ -203,7 +214,7 @@ Styling lives in `contact.module.css` (section, panels, profile, shared VIM vari
 The form uses React Hook Form, installed as a production dependency, with local component state only:
 
 - Five fields: nombre, email, asunto, tipo and mensaje, using the approved rules and exact messages.
-- The custom topic listbox is a `button` plus a `listbox` with roving focus, ARIA attributes and the approved keyboard behavior.
+- The custom topic listbox is a `button` plus a `listbox` with roving focus, ARIA attributes and the approved keyboard behavior. Its options are declared in `ContactForm.tsx` (`TOPICS`): Consulta General, Cotización, Soporte Técnico, Desarrollo Web and Automatizaciones, the last with the internal value `rpa`. The readable label, not the internal value, is what is submitted as `tipo`.
 - Errors render below their own field. AL1 is never used for field validation.
 - An invalid submission focuses the first invalid field.
 - No form library beyond React Hook Form is introduced.
@@ -235,13 +246,14 @@ Components are layout-local:
 
 - `Footer`: `contentinfo` composition with the BIOS bar, identity, role selector, contact action matrix and copyright bar.
 - `RoleSelector`: the controlled role-selection animation. It uses one absolutely positioned highlight, local refs/timers and `useReducedMotion()`; the timers and resize listener are cleared on unmount.
-- `FooterAction`: a small anchor helper for the four compact contact actions.
+- `FooterAction`: a small anchor helper for the four compact contact actions. GitHub, LinkedIn and CV use its `external` option (new tab with `noopener noreferrer`); Email is a `mailto:` link. It still accepts an optional `pending` variant (dashed border and custom title and label) that no action uses today.
+- `CopyrightIcon`: inline Tabler SVG shown before the copyright year.
 
 Data and links:
 
-- Name, roles, GitHub and LinkedIn come from `src/data/profile.ts`.
+- Name, roles, GitHub, LinkedIn, email and CV come from `src/data/profile.ts`.
 - The brief description is a footer-specific condensation of `PROFILE.summary` and adds no professional claims.
-- Email and CV use the existing pending anchors; no address or file is invented.
+- The copyright year is `new Date().getFullYear()`, evaluated when the module loads; the text span uses `suppressHydrationWarning` so a prerendered year can differ from the browser's.
 
 The role selector exposes `data-footer-roles`, `data-role-highlight`, `data-role-list`, `data-role-item`, `data-active` and `data-igniting` as styling/preview hooks. A single rectangle slides every 3s with a 240ms transform and a 460ms brightness-only ignition after arrival. The active text uses the inverse ink. There is no role hover, and reduced motion stops the cycle and transitions.
 
@@ -283,7 +295,7 @@ Current configuration:
 - Base color: `neutral` (configuration default, not the official project palette).
 - Component directory: `src/components/ui/`.
 
-`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `alert`, `badge`, `Spinner` and `Spin`. The Hero uses `ButtonLink`, `Badge` and `Spinner`; `Spin` remains the Navbar theme selector.
+`src/components/ui/` currently contains project-owned components built with the approved design system: `button`, `button-link`, `alert`, `badge`, `Spinner`, `Spin` and `image-lightbox`. The Hero uses `ButtonLink`, `Badge` and `Spinner`; `Spin` remains the Navbar theme selector.
 
 No ShadCN component has been generated yet. ShadCN remains the configured foundation for components added later.
 
@@ -340,6 +352,34 @@ Behavior:
 - Reduced motion is handled in the CSS module: entrance, exit and the loading rotation are disabled, while timers and manual closing keep working.
 - The component is integrated into the Contact section: `ContactForm` renders one alert in the reserved area and passes `dismissible={false}` for the loading state.
 
+### Image Lightbox
+
+`ImageLightbox` is implemented in `src/components/ui/image-lightbox.tsx` and `image-lightbox.module.css`. It adds no dependency: the zoom and close icons are inline Tabler SVGs declared in the component. It is currently used only by `ProjectCard`.
+
+Props:
+
+| Prop | Type | Behavior |
+|---|---|---|
+| `src` | `string` | Image shown in the overlay. |
+| `alt` | `string` | Alternative text of the enlarged image. |
+| `label` | `string` | Subject (the project title) used in the accessible names. |
+| `children` | `ReactNode` | The thumbnail rendered inside the trigger. |
+| `triggerClassName` | `string` | Optional class used by the host to position the trigger. |
+
+Structure and behavior:
+
+- The thumbnail is wrapped in a native `<button>` (`aria-haspopup="dialog"`, `aria-label="Ampliar imagen de {label}"`) that also renders the zoom hint, so it is keyboard operable with Enter and Space.
+- The overlay is a native modal `<dialog>` (`aria-label="Imagen ampliada: {label}"`) opened with `showModal()`. The browser provides the top layer, makes the rest of the page inert and keeps Tab inside the dialog. It is always rendered, and the enlarged `<img>` is mounted only while open.
+- Two states drive it: `open` (native dialog open) and `visible` (transition state, exposed as `data-visible`). After `showModal()` the component flushes the hidden styles and then sets `visible`, so the CSS transition runs.
+- The close button (`aria-label="Cerrar imagen ampliada"`) is the first and only focusable element, so it receives focus when the dialog opens. When the native `close` event fires, the component resets its state and explicitly returns focus to the trigger.
+- The close button, Escape and a click on the empty overlay all go through a single `requestClose()`. Escape is intercepted through `onCancel` with `preventDefault()`. The overlay click is detected with `event.target === event.currentTarget`; clicks on the image or the close button do not close it.
+- `requestClose()` is ignored while a close is in progress. Otherwise it sets `visible` to false and calls `dialog.close()` only after the `transitionend` of the dialog `background-color` (200ms), with a 320ms timer as a fallback. If `prefers-reduced-motion: reduce` matches when closing, it closes immediately.
+- While open, `<html>` gets `overflow: hidden` plus a right padding equal to the scrollbar width, and both values are restored on close or unmount. The lock stays active during the closing animation.
+- The CSS module drives the transitions: the overlay background fades in over 220ms and out over 200ms, and the image (also scaled from 0.98) and the close control fade with the same timings. Under `prefers-reduced-motion: reduce` the transitions are disabled.
+- Visual rules are in `DESIGN.md`. The overlay color is the Crust value as a local constant, following the existing local-constant precedent.
+
+Verification status: the ImageLightbox behavior was checked in headless Chromium, including opening, the three closing paths, rapid repeated interactions, focus return, scroll lock, reduced motion, both themes and widths from 320px to 1440px. The interaction tests used temporary test images; the three real project cover images were subsequently verified in the Lightbox. It has not been verified in other browsers or on real touch devices.
+
 ## 7. State Management
 
 Use React's built-in state management capabilities by default.
@@ -384,9 +424,10 @@ Navigation between the five sections uses native anchor links. No client-side ro
 
 - Sections expose stable IDs and a `scroll-margin-top` that compensates the fixed header.
 - A skip link to `#contenido` is the first focusable element in the document.
-- The header is fixed and collapses the section links into a disclosure menu below 861px.
+- The header is fixed and collapses the section links into a disclosure menu at 933px and below (`MOBILE_QUERY` in `Navbar.tsx`).
 - A back-to-top control returns to the top of the page and is hidden and inert while it is not needed.
 - Anchor clicks keep native browser behavior, including hash updates and history entries.
+- The navbar surface is CSS-only. `navbar.module.css` declares the CRT layers as `--navbar-crt` and `--navbar-crt-glow` on `.navbar`; `.navbar::before` and, at 933px and below, the dropdown's `.nav::before` render them at `z-index: -1` inside their own stacking context (the header and the dropdown) with `pointer-events: none`. Both surfaces use a 2px border radius. `Navbar.tsx` is not involved.
 
 ### Scrollspy
 
@@ -407,11 +448,11 @@ The active section is detected with the native `IntersectionObserver` API.
 - After selecting a section from the menu, focus moves to the destination heading (`${id}-title`) in the next animation frame, without altering the scroll position.
 - Section headings receive `tabIndex={-1}` so they can be focused programmatically without entering the tab order.
 
-### Known Limitation
+### Direct Fragment Navigation
 
-Direct navigation to a URL with a fragment, such as `/#proyectos`, does not scroll to the section when the SPA loads, because the target does not exist yet when the browser processes the fragment.
+Opening or refreshing a URL with a fragment, such as `/#proyectos`, scrolls to the section. The section exists in the prerendered HTML, so the browser's native fragment navigation performs the scroll; no application code is involved (`Navbar.tsx` only reads the hash to mark the active link). The scroll can begin after the page has finished loading, and it is animated by the existing `scroll-behavior: smooth` rule (`navbar.module.css`). The final position respects the section's `scroll-margin-top` (96px plus the safe-area inset).
 
-This behavior is recorded as a pending improvement in `docs/roadmap.md` and does not affect the approved navigation behavior.
+This was verified on the local production build and on the published site, in Chrome only (headless), at 1440px and 390px, with normal and throttled network, for direct navigation, refresh and a new tab, and `/#proyectos` reached the correct position in every case. Safari and Firefox were not tested, and other fragments were not tested individually.
 
 ## 10. Code Quality and Maintainability
 
@@ -448,6 +489,20 @@ pnpm build
 Run the relevant checks after implementation changes and report their results.
 
 Do not claim that a command or verification was completed unless it was actually executed.
+
+### Caching and Publication Metadata
+
+**Caching.** `public/_headers` is copied to the publish directory by Vite and read by Netlify. It declares a single rule: `/assets/*` with `Cache-Control: public, max-age=31536000, immutable`. Vite writes a content hash in every file name under `/assets/`, so a changed file always gets a new URL and can be cached for one year. HTML documents, the CV PDF, favicons, `robots.txt`, the sitemap and the other files in `public/` are not fingerprinted and keep Netlify's default revalidation. The rule's real effect can only be verified on a deployed site.
+
+**Metadata.** `index.html` is the source of the document metadata:
+
+- Title and meta description: `Vladimir Faundez | Soporte IT, Desarrollador Fullstack y RPA` and a Spanish summary based on the Hero and Profile content (more than 4 years of experience; web development, IT support and process automation).
+- `og:title`, `og:description`, `twitter:title` and `twitter:description` repeat those same texts. `og:image` and `twitter:image` use `https://vfh-portfolio.netlify.app/og-image.png` (1200×630).
+- The canonical URL and `og:url` are `https://vfh-portfolio.netlify.app/`.
+
+**Structured data.** A JSON-LD `@graph` declares `WebSite`, `ProfilePage` and `Person`, linked by `@id` (`#website`, `#webpage`, `#person`). `ProfilePage.name` and the descriptions reuse the title and meta description. `Person.address` is a `PostalAddress` (`addressLocality: "Santiago"`, `addressCountry: "CL"`) and `Person.image` is an `ImageObject` (512×512) that points to the fingerprinted avatar, `https://vfh-portfolio.netlify.app/assets/avatar_vfh_1-CS_-xi3u.webp`. That URL contains the file hash, so it must be updated in `index.html` if the avatar file changes. No ratings, dates, credentials or organizations are declared.
+
+When the title, description or Hero wording changes, update `index.html` (including the JSON-LD) so the metadata stays consistent.
 
 ## 12. Architecture Decision Ownership
 

@@ -193,7 +193,7 @@ The five official sections must remain in their approved order.
 
 Implement the approved designs in the React application.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented and documented. The contact submission is simulated; the real service and the final contact links remain pending.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented and documented. The contact email and CV links are final; the contact form submits to Netlify Forms in production, and its dashboard setup and first real delivery remain to be verified.
 
 Completed work:
 
@@ -226,7 +226,7 @@ Completed work:
 - Centralize the category and technology catalog and the local SVGL logo assets in the data layer.
 - Validate the Skills section at desktop, intermediate and mobile widths in both themes.
 - Document the definitive Skills implementation.
-- Finalize the approved Skills Status Vim refinement: full-width intro, compact 12px rows, leading syntax-number slash, 3px active rail, block cursor, Vim statusline and j/k, arrow, Home/End navigation.
+- Finalize the approved Skills Status Vim refinement: compact 12px rows, leading syntax-number slash, 3px active rail, block cursor, Vim statusline and j/k, arrow, Home/End navigation.
 - Close the Skills section after final user approval.
 - Implement the Projects section with its responsive card grid and project cards.
 - Centralize the project categories and project records in the data layer.
@@ -234,6 +234,19 @@ Completed work:
 - Document the definitive Projects implementation.
 - Redesign `ProjectCard` with the approved BIOS/Vim language: square frame, terminal statusline header, centered title marks, dark category badge, CRT treatment and Footer-style actions.
 - Wrap the `[info]` label in a compact dark chip inside the description paragraph, reusing the Contact `NORMAL` chip tokens.
+- Replace the sample projects with the five real projects and update the Projects heading and intro (`De la práctica a la solución`).
+- Organize project cover images under `src/assets/projects/<project-id>/` and import them through Vite.
+- Adjust the project card title typography (20px/700 on desktop, 18px on mobile).
+- Implement the reusable `ImageLightbox` (native modal dialog with open/close transitions, Escape, outside-click and close-button closing, focus return, scroll lock and reduced-motion support) and integrate it with the project cards that have a cover image.
+- Validate the completed Projects section with `pnpm typecheck`, `pnpm build`, both themes, responsive widths and reduced motion.
+- Document the final Projects implementation, project data and Image Lightbox.
+- Update the Skills catalog to eight categories and 52 technologies and remove the section intro paragraph.
+- Finalize the Hero content: statistics, description and the CV button.
+- Update the Profile content: the professional summary, the experience timeline with its three positions, the services and `administrativo` looking-for tag, and the three statistics with their responsive chevron layout (three columns, or two with the last spanning the row).
+- Integrate the real email (`mailto:`) and the CV PDF (`public/cv/`, opened in a new tab) in the Hero, Profile Card, Contact and Footer, centralized in `PROFILE.links`.
+- Replace the simulated contact submission with Netlify Forms in production (`src/lib/contact.ts` and the `public/__forms.html` blueprint), with a custom notification subject; rename the RPA topic option to `Automatizaciones`.
+- Update the Footer description and compute the copyright year at runtime with an inline Tabler copyright icon.
+- Add the static CRT layer to the Navbar and its responsive dropdown and set both to a 2px corner radius.
 - Implement the Contact section with its profile panel, social links, CV footer and five-field form.
 - Install React Hook Form and implement the approved validation rules with per-field error presentation.
 - Implement the custom topic listbox with keyboard and ARIA behavior.
@@ -246,13 +259,18 @@ Completed work:
 - Respect `prefers-reduced-motion` in the Footer role cycle and keep the compact action hover faithful to the approved preview.
 - Validate the Footer with `pnpm typecheck`, `pnpm build` and static integration checks.
 - Document the definitive Footer implementation.
+- Optimize the project covers: convert them to WebP (`cover.webp` up to 1920px for the Lightbox and `cover-thumb.webp` at 960px for the cards), add the optional `thumbnail` field to `ProjectImage` and remove the original JPEG files. The three covers went from about 2.3 MB to about 279 KB, with about 87 KB of thumbnails loaded by the cards.
+- Add `public/_headers` with an immutable one-year `Cache-Control` for the fingerprinted `/assets/*` files only; HTML and the other non-fingerprinted files keep their default revalidation.
+- Shorten the document title and update the meta description, Open Graph and Twitter metadata to match the current Hero and Profile content.
+- Update the JSON-LD: `PostalAddress` for Santiago, Chile, the avatar `ImageObject` and the new title and description, keeping the `@id` relationships.
+- Move the project card `❯` marks and the `[info]` label to CSS generated content, hidden from the accessible text, without visual changes.
+- Verify direct fragment navigation (`/#proyectos`) on the local production build and the published site: it scrolls to the section (smooth scroll, which can begin after the page loads) in direct navigation, refresh and a new tab. Verified in Chrome only.
 
 Remaining work:
 
 - Build shared interface components when justified.
 - Integrate the remaining approved interface iconography.
-- Replace the simulated contact submission with the approved real service.
-- Provide the final contact email address and CV file.
+- Configure form detection and the notification recipient in the Netlify dashboard, and verify the first real contact delivery after deployment.
 - Maintain consistency with the documented architecture and design system.
 - Verify the button click effect under real `prefers-reduced-motion` emulation.
 - Perform a reliable real-time visual review of the button click effect animation.
@@ -294,9 +312,10 @@ Main activities:
 - Run TypeScript validation and production builds.
 - Check for runtime errors and broken interactions.
 - Review links, contact options and CV access.
-- Evaluate loading performance and asset optimization.
-- Check metadata, document language and basic SEO requirements.
-- Verify the final experience in the supported browsers and screen sizes.
+- Evaluate loading performance. The project covers are already optimized and fingerprinted assets have a long cache policy; remaining items include evaluating a font preload and the main-thread rendering cost (style recalculation and layout on a large DOM with continuous CSS animations), which would need design-neutral changes.
+- Check metadata, document language and basic SEO requirements. The title, meta description, Open Graph/Twitter metadata and JSON-LD are updated; still pending are verifying indexing in Search Console, the `❯` mark in the Profile card heading (it still renders as real text) and any `theme-color`, web manifest or PDF metadata, which have not been approved.
+- Verify the long-cache headers on the deployed site.
+- Verify the final experience in the supported browsers and screen sizes, including direct fragment navigation (`/#proyectos`) in Safari and Firefox, which were not tested.
 - Resolve outstanding issues and obtain final user approval.
 
 Deployment and publication details will be defined when release preparation is reached.
@@ -305,23 +324,13 @@ Deployment and publication details will be defined when release preparation is r
 
 The following items have been identified but are not resolved or approved for implementation. The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented; these items are content, contrast or product decisions that remain open.
 
-### Direct URL hash loading
-
-Opening a URL with a fragment, such as `/#proyectos` or `/#contacto`, does not scroll to the corresponding section when the SPA loads, because the section does not exist yet when the browser processes the fragment.
-
-This behavior does not affect the approved navigation implementation and does not invalidate it.
-
 ### Hero content and links
 
-The Hero preserves the content from the approved visual reference. The following items still require user confirmation before the page can be considered content-complete:
-
-- `+4 Años de Experiencia`, `+15 Proyectos Completados` and `Cafés Consumidos`.
-- The professional description.
-- The final destination of `Descargar CV`, which currently uses a placeholder link.
+The Hero content was finalized in commit `42bd4f5`: the statistics are `+4 Años de Experiencia`, `+10 Proyectos Completados` and `Cafés Consumidos` (infinity), and `Descargar CV` opens `/cv/vladimir_faundez_cv_2027.pdf` in a new tab. The statistics are declared in `Hero.tsx` and are not shared with `PROFILE.stats`, so any future change to the project or experience figures must be applied in both places.
 
 ### Projects content and links
 
-The six projects in `src/data/projects.ts` are temporary sample content from the approved preview. Their descriptions, technologies, `example.com` links and the missing project images must be replaced with verified project information before the portfolio is considered final.
+The five projects in `src/data/projects.ts` are real content. Two of them, `sistema-reserva-restaurantes` and `consulta-tributaria-sii`, still have no cover image and render the empty CRT surface; their covers remain pending. The three existing covers are optimized WebP files (full-size cover for the Lightbox and a smaller thumbnail for the card). A future gallery with several images per project is anticipated but not implemented.
 
 ### Hero Latte contrast
 
@@ -335,15 +344,11 @@ The Footer keeps the approved Latte selection mix for the active role and the so
 
 The approved Hero does not include a pause control for the roles rotation. Rotation stops only under reduced motion. Adding a visible pause affordance remains a pending product decision.
 
-### Contact submission simulation
+### Contact delivery verification
 
-The Contact form validates and displays the AL1 loading, error and success states, but submission is simulated in `src/lib/contact.ts` (a 1.6s delay with no network request). No backend, endpoint or email service is configured, and the success state does not represent a real delivery. A real mechanism must be selected and approved, then the simulated function replaced.
+In production the Contact form posts to Netlify Forms (`src/lib/contact.ts`, with the `public/__forms.html` blueprint); in development the submission is simulated with a 1.6s delay. Form detection and the notification recipient are configured in the Netlify dashboard, not in the repository, so real delivery cannot be confirmed locally. It must be verified with the first real submission after deployment.
 
 In development, `?contact-error=1` exercises the error state; the switch is disabled in production and has no interface control.
-
-### Contact email and CV links
-
-The profile email still uses a placeholder address and the CV link has no file. Both remain pending until the final address and document are provided.
 
 The former Chip hover discrepancy no longer applies: the `Chip` component was removed because it had no remaining usage or planned purpose.
 
@@ -365,8 +370,8 @@ The user has final authority over priorities, scope and completion decisions.
 
 The project has completed its initial technical foundation, product definition, official color system and documentation stages.
 
-The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Skills is approved and closed after its final Status Vim refinement. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip. The Profile card and Timeline job card use the approved BIOS adaptations and the audited contrast corrections. The contact submission is simulated and the final email address and CV file are still pending. Responsive/accessibility validation and release preparation remain ahead.
+The Navbar, Hero, Profile, Projects, Skills, Contact and Footer are implemented, validated and documented. Skills is approved and closed after its final Status Vim refinement. Projects uses the approved BIOS/Vim card design, including the compact dark `[info]` chip, shows five real projects and opens cover images in the reusable `ImageLightbox`; two projects still lack a cover image. The Profile card and Timeline job card use the approved BIOS adaptations and the audited contrast corrections. The Navbar uses a static CRT surface, and the Hero, Contact and Footer use the final email and CV links. The contact form submits to Netlify Forms in production; its dashboard setup and the first real delivery are still to be verified. Responsive/accessibility validation and release preparation remain ahead.
 
 The next immediate milestone is:
 
-**Review this roadmap update, then define the real contact submission service and continue with responsive and accessibility validation.**
+**Review this roadmap update, then verify the contact delivery configuration after deployment and continue with responsive and accessibility validation.**
