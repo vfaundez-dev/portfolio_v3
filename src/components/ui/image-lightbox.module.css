@@ -1,0 +1,180 @@
+/* Trigger: a reset button around the thumbnail. The host positions it. */
+.trigger {
+  display: block;
+  padding: 0;
+  color: inherit;
+  cursor: zoom-in;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+/* The thumbnail is clipped by its host, so the focus ring sits inside. */
+.trigger:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+/* Subtle "can be enlarged" hint, bottom left of the thumbnail. */
+.zoom {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--foreground);
+  background-color: color-mix(in srgb, var(--card) 78%, transparent);
+  border: 1px solid var(--border);
+  opacity: 0.72;
+  pointer-events: none;
+  transition:
+    opacity 150ms,
+    border-color 150ms;
+}
+
+.zoom svg {
+  width: 14px;
+  height: 14px;
+}
+
+.trigger:hover .zoom,
+.trigger:focus-visible .zoom {
+  border-color: var(--brand);
+  opacity: 1;
+}
+
+/* Overlay: dark in both themes (Crust-based, as other local dark surfaces).
+   The dialog fills the viewport, so a click on its own area is "outside". */
+.dialog {
+  --lightbox-top: 64px;
+  --lightbox-side: clamp(12px, 4vw, 48px);
+  --lightbox-open: 220ms;
+  --lightbox-close: 200ms;
+  --lightbox-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lightbox-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--lightbox-top) var(--lightbox-side) var(--lightbox-side);
+  overflow: hidden;
+  color: var(--foreground);
+  background-color: transparent;
+  border: 0;
+  overscroll-behavior: contain;
+  transition: background-color var(--lightbox-close) var(--lightbox-ease-in);
+}
+
+/* Revealed state, set by the component after the dialog is open. Closing
+   goes back to the base (hidden) state, which carries the fade-out timing. */
+.dialog[data-visible="true"] {
+  background-color: color-mix(in srgb, #232634 88%, transparent);
+  transition: background-color var(--lightbox-open) var(--lightbox-ease-out);
+}
+
+.dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+/* Natural size when it fits, otherwise scaled down keeping its proportions. */
+.image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity var(--lightbox-close) var(--lightbox-ease-in),
+    transform var(--lightbox-close) var(--lightbox-ease-in);
+}
+
+.dialog[data-visible="true"] .image {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--lightbox-open) var(--lightbox-ease-out),
+    transform var(--lightbox-open) var(--lightbox-ease-out);
+}
+
+.close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--foreground);
+  cursor: pointer;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  opacity: 0;
+  transition:
+    border-color 150ms,
+    color 150ms,
+    opacity var(--lightbox-close) var(--lightbox-ease-in);
+}
+
+.dialog[data-visible="true"] .close {
+  opacity: 1;
+  transition:
+    border-color 150ms,
+    color 150ms,
+    opacity var(--lightbox-open) var(--lightbox-ease-out);
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.close:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: no fade or scale, the overlay appears and goes away at once.
+   The component also closes the dialog immediately in this case. */
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog[data-visible="true"],
+  .image,
+  .dialog[data-visible="true"] .image {
+    transition: none;
+  }
+
+  .close,
+  .dialog[data-visible="true"] .close {
+    transition:
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .image {
+    transform: none;
+  }
+}

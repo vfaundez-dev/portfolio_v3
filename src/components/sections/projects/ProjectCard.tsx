@@ -1,6 +1,7 @@
 import { PROJECT_CATEGORIES } from "@/data/project-categories"
 import type { ProjectCategoryId } from "@/data/project-categories"
 import type { Project } from "@/data/projects"
+import { ImageLightbox } from "@/components/ui/image-lightbox"
 
 import styles from "./project-card.module.css"
 
@@ -217,13 +218,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <div className={styles.screen}>
               <div className={styles.media}>
                 {project.image ? (
-                  <img
-                    className={styles.shot}
+                  <ImageLightbox
                     src={project.image.src}
                     alt={project.image.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                    label={project.title}
+                    triggerClassName={styles.zoomTrigger}
+                  >
+                    <img
+                      className={styles.shot}
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </ImageLightbox>
                 ) : null}
               </div>
 

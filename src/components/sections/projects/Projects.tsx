@@ -24,13 +24,12 @@ export function Projects() {
         </div>
 
         <h2 id="proyectos-title" tabIndex={-1} className={styles.title}>
-          Proyectos
+          De la práctica a la solución
         </h2>
 
         <p className={styles.intro}>
-          Una selección de proyectos que combinan desarrollo web,
-          automatización de procesos y soporte técnico. Cada pieza reúne el
-          contexto, la solución y las herramientas utilizadas.
+          Un vistazo a las soluciones que he desarrollado y los desafíos que he
+          enfrentado.
         </p>
 
         <div className={styles.grid}>

@@ -1,3 +1,7 @@
+import miniCrmCover from "@/assets/projects/mini-crm/cover.jpg"
+import rpaPreviredCover from "@/assets/projects/rpa-gestion-fun-previred/cover.jpeg"
+import transformadoresCover from "@/assets/projects/sistema-produccion-transformadores/cover.jpg"
+
 import type { ProjectCategoryId } from "./project-categories"
 
 export interface ProjectImage {
@@ -22,122 +26,113 @@ export interface Project {
 }
 
 /*
- * Temporary sample content. Identifiers, descriptions and links come from the
- * approved Projects preview and must be replaced with verified project
- * information before the portfolio is considered final.
+ * Real portfolio projects. The collection order is the display order.
  *
- * No real project image assets exist yet, so every image is null.
+ * Project images live in `src/assets/projects/<project-id>/`, where `cover.*`
+ * is the main image. They are imported so Vite fingerprints and serves them.
+ * Projects without an image keep `image: null`. Projects without a public
+ * demo or repository keep `demo: null` / `github: null`; the card renders the
+ * corresponding disabled state.
  */
 export const PROJECTS = [
   {
-    id: "panel-operaciones",
-    title: "Panel de operaciones",
+    id: "mini-crm",
+    title: "VFH Mini CRM",
     category: "web-app",
-    featured: true,
-    description:
-      "Consola interna para supervisar incidencias, estados y prioridades del servicio.",
-    technologies: ["react", "typescript", "vite", "tailwind css"],
-    image: null,
-    links: {
-      github: "https://example.com/github/panel-operaciones",
-      demo: "https://example.com/demo/panel-operaciones",
-    },
-  },
-  {
-    id: "automatizacion-reportes",
-    title: "Reportes automáticos",
-    category: "rpa",
-    featured: true,
-    description:
-      "Consolidación programada de datos y generación de reportes operativos diarios.",
-    technologies: [
-      "python",
-      "playwright",
-      "pandas",
-      "sql",
-      "power automate",
-      "excel",
-      "github actions",
-    ],
-    image: null,
-    links: {
-      github: "https://example.com/github/automatizacion-reportes",
-      demo: null,
-    },
-  },
-  {
-    id: "portal-clientes",
-    title: "Portal de clientes",
-    category: "web-app",
-    featured: true,
-    description:
-      "Acceso autenticado a solicitudes, documentos y seguimiento de casos de clientes.",
-    technologies: [
-      "laravel",
-      "php",
-      "mysql",
-      "redis",
-      "docker",
-      "nginx",
-      "stripe",
-      "tailwind css",
-      "typescript",
-      "rest api",
-    ],
-    image: null,
-    links: {
-      github: null,
-      demo: "https://example.com/demo/portal-clientes",
-    },
-  },
-  {
-    id: "sitio-corporativo",
-    title: "Sitio corporativo",
-    category: "sitio-web",
     featured: false,
     description:
-      "Sitio informativo con secciones de servicio, contacto y contenido editable.",
-    technologies: ["html", "css", "javascript", "astro", "netlify"],
-    image: null,
+      "Sistema CRM desarrollado con Laravel 10 que incluye las funcionalidades esenciales para la gestión de clientes, contactos, actividades y oportunidades. Incorpora un dashboard para visualizar métricas y analizar la información registrada.",
+    technologies: [
+      "php",
+      "laravel",
+      "vite",
+      "javascript",
+      "adminlte",
+      "mysql",
+      "node.js",
+    ],
+    image: {
+      src: miniCrmCover,
+      alt: "Captura del dashboard de VFH Mini CRM: totales de clientes, contactos, actividades y oportunidades, gráficos del pipeline y del estado de las actividades, e ingresos estimados.",
+    },
     links: {
-      github: null,
+      github: "https://github.com/vfaundez-dev/mini-crm",
       demo: null,
     },
   },
   {
-    id: "integracion-servicios",
-    title: "Integración de servicios",
+    id: "sistema-reserva-restaurantes",
+    title: "VFH API - Sistema de Reservas para Restaurantes",
     category: "api",
     featured: false,
     description:
-      "Conexión entre sistemas mediante APIs, colas de mensajes y tareas programadas.",
+      "API desarrollada con Laravel 11 para la gestión de reservas, clientes y mesas de restaurantes. Utiliza PostgreSQL como base de datos y autenticación mediante JWT.",
     technologies: [
-      "node.js",
-      "express",
+      "php",
+      "laravel",
+	  "javascript",
+      "jwt",
+      "swagger",
       "postgresql",
-      "redis",
-      "docker",
-      "zod",
-      "openapi",
-      "github actions",
     ],
     image: null,
     links: {
-      github: "https://example.com/github/integracion-servicios",
-      demo: "https://example.com/demo/integracion-servicios",
+      github: "https://github.com/vfaundez-dev/sistema_reserva_restaurantes",
+      demo: null,
     },
   },
   {
-    id: "soporte-tecnico",
-    title: "Soporte técnico",
-    category: "soporte",
+    id: "sistema-produccion-transformadores",
+    title: "Sistema de Producción de Transformadores",
+    category: "web-app",
     featured: false,
     description:
-      "Utilidades de diagnóstico y mantenimiento para equipos de usuario final.",
-    technologies: ["python", "bash", "sqlite"],
+      "Aplicación web para la gestión y supervisión del proceso de fabricación de transformadores. Permite administrar materias primas, definir recetas de producción, controlar las distintas etapas de fabricación, gestionar inventarios y usuarios.",
+    technologies: ["php", "laravel", "mysql", "javascript", "jquery"],
+    image: {
+      src: transformadoresCover,
+      alt: "Captura del Sistema de Producción de Transformadores: detalle de un ciclo de producción en la etapa de calidad, con la tabla de consumos reales y el panel de detalle del ciclo.",
+    },
+    links: {
+      github: null,
+      demo: null,
+    },
+  },
+  {
+    id: "rpa-gestion-fun-previred",
+    title: "Automatización RPA – Gestión de FUN Previred",
+    category: "rpa",
+    featured: false,
+    description:
+      "Participé en el desarrollo de una automatización RPA para gestionar Formularios Únicos de Notificación (FUN). Procesa información de Previred, valida el estado de los trabajadores según reglas de negocio y registra resultados junto con sus documentos de respaldo mediante servicios API.",
+    technologies: ["python", "playwright", "pandas", "openpyxl", "sqlalchemy"],
+    image: {
+      src: rpaPreviredCover,
+      alt: "Infografía del flujo de la automatización RPA de gestión de FUN Previred en tres etapas: obtención y registro de FUN, procesamiento y validación del estado del trabajador, y registro y respaldo.",
+    },
+    links: {
+      github: null,
+      demo: null,
+    },
+  },
+  {
+    id: "consulta-tributaria-sii",
+    title: "Consulta Tributaria a SII Chile",
+    category: "web-app",
+    featured: false,
+    description:
+      "Aplicación web para consultar información tributaria del SII de Chile mediante la plataforma Zeus. Genera captchas, obtiene respuestas del sistema, extrae y transforma los datos a JSON para su visualización en la interfaz.",
+    technologies: [
+      "react",
+      "axios",
+      "cheerio",
+      "vite",
+      "tailwind css",
+      "shadcn/ui",
+    ],
     image: null,
     links: {
-      github: "https://example.com/github/soporte-tecnico",
+      github: "https://github.com/vfaundez-dev/sii_consulta_tributaria_react",
       demo: null,
     },
   },
