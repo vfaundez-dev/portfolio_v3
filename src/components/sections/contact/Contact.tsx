@@ -5,8 +5,7 @@ import { PROFILE } from "@/data/profile"
 import { ContactForm } from "./ContactForm"
 import styles from "./contact.module.css"
 
-/* Pending links: no real email address or CV file exists yet. */
-const EMAIL_PENDING = "#email-pendiente"
+/* Pending link: no real CV file exists yet. */
 const CV_PENDING = "#cv-pendiente"
 
 function GitHubIcon() {
@@ -195,8 +194,8 @@ export function Contact() {
                 </a>
                 <a
                   className={styles.social}
-                  href={EMAIL_PENDING}
-                  aria-label="Email (dirección pendiente)"
+                  href={`mailto:${PROFILE.links.email}`}
+                  aria-label="Email"
                   data-tip="Email"
                 >
                   <MailIcon />

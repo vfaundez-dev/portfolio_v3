@@ -6,8 +6,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { BrandLogo } from "./BrandLogo"
 import styles from "./footer.module.css"
 
-/* Pending links: no real email address or CV file exists yet. */
-const EMAIL_PENDING = "#email-pendiente"
+/* Pending link: no real CV file exists yet. */
 const CV_PENDING = "#cv-pendiente"
 
 /**
@@ -341,12 +340,9 @@ export function Footer() {
                   external
                 />
                 <FooterAction
-                  href={EMAIL_PENDING}
+                  href={`mailto:${PROFILE.links.email}`}
                   label="Email"
                   icon={<MailIcon />}
-                  pending
-                  pendingTitle="Email — dirección pendiente"
-                  pendingAriaLabel="Email (dirección pendiente)"
                 />
                 <FooterAction
                   href={CV_PENDING}
