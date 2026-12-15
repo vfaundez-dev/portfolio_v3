@@ -170,7 +170,6 @@ function TextField({
           id={id}
           placeholder=" "
           required
-          aria-required="true"
           aria-invalid={invalid ? "true" : undefined}
           aria-describedby={describedBy}
           {...registration}
@@ -182,7 +181,6 @@ function TextField({
           autoComplete={autoComplete}
           placeholder=" "
           required
-          aria-required="true"
           aria-invalid={invalid ? "true" : undefined}
           aria-describedby={describedBy}
           {...registration}

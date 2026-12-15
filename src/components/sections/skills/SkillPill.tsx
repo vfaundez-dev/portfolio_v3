@@ -91,6 +91,17 @@ interface SkillPillProps {
 }
 
 /**
+ * Vite inlines small SVGs as `data:` URLs and leaves `{` and `}` unencoded, which
+ * is not a valid URL (the OpenCode logo carries an inline `<style>` block). The
+ * braces are percent-encoded here; other sources are returned unchanged.
+ */
+function safeImageSrc(src: string) {
+  return src.startsWith("data:")
+    ? src.replace(/\{/g, "%7B").replace(/\}/g, "%7D")
+    : src
+}
+
+/**
  * Informational technology pill.
  *
  * Renders the local SVGL logo (dual light/dark variants when available) or a
@@ -114,7 +125,7 @@ export function SkillPill({ technology }: SkillPillProps) {
             className={[styles.logo, icon.dark ? styles.logoLight : ""]
               .filter(Boolean)
               .join(" ")}
-            src={icon.light}
+            src={safeImageSrc(icon.light)}
             alt=""
             draggable={false}
             decoding="async"
@@ -122,7 +133,7 @@ export function SkillPill({ technology }: SkillPillProps) {
           {icon.dark ? (
             <img
               className={`${styles.logo} ${styles.logoDark}`}
-              src={icon.dark}
+              src={safeImageSrc(icon.dark)}
               alt=""
               draggable={false}
               decoding="async"
