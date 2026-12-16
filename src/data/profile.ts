@@ -138,7 +138,7 @@ export const PROFILE = {
     github: "https://github.com/vfaundez-dev",
     linkedin: "https://www.linkedin.com/in/vladimir-faundezh/",
     email: "v.faundezh@gmail.com",
-    cv: "/cv/vladimir_faundez_cv_2027.pdf",
+    cv: "/cv/vladimir_faundez_cv.pdf",
   },
   summary: {
     title: "Resumen profesional",
