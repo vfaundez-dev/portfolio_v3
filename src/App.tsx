@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/hero/Hero"
 import { Profile } from "@/components/sections/profile/Profile"
 import { Projects } from "@/components/sections/projects/Projects"
 import { Skills } from "@/components/sections/skills/Skills"
+import { StructuredData } from "@/components/seo/StructuredData"
 import { useTheme } from "@/hooks/use-theme"
 
 export default function App() {
@@ -50,6 +51,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <StructuredData />
     </>
   )
 }
