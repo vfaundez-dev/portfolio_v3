@@ -29,7 +29,7 @@ Completed work:
 
 - Initialize the V3 repository and project structure.
 - Configure React, TypeScript, Vite, Tailwind CSS 4 and PNPM.
-- Configure ShadCN UI and the `@/` import alias.
+- Establish the shadcn/ui configuration (`components.json`) and the `@/` import alias. No shadcn components or dependencies were generated or installed.
 - Establish the `.opencode/skills/` environment.
 - Define project governance and approval workflow.
 - Configure the `temp/` workspace and Git exclusion.
@@ -38,16 +38,11 @@ Completed work:
 
 **Status: Completed**
 
-Define the purpose, audience, professional positioning and content scope.
+Define the website's purpose, audience and content scope.
 
 Completed work:
 
-- Establish the portfolio's objectives and target audience.
-- Define the integrated professional identity:
-  - IT Support.
-  - Fullstack Developer.
-  - RPA Automation.
-- Approve the official professional headline.
+- Establish the website's purpose, objectives and target audience.
 - Define the five official sections and their order.
 - Establish content integrity and language requirements.
 - Define the product scope and exclusions.
@@ -198,13 +193,13 @@ Completed work:
 - Validate the button components with `pnpm typecheck` and `pnpm build`.
 - Implement and validate the shared `Alert` (AL1) component with its six types, `base` and `line` variants, configurable timeout, keyboard closing and reduced-motion support.
 - Integrate JetBrains Mono locally with its WOFF2 asset and OFL license.
-- Implement the Hero, RoleModule and Terminal components with the approved visual treatment.
+- Implement the Hero, RoleModule and ProgrammerCat components with the approved visual treatment.
 - Integrate the Hero with the fixed Navbar, anchors, scrollspy and mobile focus flow.
 - Validate the Hero at desktop, intermediate and mobile widths, both themes and reduced motion.
 - Complete the joint Navbar + Hero composition validation.
 - Document the definitive Navbar and Hero implementation.
-- Implement the Profile section with its Profile Card, professional summary, statistics and experience timeline.
-- Centralize the professional identity and experience data, sharing the identity with Hero.
+- Implement the Profile section with its Profile Card, summary, statistics and experience timeline.
+- Centralize the profile and experience data in the data layer, sharing the identity with Hero.
 - Integrate the Profile with the application navigation, scrollspy and mobile heading focus.
 - Validate the Profile at desktop, intermediate and mobile widths, both themes and reduced motion.
 - Document the definitive Profile implementation.
@@ -225,17 +220,17 @@ Completed work:
 - Document the definitive Projects implementation.
 - Redesign `ProjectCard` with the approved BIOS/Vim language: square frame, terminal statusline header, centered title marks, dark category badge, CRT treatment and Footer-style actions.
 - Wrap the `[info]` label in a compact dark chip inside the description paragraph, reusing the Contact `NORMAL` chip tokens.
-- Replace the sample projects with the five real projects and update the Projects heading and intro (`De la práctica a la solución`).
+- Replace the sample projects with the real projects and update the Projects heading and intro.
 - Organize project cover images under `src/assets/projects/<project-id>/` and import them through Vite.
 - Adjust the project card title typography (20px/700 on desktop, 18px on mobile).
 - Implement the reusable `ImageLightbox` (native modal dialog with open/close transitions, Escape, outside-click and close-button closing, focus return, scroll lock and reduced-motion support) and integrate it with the project cards that have a cover image.
 - Validate the completed Projects section with `pnpm typecheck`, `pnpm build`, both themes, responsive widths and reduced motion.
 - Document the final Projects implementation, project data and Image Lightbox.
-- Update the Skills catalog to eight categories and 52 technologies and remove the section intro paragraph.
+- Update the Skills catalog and remove the section intro paragraph.
 - Finalize the Hero content: statistics, description and the CV button.
-- Update the Profile content: the professional summary, the experience timeline with its three positions, the services and `administrativo` looking-for tag, and the three statistics with their responsive chevron layout (three columns, or two with the last spanning the row).
+- Update the Profile content (summary, experience timeline and statistics) with the responsive chevron layout (three columns, or two with the last spanning the row).
 - Integrate the real email (`mailto:`) and the CV PDF (`public/cv/`, opened in a new tab) in the Hero, Profile Card, Contact and Footer, centralized in `PROFILE.links`.
-- Replace the simulated contact submission with Netlify Forms in production (`src/lib/contact.ts` and the `public/__forms.html` blueprint), with a custom notification subject; rename the RPA topic option to `Automatizaciones`.
+- Replace the simulated contact submission with Netlify Forms in production (`src/lib/contact.ts` and the `public/__forms.html` blueprint), with a custom notification subject.
 - Update the Footer description and compute the copyright year at runtime with an inline Tabler copyright icon.
 - Add the static CRT layer to the Navbar and its responsive dropdown and set both to a 2px corner radius.
 - Implement the Contact section with its profile panel, social links, CV footer and five-field form.
@@ -253,20 +248,20 @@ Completed work:
 - Optimize the project covers: convert them to WebP (`cover.webp` up to 1920px for the Lightbox and `cover-thumb.webp` at 960px for the cards), add the optional `thumbnail` field to `ProjectImage` and remove the original JPEG files. The three covers went from about 2.3 MB to about 279 KB, with about 87 KB of thumbnails loaded by the cards.
 - Add `public/_headers` with an immutable one-year `Cache-Control` for the fingerprinted `/assets/*` files only; HTML and the other non-fingerprinted files keep their default revalidation.
 - Shorten the document title and update the meta description, Open Graph and Twitter metadata to match the current Hero and Profile content.
-- Update the JSON-LD: `PostalAddress` for Santiago, Chile, the avatar `ImageObject` and the new title and description, keeping the `@id` relationships.
+- Update the JSON-LD: `PostalAddress` (locality and country), the avatar `ImageObject` and the new title and description, keeping the `@id` relationships.
 - Move the project card `❯` marks and the `[info]` label to CSS generated content, hidden from the accessible text, without visual changes.
 - Verify direct fragment navigation (`/#proyectos`) on the local production build and the published site: it scrolls to the section (smooth scroll, which can begin after the page loads) in direct navigation, refresh and a new tab. Verified in Chrome only.
-- Publish the portfolio on Netlify with automatic deployment from `main`, prerendered HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`), `robots.txt`, `sitemap.xml` and `404.html`.
+- Publish the portfolio on Netlify with prerendered HTML (`src/entry-server.tsx` and `scripts/prerender.mjs`), `robots.txt`, `sitemap.xml` and `404.html`.
 - Verify the cache headers in production: `/assets/*` is served as immutable for one year, while HTML and other non-fingerprinted files keep revalidation.
-- Resolve the W3C HTML validation issues: encode the braces of the SVG data URL (`safeImageSrc`) and remove the redundant `aria-required` attributes. The 13 explicit `role="list"` attributes are intentionally kept for Safari and VoiceOver, so their validator notice remains.
+- Resolve the W3C HTML validation issues: encode the braces of the SVG data URL (`safeImageSrc`) and remove the redundant `aria-required` attributes. The explicit `role="list"` attributes are intentionally kept for Safari and VoiceOver.
 - Add the Google Search Console verification tag. Ownership is verified, the sitemap was submitted and read successfully, and the user confirmed that the site is indexed.
-- Rename the project metric in the Hero and the Profile to `+10 Proyectos profesionales`; it counts the projects of the whole career, not the five shown in Projects.
+- Rename the project statistic label in the Hero and the Profile.
 - Verify the contact form delivery through Netlify Forms in production (approved by the user).
 - Complete the functional and visual verification of the button interactions, including the click effect, its reduced-motion behavior and the B3 press interaction (approved by the user).
 
 Remaining work:
 
-- No mandatory implementation work remains. The stage closes with the Stage 7 validation and the Stage 8 final review.
+- No mandatory implementation work remains. The stage closes with the Stage 8 final review.
 
 Implementation must follow the approved previews and decisions.
 
@@ -274,7 +269,7 @@ Preview approval does not automatically authorize production integration.
 
 ### Stage 7 — Responsive Design and Accessibility Validation
 
-**Status: Pending**
+**Status: Completed**
 
 Validate the implemented landing page across relevant screen sizes and interaction contexts.
 
@@ -288,6 +283,24 @@ Main activities:
 - Verify appropriate touch targets.
 - Review hover, active, disabled and loading states where applicable.
 - Correct visual or functional inconsistencies.
+
+Validated:
+
+- Mobile, tablet and desktop layouts in Chrome, including widths of 320, 390, 768, 1024 and 1440 pixels.
+- Spacing, alignment and content readability.
+- Navigation and interactive elements.
+- Keyboard navigation and visible focus states in the reviewed components.
+- Both Catppuccin Frappé and Latte themes.
+- Hover, active, disabled and loading states where applicable.
+- Functional and visual consistency after the responsive corrections.
+- Reduced-motion behavior in the components where it applies.
+
+Accepted limitations. The user consciously accepted the following when closing this stage; none of them blocks project closure:
+
+- Hero and Footer contrast in Latte still has known values below WCAG AA (see section 4). Correcting them remains an optional improvement pending separate approval.
+- Touch targets have not been specifically verified on real touch devices.
+- Safari and Firefox have not been tested. Chrome is the only browser verified so far.
+- Closing this stage is not a WCAG AA certification or a cross-browser compatibility certification.
 
 Responsive and accessibility decisions must respect the approved design criteria.
 
@@ -306,10 +319,10 @@ Main activities:
 - Review links, contact options and CV access.
 - Evaluate loading performance. The project covers are already optimized and fingerprinted assets have a long cache policy; optional follow-ups are a font preload and the main-thread rendering cost (style recalculation and layout on a large DOM with continuous CSS animations), which would need design-neutral changes.
 - Check metadata, document language and basic SEO requirements. The title, meta description, Open Graph/Twitter metadata and JSON-LD are updated and the site is indexed in Google Search Console. Optional follow-ups: the `❯` mark in the Profile card heading (it still renders as real text) and `theme-color`, web manifest or PDF metadata, which have not been approved.
-- Verify the final experience in the supported browsers and screen sizes. Only Chrome has been tested; checking the experience, including direct fragment navigation (`/#proyectos`), in Safari and Firefox is an outstanding compatibility check that does not block project closure.
+- Verify the final experience in the supported browsers and screen sizes. Only Chrome has been tested; checking the experience, including direct fragment navigation (`/#proyectos`), in Safari and Firefox, and the touch-target check on real touch devices, are optional compatibility checks that do not block project closure.
 - Resolve outstanding issues and obtain final user approval.
 
-The portfolio is already published at `https://vfh-portfolio.netlify.app/` and deploys automatically from `main`.
+The portfolio is published on Netlify.
 
 ## 4. Pending Improvements and Known Issues
 
@@ -317,7 +330,7 @@ The following items have been identified but are not resolved or approved for im
 
 ### Hero content and links
 
-The Hero content is final. The current approved statistics are `+4 Años de Experiencia`, `+10 Proyectos profesionales` and `Cafés Consumidos` (infinity), and `Descargar CV` opens `/cv/vladimir_faundez_cv_2027.pdf` in a new tab. The statistics are declared in `Hero.tsx` and are not shared with `PROFILE.stats`, so any future change to the project or experience figures must be applied in both places. The `+10` figure counts the professional projects of the whole career, including those in the CV, not the five shown in Projects.
+The Hero content is final. The statistics are declared in `Hero.tsx` and are not shared with `PROFILE.stats`, so any future change to the statistic figures must be applied in both places. `Descargar CV` opens the CV in a new tab.
 
 ### Projects content and links
 
@@ -325,11 +338,13 @@ The five projects in `src/data/projects.ts` are real content. Two of them, `sist
 
 ### Hero Latte contrast
 
-The approved Latte visuals use the existing muted and success tokens for the description, statistics and terminal secondary text, and the G3 sky stop in the title. Their calculated contrast is below WCAG AA at the current sizes. A correction using existing tokens remains pending approval; no color was changed silently.
+The approved Latte visuals use the existing muted and success tokens for the description, statistics and secondary text, and the G3 sky stop in the title. Their calculated contrast is below WCAG AA at the current sizes. A correction using existing tokens remains pending approval; no color was changed silently. This is an accepted limitation of Stage 7 and an optional improvement.
+
+The hover text of the BA1 Badge (`--success` over the card surface, used in the Hero) has a calculated contrast of 2.96:1 in Latte, below the 4.5:1 reference for small text. This is a token-based calculation, not a complete evaluation of the rendered gradient backgrounds. The current appearance is intentionally retained by decision.
 
 ### Footer Latte contrast
 
-The Footer keeps the approved Latte selection mix for the active role and the solid action hover. Its calculated contrast for the small text is approximately 4.1:1, below WCAG AA. A correction using existing tokens remains pending approval; no color was changed.
+The Footer keeps the approved Latte selection mix for the active role and the solid action hover. Its calculated contrast for the small text is approximately 4.1:1, below WCAG AA. A correction using existing tokens remains pending approval; no color was changed. This is an accepted limitation of Stage 7 and an optional improvement.
 
 ### Hero Roles pause
 
@@ -351,12 +366,14 @@ The user has final authority over priorities, scope and completion decisions.
 
 ## 6. Current Project Position
 
-The project has completed its technical foundation, product definition, color system, documentation, visual design and section design stages. The portfolio is published at `https://vfh-portfolio.netlify.app/`, deploys automatically from `main` and is indexed in Google Search Console.
+The project has completed its technical foundation, product definition, color system, documentation, visual design, section design and responsive and accessibility validation stages. The portfolio is published on Netlify. It is indexed in Google Search Console.
 
 All sections and the Footer are implemented, validated and documented. Projects shows five real projects with the approved BIOS/Vim card design and opens cover images in the reusable `ImageLightbox`; two projects still lack a cover image. The Hero, Contact and Footer use the final email and CV links, and the contact form submits to Netlify Forms in production. SEO metadata, structured data, image optimization, cache headers and the W3C validation corrections are completed. Chrome is the only browser tested so far.
 
-What remains is the formal responsive and accessibility validation (Stage 7), the pending Latte contrast decisions in the Hero and Footer, and the final quality review and approval (Stage 8). Safari and Firefox testing is an outstanding compatibility check that does not block project closure.
+The responsive and accessibility validation (Stage 7) is formally closed with documented limitations that the user accepted: known Latte contrast values below WCAG AA in the Hero and Footer, no specific touch-target verification on real touch devices, and no Safari or Firefox testing. This closure is not a WCAG AA or cross-browser compatibility certification.
+
+Stage 8 remains in progress. What remains is the final quality review and the user's approval for project closure. Safari, Firefox and real touch-device checks remain optional, non-blocking compatibility checks, and the Hero and Footer Latte contrast corrections remain optional improvements pending approval.
 
 The next immediate milestone is:
 
-**Carry out the responsive and accessibility validation and the final review for project closure.**
+**Complete the final quality review and obtain the user's approval for project closure.**

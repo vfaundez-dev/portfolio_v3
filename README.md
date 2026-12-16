@@ -1,8 +1,8 @@
 # VFH Portfolio v3
 
-Portfolio profesional personal para presentar mi perfil, mi experiencia, mis proyectos y mis habilidades técnicas.
+Sitio web de una sola página (landing page) con cinco secciones (Hero, Perfil, Proyectos, Habilidades y Contacto) y un pie de página. Se compila a HTML estático con prerender y se hidrata en el navegador.
 
-El proyecto reúne tres áreas complementarias de una misma trayectoria profesional: soporte IT, desarrollo fullstack y automatización RPA. El objetivo es mostrar cómo se combinan en la práctica, sin presentarlas como servicios o identidades profesionales separadas.
+El alcance del producto, el sistema de diseño y la arquitectura están documentados en `PRODUCT.md`, `DESIGN.md` y `ARCHITECTURE.md`.
 
 ## Tecnologías
 
@@ -10,26 +10,21 @@ El proyecto reúne tres áreas complementarias de una misma trayectoria profesio
 - TypeScript
 - Vite
 - Tailwind CSS
+- React Hook Form
 - pnpm
 
 ## Sitio publicado
 
 https://vfh-portfolio.netlify.app/
 
-## Secciones del portfolio
+Está alojado en Netlify. El despliegue se describe en `ARCHITECTURE.md`.
 
-1. **Inicio:** presentación e identidad profesional.
-2. **Perfil:** trayectoria, experiencia y enfoque de trabajo.
-3. **Proyectos:** trabajo representativo y capacidades técnicas.
-4. **Habilidades:** tecnologías y herramientas que utilizo.
-5. **Contacto:** vías para ponerse en contacto conmigo.
-
-## Ejecutar en local
-
-Requisitos:
+## Requisitos
 
 - Node.js 22.12 o superior.
 - pnpm 12.
+
+## Comandos
 
 Instalación y servidor de desarrollo:
 
@@ -55,10 +50,3 @@ Vista previa local del build:
 ```bash
 pnpm preview
 ```
-
-## Autor
-
-**Vladimir Faundez**
-
-- GitHub: https://github.com/vfaundez-dev
-- LinkedIn: https://www.linkedin.com/in/vladimir-faundezh/

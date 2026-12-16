@@ -13,7 +13,7 @@ The project is developed incrementally, with the user retaining control over dec
 The following documents define the project:
 
 - `AGENTS.md`: general rules and collaboration guidelines for AI agents.
-- `PRODUCT.md`: product purpose, professional identity, audience and requirements.
+- `PRODUCT.md`: website purpose, audience and requirements.
 - `DESIGN.md`: approved visual identity and design decisions.
 - `ARCHITECTURE.md`: technical stack, project structure and architecture.
 - `docs/roadmap.md`: project stages and current progress.
@@ -32,7 +32,7 @@ Keep documentation concise and easy to maintain. Avoid unnecessary files, duplic
 
 When an approved decision changes, update the appropriate existing document rather than creating redundant documentation.
 
-All project documentation must be written in English. Communication and explanations to the user must be in Spanish.
+All project documentation must be written in English, except `README.md`, which is intentionally maintained in Spanish. Communication and explanations to the user must be in Spanish.
 
 ## 3. User Approval and Working Process
 

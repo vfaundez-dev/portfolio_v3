@@ -2,31 +2,22 @@
 
 ## 1. Product Overview
 
-VFH Portfolio v3 is a personal professional portfolio presented as a landing page.
+VFH Portfolio v3 is a personal portfolio website presented as a single-page landing page.
 
-Its purpose is to communicate the user's professional identity, experience, capabilities and projects through a clear, accessible and visually coherent experience.
+Its purpose is to present profile information, projects and skills, and to make contact straightforward through a clear, accessible and visually coherent experience.
 
-The portfolio brings together three complementary areas of professional experience:
-
-- IT Support.
-- Fullstack Development.
-- RPA Automation.
-
-These areas represent a single integrated professional profile, not separate services or independent professional identities.
-
-The page closes with a Footer that reinforces the professional identity and provides direct contact actions.
+The page closes with a Footer that provides the brand identity and direct contact actions.
 
 ## 2. Product Objectives
 
-The portfolio must:
+The website must:
 
-- Present the user's professional profile and background clearly.
+- Present profile information clearly.
 - Demonstrate practical capabilities through relevant projects and skills.
-- Communicate the combination of IT Support, Fullstack Development and RPA Automation.
-- Make professional contact straightforward.
-- Communicate openness to new employment opportunities and professional projects.
+- Make contact straightforward.
+- Include an availability indicator as part of its communication. Its content is maintained by the user.
 
-The portfolio is intended to support professional visibility, employment opportunities and potential client relationships.
+It is intended to support professional visibility, employment opportunities and potential client relationships.
 
 ## 3. Target Audience
 
@@ -34,68 +25,38 @@ The primary audiences are:
 
 - Recruiters and hiring professionals.
 - Companies seeking technical professionals.
-- Potential clients interested in software development, IT support or process automation.
+- Potential clients looking for technical services.
 
 The experience must communicate the user's capabilities clearly without assuming a specific company size, industry or technical audience.
 
-## 4. Professional Identity and Positioning
-
-The official professional headline is:
-
-**Soporte IT | Desarrollador Fullstack | Automatizador RPA**
-
-The portfolio must communicate these three areas as complementary aspects of one professional trajectory.
-
-The narrative should highlight:
-
-- Understanding of the operational context in which software and business systems are used.
-- Ability to address technical problems across different areas.
-- A practical approach to software development and process improvement.
-- The combination of support, development and automation experience.
-
-The presentation must reflect the user's actual professional background. The three areas do not need equal representation in content, projects or skills. Their prominence must reflect the user's real experience.
-
-The tone must be professional, direct and approachable.
-
-## 5. Site Structure and Content Scope
+## 4. Site Structure and Content Scope
 
 The landing page consists of exactly five sections, followed by a closing Footer. The sections are, in the following order:
 
-### 5.1. Hero
+### 4.1. Hero
 
-Introduces the user and establishes the portfolio's professional identity.
+Introduces the user and states the purpose of the site.
 
 - Uses the user's personal name in the main presentation.
-- Communicates the integrated professional profile.
 - The navigation bar uses the portfolio's corporate brand identity (logo).
 
-### 5.2. Perfil
+### 4.2. Perfil
 
-Presents the user's professional background and communicates how IT Support, Fullstack Development and RPA Automation complement one another.
+Presents profile information in a structured way: a summary, key details, statistics and an experience timeline.
 
-The content must reflect actual experience and professional capabilities.
+### 4.3. Proyectos
 
-### 5.3. Proyectos
+Showcases representative projects with their description, technologies and links.
 
-Showcases representative projects that demonstrate practical experience and technical capabilities.
+The selection and number of projects are content decisions and must reflect the user's actual work.
 
-The section currently shows five real projects, organized in the `web-app`, `api` and `rpa` categories.
+### 4.4. Habilidades
 
-The `+10 Proyectos profesionales` metric shown in the Hero and in the Profile represents the professional projects developed across the user's whole career, including those listed in the CV. It is not the number of projects displayed in this section.
+Presents relevant skills, technologies and tools, grouped by category.
 
-The selection must reflect the user's actual work and must not force equal representation across the three professional areas.
+### 4.5. Contacto
 
-### 5.4. Habilidades
-
-Presents relevant professional skills, technologies and tools across the three areas.
-
-The content must prioritize actual knowledge and experience. The section is organized in eight categories with 52 skills.
-
-### 5.5. Contacto
-
-Provides straightforward ways to establish professional contact.
-
-The contact options are:
+Provides straightforward ways to establish contact:
 
 - Contact form.
 - Email.
@@ -105,29 +66,31 @@ The contact options are:
 
 External links should open in a new tab when appropriate.
 
-The section must also communicate the user's openness to new employment opportunities and professional projects.
+The form lets visitors send a message. Its implementation and delivery are documented in `ARCHITECTURE.md`.
 
-The form is implemented and sends its messages through Netlify Forms. The CV is integrated as a downloadable PDF that opens in a new tab.
+### 4.6. Footer
 
-The five sections are followed by a Footer, not a sixth content section. It closes the page with the professional identity, the three areas of experience, a brief profile description, GitHub, LinkedIn, Email and CV actions, and the copyright.
+The five sections are followed by a Footer, not a sixth content section. It closes the page with the brand identity, a brief description, the contact actions (GitHub, LinkedIn, Email and CV) and the copyright.
 
-## 6. Content Principles
+## 5. Content Principles
 
-All portfolio content must be based on the user's real professional background.
+All content must be real and verified by the user.
 
 - Never invent professional experience, projects, clients, achievements, certifications, skills or performance metrics.
 - Ask the user when relevant information is missing.
 - Keep unconfirmed information pending until validated.
 - Use fictional or sample content during design when necessary to evaluate components and layouts.
-- Clearly identify sample content and replace it with verified information before the portfolio is considered complete.
+- Clearly identify sample content and replace it with verified information before the site is considered complete.
 
 Content should be concise, relevant and easy to understand. Avoid unnecessary technical detail and excessive text.
 
-## 7. User Experience Principles
+Personal content lives in the project's data files, not in the documentation. See `ARCHITECTURE.md`.
+
+## 6. User Experience Principles
 
 The experience must prioritize:
 
-- Clear communication of the professional profile.
+- Clear communication of the site's purpose and content.
 - Straightforward navigation between the five sections.
 - Visual clarity and readable content.
 - A balanced presentation without excessive density or unnecessary elements.
@@ -136,31 +99,29 @@ The experience must prioritize:
 
 Projects and Skills are important areas for demonstrating practical capabilities and should receive appropriate visual attention.
 
-The specific visual composition, interactions and responsive behavior belong to the design and section specification stages.
+Visual composition, interactions and responsive behavior are defined in `DESIGN.md`.
 
-## 8. Language and Availability
+## 7. Language and Tone
 
 - Spanish is the exclusive language for the current project scope.
 - An English version is outside the current scope.
-- The portfolio must actively communicate openness to new employment opportunities and professional projects.
-- Work modality (remote, hybrid or on-site) must not be displayed or communicated, except for the approved Modality cell in the Profile Card. This exception must not be extended to other sections or content.
+- The tone must be professional, direct and approachable.
 
-## 9. Out of Scope
+## 8. Out of Scope
 
 The following are not part of the current product scope:
 
-- Separate landing pages or independent professional identities for each area.
+- Separate landing pages or independent versions of the site.
 - An English-language version.
-- Displaying work modality outside the approved Profile Card exception.
-- Invented or unverified professional information.
+- Invented or unverified information.
 - Additional landing page sections beyond the five defined in this document.
 
 Technical architecture, implementation details and visual design decisions are documented separately.
 
-## 10. Decision Ownership
+## 9. Decision Ownership
 
-The user is the final authority over product content, scope and professional positioning.
+The user is the final authority over product content and scope.
 
-Any proposed change to the product objectives, professional identity, audience or five-section structure requires explicit user approval.
+Any proposed change to the product objectives, audience or five-section structure requires explicit user approval.
 
 This document is the primary reference for product-related decisions.
