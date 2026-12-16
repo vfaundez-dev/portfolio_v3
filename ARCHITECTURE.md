@@ -80,7 +80,7 @@ scripts/
 index.html     Document metadata and the application root
 ```
 
-The project root also holds `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig.json` and `components.json`.
+The project root also holds `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig.json`, `components.json` and `.env.example` (placeholders for the reCAPTCHA environment variables).
 
 The `public/` directory contains `__forms.html` (Netlify Forms blueprint), `_headers` (cache rules), `_redirects` (Netlify redirect rules: a permanent redirect that keeps the previous CV URL working), `404.html`, `robots.txt`, `sitemap.xml`, the favicon set (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png`), `og-image.png`, `brand/` (navigation logo PNGs in light and dark variants) and `cv/` (the CV PDF).
 
@@ -267,10 +267,30 @@ Submission lives in `src/lib/contact.ts`, the only boundary that knows how a mes
 
 - `submitContactMessage` posts to Netlify Forms in production. In development (`import.meta.env.DEV`) it keeps a 1.6s simulation, so no request leaves the browser. In development, `?contact-error=1` rejects the simulated request; the switch is disabled in production builds and has no interface control.
 - The production request is a `fetch` POST to `/` with `application/x-www-form-urlencoded`, `form-name=contacto`, the five fields, the `bot-field` honeypot and a `subject` field. `subject` is the fixed notification email subject; it is declared as a hidden input in the blueprint and sent by `contact.ts`, and both values must stay equal. The visitor's `email` field keeps setting the Reply-To of the notification.
-- A 15s `AbortController` timeout applies, and only `response.ok` counts as success; network errors, timeouts and non-success responses reject and show the error state.
-- Netlify detects the form through the static blueprint `public/__forms.html` (hidden form `contacto` with `data-netlify` and `netlify-honeypot`). The visible React form carries no Netlify attributes, so Netlify never rewrites the prerendered markup. Field names in the blueprint, in `contact.ts` and in the form must stay in sync.
-- The honeypot is a `hidden` input registered as `bot-field`, absent from the tab order and the accessibility tree. Spam filtering relies on Netlify's native filtering plus the honeypot; no CAPTCHA is used.
+- A 15s `AbortController` timeout applies. The request uses `redirect: "manual"` and success is only a direct 2xx response. `fetch` does not throw on HTTP errors, and Netlify rejects a submission that fails the reCAPTCHA check by redirecting back to the same page; a followed redirect would end in a normal 200 response that looks like a success. Therefore a redirect (an `opaqueredirect` response or any status of 300 or above), a non-2xx status, a network error and a timeout all reject and show the error state, never the success message.
+- Netlify detects the form through the static blueprint `public/__forms.html` (hidden form `contacto` with `data-netlify`, `netlify-honeypot` and `data-netlify-recaptcha`). The visible React form carries no Netlify attributes, so Netlify never rewrites the prerendered markup. Field names in the blueprint, in `contact.ts` and in the form must stay in sync.
+- The honeypot is a `hidden` input registered as `bot-field`, absent from the tab order and the accessibility tree. Spam filtering relies on Netlify's native filtering, the honeypot and the reCAPTCHA described below.
 - Form detection and the notification recipient are configured in the Netlify dashboard, not in the repository.
+
+### reCAPTCHA v2
+
+The form uses Google reCAPTCHA v2 (checkbox) with Netlify's custom reCAPTCHA 2 validation, so no backend or Netlify Function is involved.
+
+- **Rendering:** `Recaptcha.tsx` renders the widget explicitly between the message field and the alert area. Google's script (`api.js?render=explicit`) is loaded in the browser only when the widget is about to enter the viewport (an `IntersectionObserver` with a 400px margin), so the prerendered HTML contains only a fixed-height placeholder and hydration is unaffected. The widget follows the active theme (`dark` or `light` class on `<html>`; a theme change renders a new widget, so the checkbox must be solved again) and is scaled down below 304px of available width. If the script cannot load or the site key is missing, an error with a retry button replaces the placeholder and the submit stays blocked.
+- **Token:** the solved widget reports a token to `ContactForm`. Submission is blocked without it (the field error "Confirma que no eres un robot." appears), and `contact.ts` refuses to post without it in production. The token is sent as `g-recaptcha-response`, the exact field name Netlify validates. A token is single-use, so the widget is reset after every attempt, and an expired token shows its own message.
+- **Blueprint:** `public/__forms.html` declares `data-netlify-recaptcha="true"` on the form and an empty `<div data-netlify-recaptcha="true">`, as Netlify requires for JavaScript-rendered forms. The visible widget is independent of that `div`; the blueprint only tells Netlify to enforce the check for the `contacto` form.
+- **Validation:** Netlify's servers validate `g-recaptcha-response` against Google with the secret key and accept the submission only if it is valid. The frontend never validates anything on its own and never sees the secret.
+- **Development:** without `VITE_RECAPTCHA_SITE_KEY` the widget is not rendered and the simulation runs unchanged; with a key, the widget is required. In production the check is always required.
+
+Environment variables (placeholders in `.env.example`; real values never go to Git):
+
+| Variable | Where | Visibility |
+|---|---|---|
+| `VITE_RECAPTCHA_SITE_KEY` | Netlify environment (scope Builds, because Vite inlines it at build time) and `.env.local` | Public: it ends up in the frontend bundle |
+| `SITE_RECAPTCHA_KEY` | Netlify environment (scope Builds and Runtime) | Public site key, used by Netlify |
+| `SITE_RECAPTCHA_SECRET` | Netlify environment (scope Runtime) | Secret: never in the frontend, the repository or a `VITE_` variable |
+
+The reCAPTCHA keys must be created for the production domain. Only a real production submission confirms the end-to-end validation; Netlify documents a rejected CAPTCHA as a redirect back to the same page but does not document the status codes for `fetch` submissions, so the strict handling above must be confirmed with one valid and one rejected submission after deployment.
 
 `submitContactMessage` remains the single replacement point for the delivery mechanism. Keep the form and `Alert` behavior unchanged when changing it. Do not assume a backend or introduce additional external services without user approval.
 
