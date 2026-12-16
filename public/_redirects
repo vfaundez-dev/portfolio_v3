@@ -1,0 +1,4 @@
+# Netlify redirects (copied to the publish directory by Vite).
+#
+# The CV file was renamed; keep the previous URL working with a permanent redirect.
+/cv/vladimir_faundez_cv_2027.pdf  /cv/vladimir_faundez_cv.pdf  301
