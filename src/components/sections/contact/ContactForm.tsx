@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   type FocusEvent,
+  type FormEvent,
   type KeyboardEvent,
   type ReactNode,
 } from "react"
@@ -18,6 +19,18 @@ import { submitContactMessage, type ContactMessage } from "@/lib/contact"
 
 import panel from "./contact.module.css"
 import styles from "./contact-form.module.css"
+import { Recaptcha, type RecaptchaHandle } from "./Recaptcha"
+
+/** Public reCAPTCHA v2 site key, injected at build time. */
+const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY
+/**
+ * Always required in production. In development there is no Netlify endpoint,
+ * so the widget is only used when a (test) site key is configured locally.
+ */
+const CAPTCHA_ENABLED = !import.meta.env.DEV || Boolean(RECAPTCHA_SITE_KEY)
+const CAPTCHA_REQUIRED_MESSAGE = "Confirma que no eres un robot."
+const CAPTCHA_EXPIRED_MESSAGE =
+  "La verificación expiró. Márcala nuevamente antes de enviar."
 
 type TopicValue = "general" | "cotizacion" | "soporte" | "desarrollo" | "rpa"
 
@@ -411,12 +424,22 @@ export function ContactForm() {
   const [submission, setSubmission] = useState<Submission | null>(null)
   const submissionId = useRef(0)
   const inFlight = useRef(false)
+  const captchaRef = useRef<RecaptchaHandle>(null)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const [captchaError, setCaptchaError] = useState<string | null>(null)
 
   const isLoading = submission?.status === "loading"
 
-  const onSubmit = handleSubmit(
+  const handleCaptchaChange = (token: string | null) => {
+    setCaptchaToken(token)
+
+    if (token) setCaptchaError(null)
+  }
+
+  const submitForm = handleSubmit(
     async (values) => {
       if (inFlight.current) return
+      if (CAPTCHA_ENABLED && !captchaToken) return
 
       inFlight.current = true
       setSubmission({ id: ++submissionId.current, status: "loading" })
@@ -428,12 +451,15 @@ export function ContactForm() {
         await submitContactMessage({
           ...values,
           tipo: topic?.label ?? values.tipo,
+          "g-recaptcha-response": captchaToken ?? undefined,
         })
         setSubmission({ id: ++submissionId.current, status: "success" })
         reset()
       } catch {
         setSubmission({ id: ++submissionId.current, status: "error" })
       } finally {
+        // A reCAPTCHA token is single-use: the next attempt needs a new one.
+        captchaRef.current?.reset()
         inFlight.current = false
       }
     },
@@ -443,6 +469,14 @@ export function ContactForm() {
       if (firstInvalid) setFocus(firstInvalid)
     },
   )
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    if (CAPTCHA_ENABLED && !captchaToken) {
+      setCaptchaError(CAPTCHA_REQUIRED_MESSAGE)
+    }
+
+    return submitForm(event)
+  }
 
   const handleAlertClose = (id: number) => {
     setSubmission((current) =>
@@ -558,6 +592,23 @@ export function ContactForm() {
             />
           </label>
         </div>
+
+        {CAPTCHA_ENABLED ? (
+          <div>
+            <Recaptcha
+              ref={captchaRef}
+              siteKey={RECAPTCHA_SITE_KEY}
+              onChange={handleCaptchaChange}
+              onExpired={() => setCaptchaError(CAPTCHA_EXPIRED_MESSAGE)}
+            />
+
+            <div aria-live="polite">
+              {captchaError ? (
+                <FieldError id="error-captcha">{captchaError}</FieldError>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
 
         <div className={styles.alertSlot}>
           {submission ? (

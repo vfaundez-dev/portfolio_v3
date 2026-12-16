@@ -19,6 +19,11 @@ export interface ContactMessage {
   mensaje: string
   /** Honeypot: humans never see it, so it must stay empty. */
   "bot-field"?: string
+  /**
+   * reCAPTCHA v2 token. Netlify validates it server-side (custom reCAPTCHA 2),
+   * so the POST must carry it under this exact name.
+   */
+  "g-recaptcha-response"?: string
 }
 
 const NETLIFY_FORM_NAME = "contacto"
@@ -61,21 +66,42 @@ function encodeMessage(message: ContactMessage): string {
   body.set("mensaje", message.mensaje)
   body.set("bot-field", message["bot-field"] ?? "")
   body.set("subject", NOTIFICATION_SUBJECT)
+  body.set("g-recaptcha-response", message["g-recaptcha-response"] ?? "")
 
   return body.toString()
 }
 
 async function sendToNetlify(message: ContactMessage): Promise<void> {
+  // Netlify would reject the post anyway; fail early without a request.
+  if (!message["g-recaptcha-response"]) {
+    throw new Error("Contact submission requires a reCAPTCHA response")
+  }
+
   const controller = new AbortController()
   const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
 
   try {
+    // Redirects are NOT followed. Netlify rejects a submission that fails the
+    // reCAPTCHA check by redirecting back to the same page; following that
+    // redirect would end in a normal 200 response (the page itself) that looks
+    // exactly like a success. With `manual`, any redirect surfaces as an
+    // `opaqueredirect` response and is treated as a failure below.
     const response = await fetch("/", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: encodeMessage(message),
+      redirect: "manual",
       signal: controller.signal,
     })
+
+    // Success is only a direct 2xx answer. `fetch` does not throw on HTTP
+    // errors, and a redirect is ambiguous (it may be a rejection), so neither
+    // is ever reported as sent.
+    if (response.type === "opaqueredirect" || response.status >= 300) {
+      throw new Error(
+        `Contact submission was not accepted (status ${response.status}, type ${response.type})`,
+      )
+    }
 
     if (!response.ok) {
       throw new Error(`Contact submission failed with status ${response.status}`)
@@ -86,8 +112,9 @@ async function sendToNetlify(message: ContactMessage): Promise<void> {
 }
 
 /**
- * Resolves only when the message was accepted. Network errors, timeouts and
- * non-success HTTP responses reject, so the form never shows a false success.
+ * Resolves only when the message was accepted. Network errors, timeouts,
+ * non-success HTTP responses and redirects (including Netlify's reCAPTCHA
+ * rejection) reject, so the form never shows a false success.
  */
 export async function submitContactMessage(
   message: ContactMessage,

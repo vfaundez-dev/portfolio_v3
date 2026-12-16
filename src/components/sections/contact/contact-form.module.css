@@ -298,6 +298,74 @@
   margin-top: 1px;
 }
 
+/* reCAPTCHA v2 checkbox (fixed 304x78 widget, scaled down on narrow screens) */
+.captcha {
+  min-width: 0;
+}
+
+.captchaFrame {
+  width: 100%;
+  height: calc(78px * var(--captcha-scale, 1));
+  overflow: hidden;
+}
+
+.captchaFrame[data-status="error"] {
+  height: auto;
+}
+
+.captchaWidget {
+  width: 304px;
+  height: 78px;
+  transform: scale(var(--captcha-scale, 1));
+  transform-origin: 0 0;
+}
+
+.captchaPlaceholder,
+.captchaFailure {
+  box-sizing: border-box;
+  width: min(100%, 304px);
+  color: var(--vim-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--vim-field);
+  border: 1px solid var(--border);
+}
+
+.captchaPlaceholder {
+  display: flex;
+  align-items: center;
+  height: 78px;
+  padding: 0 14px;
+  border-style: dashed;
+}
+
+.captchaFailure {
+  padding: 10px 12px;
+  border-color: var(--vim-error);
+}
+
+.captchaFailure p {
+  margin: 0;
+  color: var(--vim-error);
+}
+
+.captchaFailure button {
+  margin-top: 6px;
+  padding: 0;
+  color: var(--vim-label);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.captchaFailure button:focus-visible {
+  outline: 2px solid var(--vim-focus);
+  outline-offset: 2px;
+}
+
 /* Reserved alert area */
 .alertSlot {
   display: grid;
