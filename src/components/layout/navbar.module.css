@@ -209,6 +209,7 @@
 }
 
 .themeToggle {
+  position: relative;
   display: grid;
   place-items: center;
   width: 36px;
@@ -224,6 +225,15 @@
   transition:
     border-color 150ms,
     color 150ms;
+}
+
+/* Invisible 44×44px touch area (4px beyond the 36px control on every side).
+   The 8px gap between controls keeps the two areas from overlapping. */
+.themeToggle::after,
+.menuButton::after {
+  position: absolute;
+  inset: -5px;
+  content: "";
 }
 
 .themeToggle:hover {

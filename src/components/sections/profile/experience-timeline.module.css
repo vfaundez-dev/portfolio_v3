@@ -64,6 +64,7 @@
 }
 
 .pause {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
@@ -82,6 +83,13 @@
     color 0.25s,
     background-color 0.25s,
     box-shadow 0.25s;
+}
+
+/* Invisible touch area: reaches 44px in height without changing the pill. */
+.pause::after {
+  position: absolute;
+  inset: -9px 0;
+  content: "";
 }
 
 .pause svg {
