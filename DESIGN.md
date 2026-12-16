@@ -759,8 +759,8 @@ The Contact section uses the approved VIM composition: a profile panel on the le
 
 - CRT avatar frame with scanlines and a hover sweep.
 - Availability badge, name with per-letter hover flicker and roles with inverse hover.
-- Square 48px social buttons with tooltips; 44px when stacked.
-- Full-width CV footer whose hover reveals the typed command `$ ./descargar_cv.sh`.
+- Rectangular social buttons with tooltips: 70 × 54px with 26 × 26px icons on desktop, and 62 × 50px with 24 × 24px icons when stacked below 900px. The width is fixed and the horizontal padding is kept (22px on desktop, 19px when stacked), so the larger icon does not widen the button; the height comes from the vertical padding (13px and 12px).
+- Full-width CV footer with `20px 14px` padding, 14px/700 text, an 18 × 18px icon and a 10px gap. It has no fixed height, which gives a natural height of about 61px. Its hover reveals the typed command `$ ./descargar_cv.sh`, and the height stays the same between the normal and hover states.
 
 The Email button opens a `mailto:` link, and the CV footer opens the CV PDF in a new tab. GitHub and LinkedIn also open in a new tab.
 
@@ -770,7 +770,8 @@ The Email button opens a `mailto:` link, and the CV footer opens the CV PDF in a
 - Two-column field rows on desktop and one column below 900px.
 - The topic selector is a custom listbox with arrow, Home/End, Enter/Space, Escape and Tab behavior, and a fixed set of topic options.
 - Errors render below their field with the approved alert-circle icon and destructive styling. Field validation never uses AL1.
-- A reserved alert area of at least 64px sits between Mensaje and the submit button. It grows for multiline alerts on narrow widths instead of clipping.
+- The Google reCAPTCHA v2 checkbox sits between Mensaje and the alert area, aligned to the right edge of the form. Its error message ("Confirma que no eres un robot.") is aligned to the right as well, under the widget. The widget keeps its 304 × 78px size and is scaled down on narrower screens. Google controls the iframe, so its colors, corners and typography are not styled; only the surrounding container and its alignment are.
+- The alert area sits between the CAPTCHA and the submit button and reserves no minimum height: it shows the "Todos los campos son obligatorios." hint or the current alert, and its height follows the content, so multiline alerts on narrow widths grow instead of clipping. The form therefore shifts vertically when an alert appears or disappears.
 - The submit button follows B1–B4 and the CRT identity, and shows a disabled state while the form is submitting.
 
 #### Alert States
