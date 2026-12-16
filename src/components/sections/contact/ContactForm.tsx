@@ -397,7 +397,8 @@ function TopicSelect({
  *
  * Submission goes through `submitContactMessage` (Netlify Forms in production,
  * detected via the static blueprint in `public/__forms.html`). The alert area
- * is a persistent 64px-minimum container, so the layout does not collapse.
+ * has no reserved height: it shows the idle hint or the current alert and
+ * adapts to its content.
  */
 export function ContactForm() {
   const {
@@ -602,7 +603,7 @@ export function ContactForm() {
               onExpired={() => setCaptchaError(CAPTCHA_EXPIRED_MESSAGE)}
             />
 
-            <div aria-live="polite">
+            <div className={styles.captchaError} aria-live="polite">
               {captchaError ? (
                 <FieldError id="error-captcha">{captchaError}</FieldError>
               ) : null}

@@ -368,15 +368,17 @@
   outline-offset: 2px;
 }
 
-/* Reserved alert area */
+/* Alert area: no reserved height, it follows the idle hint or the alert. */
 .alertSlot {
   display: grid;
   align-content: center;
-  min-height: 64px;
-  /* The slot keeps its 64px so alerts do not shift the layout; the negative
-     margin trims the flex gap around it, bringing the message closer to the
-     reCAPTCHA and the submit button. */
-  margin: -8px 0;
+  margin: 0;
+}
+
+/* The reCAPTCHA error sits under the widget, aligned to its right edge. */
+.captchaError > p {
+  justify-content: flex-end;
+  text-align: right;
 }
 
 .alertIdle {
