@@ -316,6 +316,7 @@
 .captchaWidget {
   width: 304px;
   height: 78px;
+  margin-left: auto;
   transform: scale(var(--captcha-scale, 1));
   transform-origin: 0 0;
 }
@@ -324,6 +325,7 @@
 .captchaFailure {
   box-sizing: border-box;
   width: min(100%, 304px);
+  margin-left: auto;
   color: var(--vim-muted);
   font-size: 12px;
   line-height: 1.5;
@@ -371,7 +373,10 @@
   display: grid;
   align-content: center;
   min-height: 64px;
-  margin: 0;
+  /* The slot keeps its 64px so alerts do not shift the layout; the negative
+     margin trims the flex gap around it, bringing the message closer to the
+     reCAPTCHA and the submit button. */
+  margin: -8px 0;
 }
 
 .alertIdle {
